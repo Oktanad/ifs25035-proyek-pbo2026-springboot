@@ -1,0 +1,11 @@
+package org.delcom.peminjamanalatdanruangan.domain.entity;
+
+/** Posisi B terhadap A, sesuai kolom relasi_usia_b_thd_a pada file rules. */
+public enum RelasiUsia {
+    BEDA_1_GENERASI_ATAS,
+    BEDA_1_GENERASI_BAWAH,
+    LEBIH_TUA,
+    SEBAYA,
+    LEBIH_MUDA,
+    ANY
+}

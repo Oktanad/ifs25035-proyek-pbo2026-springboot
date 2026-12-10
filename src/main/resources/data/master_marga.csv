@@ -1,0 +1,214 @@
+id_marga,nama_marga,parent_id,level_hierarki,golongan_besar,rumpun_utama,marga_induk,status_mandiri,catatan_adat
+MRG_LIMBONG,Limbong,,1,Guru Tatea Bulan,Limbong Mulana,Limbong,Ya,Induk rumpun Limbong Mulana
+MRG_LMB_HABEAHAN,Habeahan,MRG_LIMBONG,2,Guru Tatea Bulan,Limbong Mulana,Limbong,Ya,Putra pertama Langgat Limbong
+MRG_LMB_SIHOLE,Sihole,MRG_LIMBONG,2,Guru Tatea Bulan,Limbong Mulana,Limbong,Ya,Putra kedua Langgat Limbong
+MRG_LMB_PALIARAJA,Palia Raja,MRG_LIMBONG,2,Guru Tatea Bulan,Limbong Mulana,Limbong,Ya,Cabang Limbong
+MRG_SAGALA,Sagala,,1,Guru Tatea Bulan,Sagala Raja,Sagala,Ya,Induk rumpun Sagala Raja
+MRG_SGL_HUTABAGAS,Sagala Hutabagas,MRG_SAGALA,2,Guru Tatea Bulan,Sagala Raja,Sagala,Tidak,Cabang Sagala
+MRG_SGL_HUTAURAT,Sagala Hutaurat,MRG_SAGALA,2,Guru Tatea Bulan,Sagala Raja,Sagala,Tidak,Cabang Sagala
+MRG_SGL_HUTABALIAN,Sagala Hutabalian,MRG_SAGALA,2,Guru Tatea Bulan,Sagala Raja,Sagala,Tidak,Cabang Sagala
+MRG_MALAU,Malau,,1,Guru Tatea Bulan,Silau Raja,Malau,Ya,Rumpun Silau Raja
+MRG_MLU_PASE,Malau Pase,MRG_MALAU,2,Guru Tatea Bulan,Silau Raja,Malau,Tidak,Cabang Malau
+MRG_MLU_LAMBEAN,Malau Lambean,MRG_MALAU,2,Guru Tatea Bulan,Silau Raja,Malau,Tidak,Cabang Malau
+MRG_MANIK_SILAU,Manik (Manik Raja),,1,Guru Tatea Bulan,Silau Raja,Manik,Ya,Rumpun Silau Raja (berbeda dengan Manik Dairi)
+MRG_AMBARITA,Ambarita,,1,Guru Tatea Bulan,Silau Raja,Ambarita,Ya,Rumpun Silau Raja
+MRG_GURNING,Gurning,,1,Guru Tatea Bulan,Silau Raja,Gurning,Ya,Rumpun Silau Raja
+MRG_SINAGA,Sinaga,,1,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Ya,Induk marga Sinaga
+MRG_SNG_BONOR,Sinaga Bonor,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang utama Sinaga
+MRG_SNG_RATUS,Sinaga Ratus,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang utama Sinaga
+MRG_SNG_URUK,Sinaga Uruk,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang utama Sinaga
+MRG_SNG_SIMANJORANG,Simanjorang,MRG_SNG_URUK,3,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Ya,Keturunan Jorang Raja (Sinaga Uruk)
+MRG_SNG_SIMANDALAHI,Simandalahi,MRG_SNG_URUK,3,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Ya,Alias: Mandalahi; keturunan Jorang Raja
+MRG_SNG_SIMAIBANG,Simaibang,MRG_SNG_URUK,3,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Ya,Keturunan Jorang Raja (Sinaga Uruk)
+MRG_SNG_PORTI,Sinaga Porti,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang Sinaga
+MRG_SNG_BARITARAJA,Sinaga Barita Raja,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang Sinaga
+MRG_SITUMORANG,Situmorang,,1,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,Situmorang Sipitu Ama
+MRG_STM_LUMBANPANDE,Situmorang Lumbanpande,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Tidak,Cabang Situmorang
+MRG_STM_LUMBANNAHOR,Situmorang Lumbannahor,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Tidak,Cabang Situmorang
+MRG_STM_SUHUTNIHUTA,Situmorang Suhutnihuta,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Tidak,Cabang Situmorang
+MRG_STM_SIRINGORINGO,Siringoringo,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,Sub-marga mandiri Situmorang
+MRG_STM_RUMAPEA,Rumapea,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,Garis Tuan Ringo Situmorang (berbeda dengan Hutapea)
+MRG_STM_SITOHANG,Sitohang,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,"Garis Ompu Bona Ni Onan (Uruk, Tongatonga, Toruan)"
+MRG_STM_PADANG,Padang,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,Afiliasi Situmorang di wilayah Pakpak/Dairi
+MRG_PANDIANGAN,Pandiangan,,1,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Induk marga Pandiangan / Raja Sonang
+MRG_GULTOM,Gultom,MRG_PANDIANGAN,2,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Anak pertama Raja Sonang
+MRG_SAMOSIR,Samosir,MRG_PANDIANGAN,2,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Anak kedua Raja Sonang
+MRG_SMR_SIDARI,Sidari,MRG_SAMOSIR,3,Guru Tatea Bulan,Si Raja Lontung,Samosir,Ya,Cabang marga Samosir
+MRG_SMR_HARIANJA,Harianja,MRG_SMR_SIDARI,4,Guru Tatea Bulan,Si Raja Lontung,Samosir,Ya,Keturunan Sidari / Samosir
+MRG_PAKPAHAN,Pakpahan,MRG_PANDIANGAN,2,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Anak ketiga Raja Sonang
+MRG_PKP_HUTANAMORA,Hutanamora,MRG_PAKPAHAN,3,Guru Tatea Bulan,Si Raja Lontung,Pakpahan,Ya,Cabang Toga Pakpahan dari Onan Runggu
+MRG_PKP_LUMBANBOSI,Pakpahan Lumbanbosi,MRG_PAKPAHAN,3,Guru Tatea Bulan,Si Raja Lontung,Pakpahan,Tidak,Cabang Pakpahan
+MRG_PKP_SIGODANGPOHUL,Pakpahan Sigodangpohul,MRG_PAKPAHAN,3,Guru Tatea Bulan,Si Raja Lontung,Pakpahan,Tidak,Cabang Pakpahan
+MRG_SITINJAK,Sitinjak,MRG_PANDIANGAN,2,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Anak keempat Raja Sonang
+MRG_NAINGGOLAN,Nainggolan,,1,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Induk marga Nainggolan
+MRG_NGL_LUMBANTUNGKUP,Nainggolan Lumbantungkup,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Tidak,Cabang Nainggolan
+MRG_NGL_LUMBANRAJA,Nainggolan Lumbanraja,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Tidak,Cabang Nainggolan
+MRG_NGL_LUMBANSIANTAR,Nainggolan Lumbansiantar,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Tidak,Cabang Nainggolan
+MRG_NGL_HUTABALIAN,Nainggolan Hutabalian,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Tidak,Cabang Nainggolan
+MRG_NGL_PARHUSIP,Parhusip,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Sub-marga Nainggolan
+MRG_NGL_SIAHAAN,Siahaan Nainggolan,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Berbeda garis dengan Siahaan Sibagot Ni Pohan
+MRG_NGL_MAHULAE,Mahulae,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Cabang Pusuk Parlilitan (Tuan Ampir Guru Panuju)
+MRG_NGL_PUSUK,Pusuk,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Cabang Pusuk Parlilitan
+MRG_NGL_BUATON,Buaton,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Cabang Pusuk Parlilitan
+MRG_NGL_SIPAPAGA,Sipapaga,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Alias: Siampapaga; sub-marga Nainggolan
+MRG_NGL_BATUARA,Batuara,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Sub-marga Nainggolan
+MRG_NGL_SIBORO,Siboro,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Sub-marga Nainggolan
+MRG_SIMATUPANG,Simatupang,,1,Guru Tatea Bulan,Si Raja Lontung,Simatupang,Ya,Induk marga Simatupang
+MRG_SMTP_TOGATOROP,Togatorop,MRG_SIMATUPANG,2,Guru Tatea Bulan,Si Raja Lontung,Simatupang,Ya,Anak pertama Simatupang
+MRG_SMTP_SIANTURI,Sianturi,MRG_SIMATUPANG,2,Guru Tatea Bulan,Si Raja Lontung,Simatupang,Ya,Anak kedua Simatupang
+MRG_SMTP_SIBURIAN,Siburian,MRG_SIMATUPANG,2,Guru Tatea Bulan,Si Raja Lontung,Simatupang,Ya,Anak ketiga Simatupang
+MRG_ARITONANG,Aritonang,,1,Guru Tatea Bulan,Si Raja Lontung,Aritonang,Ya,Induk marga Aritonang
+MRG_ART_OMPUSUNGGU,Ompusunggu,MRG_ARITONANG,2,Guru Tatea Bulan,Si Raja Lontung,Aritonang,Ya,Anak sulung Toga Aritonang
+MRG_ART_RAJAGUKGUK,Rajagukguk,MRG_ARITONANG,2,Guru Tatea Bulan,Si Raja Lontung,Aritonang,Ya,Anak kedua Toga Aritonang
+MRG_ART_SIMAREMARE,Simaremare,MRG_ARITONANG,2,Guru Tatea Bulan,Si Raja Lontung,Aritonang,Ya,Alias: Aritonang Simaremare; anak bungsu Toga Aritonang
+MRG_SIREGAR,Siregar,,1,Guru Tatea Bulan,Si Raja Lontung,Siregar,Ya,Induk marga Siregar
+MRG_SRG_SILO,Siregar Silo,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Tidak,Cabang Siregar
+MRG_SRG_DONGORAN,Siregar Dongoran,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Tidak,Cabang Siregar
+MRG_SRG_SILALI,Siregar Silali,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Tidak,Cabang Siregar
+MRG_SRG_SIAGIAN,Siregar Siagian,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Tidak,Cabang Siregar
+MRG_SRG_RITONGA,Ritonga,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Ya,Sub-marga Siregar
+MRG_SRG_SORMIN,Sormin,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Ya,Sub-marga Siregar
+MRG_SRG_BAUMI,Baumi,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Ya,Sub-marga Siregar
+MRG_SITOMPUL,Sitompul,,1,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Ya,Induk marga Sitompul
+MRG_STMP_LUMBANTORUAN,Sitompul Lumbantoruan,MRG_SITOMPUL,2,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Tidak,Cabang pertama Sitompul
+MRG_STMP_SIBANGEBANGE,Sibangebange,MRG_SITOMPUL,2,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Ya,Cabang kedua Sitompul (Ompu Sibangebange)
+MRG_STMP_SIRINGKIRON,Sitompul Siringkiron,MRG_SITOMPUL,2,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Tidak,Cabang ketiga Sitompul
+MRG_STMP_SABUNGAN,Sitompul Sabungan,MRG_SITOMPUL,2,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Tidak,Cabang keempat Sitompul
+MRG_BORBOR,Si Raja Borbor,,1,Guru Tatea Bulan,Borbor Marsada,Si Raja Borbor,Tidak,Induk rumpun Borbor Marsada
+MRG_PASARIBU,Pasaribu,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Pasaribu,Ya,"Cabang Habeahan, Bondar, Gorat"
+MRG_BATUBARA,Batubara,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Batubara,Ya,Rumpun Borbor
+MRG_HARAHAP,Harahap,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Harahap,Ya,Rumpun Borbor
+MRG_TANJUNG,Tanjung,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Tanjung,Ya,Rumpun Borbor
+MRG_LUBIS,Lubis,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Lubis,Ya,Rumpun Borbor
+MRG_PULUNGAN,Pulungan,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Pulungan,Ya,Rumpun Borbor
+MRG_SIMARGOLANG,Simargolang,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Simargolang,Ya,Rumpun Borbor
+MRG_SITANGKAR,Sitangkar,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Si Raja Borbor,Ya,Garis keturunan Borbor di Tapanuli/Dairi
+MRG_SIPAHUTAR,Sipahutar,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Sipahutar,Ya,Rumpun Borbor
+MRG_TARIHORAN,Tarihoran,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Tarihoran,Ya,Rumpun Borbor
+MRG_SARUKSUK,Saruksuk,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Saruksuk,Ya,Rumpun Borbor
+MRG_MATONDANG,Matondang,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Matondang,Ya,Rumpun Borbor
+MRG_HUTASUHUT,Hutasuhut,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Hutasuhut,Ya,Rumpun Borbor
+MRG_RANGKUTI,Rangkuti,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Rangkuti,Ya,Rumpun Borbor
+MRG_DAULAY,Daulay,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Daulay,Ya,Rumpun Borbor (berbeda dengan Mahulae)
+MRG_PARNA,Raja Nai Ambaton (PARNA),,1,Raja Isumbaon,PARNA,Nai Ambaton,Tidak,Induk besar kelompok marga PARNA
+MRG_SIMBOLON,Simbolon,MRG_PARNA,2,Raja Isumbaon,PARNA,Simbolon,Ya,Induk cabang Simbolon PARNA
+MRG_TAMBA,Tamba,MRG_PARNA,2,Raja Isumbaon,PARNA,Tamba,Ya,Induk cabang Tamba PARNA
+MRG_SARAGI,Saragi (Toba),MRG_PARNA,2,Raja Isumbaon,PARNA,Saragi,Ya,Alias: Saragih; induk cabang Saragi PARNA
+MRG_MUNTE,Munte,MRG_PARNA,2,Guru/Raja Isumbaon,PARNA,Munte,Ya,Induk cabang Munte PARNA
+MRG_PRN_NAPITU,Napitu,MRG_PARNA,2,Raja Isumbaon,PARNA,Nai Ambaton,Ya,Garis Tuan Sorbadijulu (di Simalungun: Saragih Napitu)
+MRG_PRN_RUMAHORBO,Rumahorbo,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Garis Tamba Tua / Ujung Raja (bukan Nainggolan)
+MRG_PRN_SIAMBATON,Siambaton,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Garis Tamba Tua / Datu Parngongo
+MRG_PRN_SIDABALOK,Sidabalok,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Garis Tamba Tua / Datu Parngongo
+MRG_PRN_SIALLAGAN,Siallagan,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA
+MRG_PRN_TURNIP,Turnip,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA
+MRG_PRN_SIDAURUK,Sidauruk (PARNA),MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA (berbeda garis dengan Sidauruk Silalahi)
+MRG_PRN_SITIO,Sitio,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA
+MRG_PRN_SIJABAT,Sijabat,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA
+MRG_PRN_SIMARMATA,Simarmata,MRG_SARAGI,3,Raja Isumbaon,PARNA,Saragi,Ya,Cabang Saragi PARNA
+MRG_PRN_NADEAK,Nadeak,MRG_SARAGI,3,Raja Isumbaon,PARNA,Saragi,Ya,Cabang Saragi PARNA
+MRG_PRN_SIDABUTAR,Sidabutar (PARNA),MRG_SARAGI,3,Raja Isumbaon,PARNA,Saragi,Ya,Cabang Saragi PARNA
+MRG_PRN_SITANGGANG,Sitanggang,MRG_MUNTE,3,Raja Isumbaon,PARNA,Munte,Ya,"Garis Raja Sitempang; cabang Bau, Gusar, Lipan, Upar, Silo"
+MRG_PRN_SIGALINGGING,Sigalingging,MRG_PRN_SITANGGANG,4,Raja Isumbaon,PARNA,Sitanggang,Ya,Sub-marga Sitanggang PARNA
+MRG_PRN_MANIHURUK,Manihuruk,MRG_MUNTE,3,Raja Isumbaon,PARNA,Munte,Ya,Cabang Munte PARNA
+MRG_PRN_SINURAT,Sinurat,MRG_MUNTE,3,Raja Isumbaon,PARNA,Munte,Ya,Cabang Munte PARNA
+MRG_NAIRASAON,Nai Rasaon,,1,Raja Isumbaon,Nai Rasaon,Nai Rasaon,Tidak,Induk rumpun Nai Rasaon
+MRG_MANURUNG,Manurung,MRG_NAIRASAON,2,Raja Isumbaon,Nai Rasaon,Manurung,Ya,"Cabang Hutagurgur, Hutagaol, Simanoroni"
+MRG_SITORUS,Sitorus,MRG_NAIRASAON,2,Raja Isumbaon,Nai Rasaon,Sitorus,Ya,"Cabang Pane, Dori, Boltok"
+MRG_STR_PANE,Pane,MRG_SITORUS,3,Raja Isumbaon,Nai Rasaon,Sitorus,Ya,Alias: Sitorus Pane; keturunan Raja Pane (Mata Sopiak Sitorus)
+MRG_SIRAIT,Sirait,MRG_NAIRASAON,2,Raja Isumbaon,Nai Rasaon,Sirait,Ya,Cabang Siahaan Sirait & Siagian Sirait
+MRG_BUTARBUTAR,Butarbutar,MRG_NAIRASAON,2,Raja Isumbaon,Nai Rasaon,Butarbutar,Ya,"Cabang Simananduk, Hutagorat, Simananti"
+MRG_SIBAGOTNIPOHAN,Sibagot Ni Pohan,,1,Raja Isumbaon,Sibagot Ni Pohan,Sibagot Ni Pohan,Tidak,Sub-rumpun besar Nai Suanon
+MRG_TAMPUBOLON,Tampubolon,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Tampubolon,Ya,Induk cabang Tampubolon
+MRG_BARINGBING,Baringbing,MRG_TAMPUBOLON,3,Raja Isumbaon,Sibagot Ni Pohan,Tampubolon,Ya,Sub-marga mandiri dari Tampubolon
+MRG_SILAEN,Silaen,MRG_TAMPUBOLON,3,Raja Isumbaon,Sibagot Ni Pohan,Tampubolon,Ya,Sub-marga mandiri dari Tampubolon
+MRG_SIAHAAN,Siahaan,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Siahaan,Ya,Induk cabang Siahaan Sibagot Ni Pohan
+MRG_SIMANJUNTAK,Simanjuntak,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Simanjuntak,Ya,"Cabang Parsuratan, Mardaup, Sitombuk, Hutabulu"
+MRG_HUTAGAOL,Hutagaol,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Hutagaol,Ya,Induk cabang Hutagaol
+MRG_PANJAITAN,Panjaitan,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Panjaitan,Ya,Induk cabang Panjaitan
+MRG_SIAGIAN,Siagian,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Siagian,Ya,Induk cabang Siagian (Tuan Dibangarna)
+MRG_PARDOSI_SNP,Pardosi,MRG_SIAGIAN,3,Raja Isumbaon,Sibagot Ni Pohan,Siagian,Ya,Keturunan Tuan Dibangarna / Siagian
+MRG_SIPAETTUA,Sipaettua,,1,Raja Isumbaon,Sipaettua,Sipaettua,Tidak,Sub-rumpun besar Nai Suanon
+MRG_HUTAHAEAN,Hutahaean,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Hutahaean,Ya,Cabang Sipaettua
+MRG_ARUAN,Aruan,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Aruan,Ya,Cabang Sipaettua
+MRG_HUTAJULU,Hutajulu,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Hutajulu,Ya,Cabang Sipaettua
+MRG_SIBARANI,Sibarani,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Sibarani,Ya,Cabang Sipaettua
+MRG_SIBUEA,Sibuea,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Sibuea,Ya,Cabang Sipaettua
+MRG_PANGARIBUAN,Pangaribuan,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Pangaribuan,Ya,Cabang Sipaettua
+MRG_HUTAPEA_LGB,Hutapea (Laguboti),MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Hutapea,Ya,PENTING: Berbeda garis dengan Hutapea Tarutung (Siopat Pusoran)
+MRG_SILAHI,Silahisabungan (Silalahi),,1,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Induk rumpun Silahisabungan
+MRG_SLH_SIHALOHO,Sihaloho,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-1 Silahisabungan
+MRG_SLH_SITUNGKIR,Situngkir,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-2 Silahisabungan
+MRG_SLH_RUMASONDI,Rumasondi,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-3 Silahisabungan
+MRG_SLH_RUMASINGAP,Rumasingap,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-4 Silahisabungan
+MRG_SLH_SIDABUTAR,Sidabutar (Silalahi),MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-5 Silahisabungan
+MRG_SLH_SIDABARIBA,Sidabariba,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-6 Silahisabungan
+MRG_SLH_SIDEBANG,Sidebang,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-7 Silahisabungan
+MRG_SLH_PINTUBATU,Pintubatu,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang Pintubatu Silahisabungan
+MRG_TAMBUNAN,Tambunan (Tambun),MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Anak bungsu Silahisabungan; berdiri sebagai marga induk mandiri
+MRG_TBN_LUMBANGAOL,Tambunan Lumbangaol,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
+MRG_TBN_LUMBANPEA,Tambunan Lumbanpea,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
+MRG_TBN_BARUARA,Tambunan Baruara,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
+MRG_TBN_SUNGE,Tambunan Sunge,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
+MRG_TBN_PAGARAJI,Tambunan Pagaraji,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
+MRG_TBN_MULIA,Tambunan Mulia,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
+MRG_SIRAJAOLOAN,Siraja Oloan,,1,Raja Isumbaon,Siraja Oloan,Siraja Oloan,Tidak,Induk sub-rumpun Siraja Oloan
+MRG_NAIBAHO,Naibaho,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Naibaho,Ya,Anak pertama Siraja Oloan
+MRG_NBH_SITINDAON,Sitindaon,MRG_NAIBAHO,3,Raja Isumbaon,Siraja Oloan,Naibaho,Ya,Anak angkat / cabang Naibaho Hutaparik
+MRG_SIHOTANG,Sihotang,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Anak kedua Siraja Oloan (Raja Sigodang Ulu)
+MRG_SHT_SIPARDABUAN,Sipardabuan,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Anak ke-1 Raja Sigodang Ulu Sihotang
+MRG_SHT_SORGANIMUSU,Sorganimusu,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Anak ke-2 Raja Sigodang Ulu Sihotang
+MRG_SHT_TORBANDOLOK,Torbandolok,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Alias: Sitorbandolok; anak ke-3 Raja Sigodang Ulu
+MRG_SHT_SIRANDOS,Sirandos,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Alias: Randos; anak ke-4 Raja Sigodang Ulu
+MRG_SHT_SIMARSOIT,Simarsoit,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Anak ke-5 Raja Sigodang Ulu Sihotang
+MRG_SHT_HASUGIAN,Hasugian,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Cabang Sihotang
+MRG_SHT_MATANIARI,Mataniari,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Cabang Sihotang
+MRG_SHT_SEHUN,Sehun,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Afiliasi Sihotang di wilayah Dairi/Pakpak
+MRG_SHT_SIPANGPANG,Sipangpang,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Afiliasi Sihotang / Marga Si Onom Pakpak Simsim
+MRG_BAKKARA,Bakkara,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Bakkara,Ya,Anak ketiga Siraja Oloan
+MRG_SINAMBELA,Sinambela,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Sinambela,Ya,Anak keempat Siraja Oloan (garis Singamangaraja)
+MRG_SIHITE,Sihite,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Sihite,Ya,Anak kelima Siraja Oloan
+MRG_SIMANULLANG,Simanullang,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Simanullang,Ya,Anak keenam Siraja Oloan
+MRG_SIMAMORA,Simamora,,1,Raja Isumbaon,Toga Simamora,Simamora,Ya,Induk sub-rumpun Toga Simamora (Raja Sumba)
+MRG_PURBA,Purba,MRG_SIMAMORA,2,Raja Isumbaon,Toga Simamora,Simamora,Ya,Sub-marga mandiri dari Simamora
+MRG_MANALU,Manalu,MRG_SIMAMORA,2,Raja Isumbaon,Toga Simamora,Simamora,Ya,Sub-marga mandiri dari Simamora (6 cabang utama)
+MRG_MNL_SORIMUNGGU,Sorimunggu,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-1 Manalu (Mangara Robean)
+MRG_MNL_RUMABUTAR,Rumabutar,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-2 Manalu (Mangara Robean)
+MRG_MNL_RUMAGORGA,Rumagorga,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-3 Manalu (Mangara Robean)
+MRG_MNL_SIGUKGUHI,Sigukguhi,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-4 Manalu (Mangara Robean)
+MRG_MNL_RUMAHOLE,Rumahole,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-5 Manalu (Mangara Dolok)
+MRG_MNL_RUMAIJUK,Rumaijuk,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-6 Manalu (Mangara Dolok)
+MRG_DEBATARAJA,Debataraja,MRG_SIMAMORA,2,Raja Isumbaon,Toga Simamora,Simamora,Ya,Sub-marga mandiri dari Simamora
+MRG_RAMBE,Rambe,MRG_SIMAMORA,2,Raja Isumbaon,Toga Simamora,Simamora,Ya,Garis Tuan Sumerham Simamora (berafiliasi dengan selatan/Angkola)
+MRG_SIHOMBING,Sihombing,,1,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Induk sub-rumpun Toga Sihombing (Raja Sumba)
+MRG_SILABAN,Silaban,MRG_SIHOMBING,2,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Anak pertama Sihombing (Borsak Jungjungan)
+MRG_LUMBANTORUAN,Lumbantoruan,MRG_SIHOMBING,2,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Anak kedua Sihombing (Borsak Sirumonggur)
+MRG_NABABAN,Nababan,MRG_SIHOMBING,2,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Anak ketiga Sihombing (Borsak Mangatasi)
+MRG_HUTASOIT,Hutasoit,MRG_SIHOMBING,2,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Anak keempat Sihombing (Borsak Bimbinan)
+MRG_HASIBUAN,Hasibuan (Siopat Pusoran),,1,Raja Isumbaon,Siopat Pusoran,Hasibuan,Ya,Induk rumpun Raja Sobu / Guru Mangaloksa
+MRG_HUTABARAT,Hutabarat,MRG_HASIBUAN,2,Raja Isumbaon,Siopat Pusoran,Hasibuan,Ya,Anak ke-1 Guru Mangaloksa (Siopat Pusoran)
+MRG_PANGGABEAN,Panggabean,MRG_HASIBUAN,2,Raja Isumbaon,Siopat Pusoran,Hasibuan,Ya,Anak ke-2 Guru Mangaloksa (Siopat Pusoran)
+MRG_SIMORANGKIR,Simorangkir,MRG_PANGGABEAN,3,Raja Isumbaon,Siopat Pusoran,Panggabean,Ya,Sub-marga mandiri Panggabean
+MRG_HUTAGALUNG,Hutagalung,MRG_HASIBUAN,2,Raja Isumbaon,Siopat Pusoran,Hasibuan,Ya,Anak ke-3 Guru Mangaloksa (Siopat Pusoran)
+MRG_HUTATORUAN,Hutatoruan,MRG_HASIBUAN,2,Raja Isumbaon,Siopat Pusoran,Hasibuan,Tidak,Anak ke-4 Guru Mangaloksa (menurunkan Hutapea & Tobing)
+MRG_HUTAPEA_TRT,Hutapea (Tarutung),MRG_HUTATORUAN,3,Raja Isumbaon,Siopat Pusoran,Hutatoruan,Ya,PENTING: Berbeda garis dengan Hutapea Laguboti (Sipaettua)
+MRG_LUMBANTOBING,Lumbantobing (Tobing),MRG_HUTATORUAN,3,Raja Isumbaon,Siopat Pusoran,Hutatoruan,Ya,Alias: Tobing; garis Raja Lumbantobing Pearaja Tarutung
+MRG_NAIPOSPOS,Naipospos,,1,Raja Isumbaon,Toga Naipospos,Naipospos,Tidak,Induk sub-rumpun Toga Naipospos
+MRG_MARBUN,Marbun,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,"Menurunkan Lumbanbatu, Banjarnahor, Lumbangaol"
+MRG_MRB_LUMBANBATU,Lumbanbatu,MRG_MARBUN,3,Raja Isumbaon,Toga Naipospos,Marbun,Ya,Sub-marga mandiri Marbun
+MRG_MRB_BANJARNAHOR,Banjarnahor,MRG_MARBUN,3,Raja Isumbaon,Toga Naipospos,Marbun,Ya,Sub-marga mandiri Marbun
+MRG_MRB_LUMBANGAOL,Lumbangaol,MRG_MARBUN,3,Raja Isumbaon,Toga Naipospos,Marbun,Ya,Sub-marga mandiri Marbun
+MRG_SIBAGARIANG,Sibagariang,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,Sub-marga mandiri Naipospos
+MRG_HUTAURUK,Hutauruk,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,Sub-marga mandiri Naipospos
+MRG_SIMANUNGKALIT,Simanungkalit,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,Sub-marga mandiri Naipospos
+MRG_SITUMEANG,Situmeang,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,Sub-marga mandiri Naipospos
+MRG_EXT_BOANGMANALU,Boangmanalu,,1,Lintas Puak (Pakpak),Pakpak Suak Boang,Boangmanalu,Ya,Marga Pakpak Suak Boang yang berpadan erat dengan Manalu Toba
+MRG_EXT_DAMANIK,Damanik,,1,Lintas Puak (Simalungun),Simalungun,Damanik,Ya,Marga Simalungun yang berpadan persaudaraan dengan Pasaribu Toba
+MRG_SIMANGUNSONG,Simangunsong,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Simangunsong,Ya,Keturunan Sonak Malela (putra keempat Sibagot Ni Pohan)
+MRG_MARPAUNG,Marpaung,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Marpaung,Ya,Keturunan Sonak Malela (putra keempat Sibagot Ni Pohan)
+MRG_NAPITUPULU,Napitupulu,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Napitupulu,Ya,Keturunan Sonak Malela (putra keempat Sibagot Ni Pohan)
+MRG_PARDEDE,Pardede,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Pardede,Ya,Keturunan Sonak Malela (putra keempat Sibagot Ni Pohan)
+MRG_SILITONGA,Silitonga,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Silitonga,Ya,Keturunan Tuan Dibangarna (putra ketiga Sibagot Ni Pohan)
+MRG_SIANIPAR,Sianipar,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Sianipar,Ya,Keturunan Tuan Dibangarna (putra ketiga Sibagot Ni Pohan)
+MRG_DOLOKSARIBU,Doloksaribu,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cucu Raja Parmahan Silalahi (Raja Bungabunga)
+MRG_SARUMPAET,Sarumpaet,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Sarumpaet,Ya,Keturunan Sipaettua; versi tarombo berbeda (lewat Sibarani / Sibuea / Partano Nai Borngin) - PERLU DIVERIFIKASI
+MRG_PARAPAT,Parapat,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Parapat,Ya,Keturunan Datu Dalu (rumpun Borbor) - PERLU DIVERIFIKASI

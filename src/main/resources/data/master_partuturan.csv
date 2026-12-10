@@ -1,0 +1,35 @@
+id_tutur,nama_panggilan,kategori_dalihan,gender_target,tingkat_generasi,penjelasan_singkat
+TTR_01,Ompung Dolok,Dongan Tubu / Hula-hula,L,+2 Generasi,Kakek dari pihak ayah (Ompung Suhut) maupun kakek dari pihak ibu (Ompung Bao).
+TTR_02,Ompung Boru,Dongan Tubu / Hula-hula,P,+2 Generasi,Nenek dari pihak ayah maupun nenek dari pihak ibu.
+TTR_03,Amang / Bapa,Dongan Tubu,L,+1 Generasi,Ayah kandung atau sapaan penghormatan kepada laki-laki segenerasi orang tua.
+TTR_04,Inang / Omak,Dongan Tubu,P,+1 Generasi,Ibu kandung atau sapaan penghormatan kepada perempuan segenerasi orang tua.
+TTR_05,Amangtua / Bapatua,Dongan Tubu,L,+1 Generasi,"Abang kandung dari ayah, atau suami dari kakak kandung ibu."
+TTR_06,Inangtua / Omak Tua,Dongan Tubu,P,+1 Generasi,"Istri dari abang kandung ayah, atau kakak kandung dari ibu."
+TTR_07,Amanguda / Bapauda,Dongan Tubu,L,+1 Generasi,"Adik kandung dari ayah, atau suami dari adik kandung ibu."
+TTR_08,Inanguda / Omak Uda,Dongan Tubu,P,+1 Generasi,"Istri dari adik kandung ayah, atau adik kandung dari ibu."
+TTR_09,Haha / Angkang,Dongan Tubu,L/P,0 Generasi (Lebih Tua),Abang kandung/semarga (bagi laki-laki) atau kakak kandung/semarga (bagi perempuan).
+TTR_10,Anggi,Dongan Tubu,L/P,0 Generasi (Lebih Muda),Adik kandung atau adik semarga yang berjenis kelamin sama.
+TTR_11,Ito / Iboto,Dongan Tubu / Umum,L/P,0 Generasi,Saudara kandung/semarga yang berbeda jenis kelamin (laki-laki ke perempuan atau sebaliknya).
+TTR_12,Eda,Hula-hula / Boru / Umum,P,0 Generasi,Sapaan antar sesama perempuan yang berbeda marga (istri saudara laki-laki atau saudari suami).
+TTR_13,Lae,Hula-hula / Boru / Umum,L,0 Generasi,Sapaan antar sesama laki-laki yang berbeda marga (saudara laki-laki istri atau suami saudari perempuan).
+TTR_14,Tulang,Hula-hula,L,+1 Generasi,Saudara laki-laki dari ibu (paman dari pihak ibu) atau laki-laki semarga dengan ibu.
+TTR_15,Nantulang,Hula-hula,P,+1 Generasi,Istri dari Tulang (istri saudara laki-laki ibu).
+TTR_16,Tulang Naposo,Hula-hula,L,0 Generasi,Anak laki-laki dari Tulang (sepupu laki-laki dari pihak ibu) sebagai penerus kedudukan Tulang.
+TTR_17,Pariban,Hula-hula / Boru,L/P,0 Generasi,Anak perempuan dari Tulang (bagi laki-laki) atau anak laki-laki dari Namboru (bagi perempuan); jodoh ideal secara adat.
+TTR_18,Amangboru,Boru,L,+1 Generasi,Suami dari saudara perempuan ayah (suami Namboru).
+TTR_19,Namboru,Boru,P,+1 Generasi,Saudara perempuan dari ayah (bibi dari pihak ayah).
+TTR_20,Bere,Boru,L,-1 Generasi,Anak laki-laki dari saudara perempuan (keponakan laki-laki dari pihak saudari/ito).
+TTR_21,Ibebere,Boru,P,-1 Generasi,Anak perempuan dari saudara perempuan (keponakan perempuan dari pihak saudari/ito).
+TTR_22,Tunggane,Hula-hula,L,0 Generasi,Saudara laki-laki kandung atau semarga dari istri.
+TTR_23,Bao,Hula-hula / Boru,L/P,0 Generasi,Sapaan kehormatan antara istri saudara laki-laki dengan saudara laki-laki istri (hubungan besan sejajar; sangat disegani).
+TTR_24,Simatua Dolok,Hula-hula / Boru,L,+1 Generasi,Ayah mertua (ayah dari istri atau ayah dari suami).
+TTR_25,Simatua Boru,Hula-hula / Boru,P,+1 Generasi,Ibu mertua (ibu dari istri atau ibu dari suami).
+TTR_26,Parumaen,Boru / Dongan Tubu,P,-1 Generasi,Menantu perempuan (istri dari anak laki-laki).
+TTR_27,Hela,Boru,L,-1 Generasi,Menantu laki-laki (suami dari anak perempuan).
+TTR_28,Pahompu,Dongan Tubu / Boru,L/P,-2 Generasi,Cucu (anak dari anak laki-laki maupun anak dari anak perempuan).
+TTR_29,Tulang Rorobot,Hula-hula,L,+2 Generasi,Saudara laki-laki dari nenek pihak ibu (Hula-hula lapis kedua dari jalur ibu).
+TTR_30,Bona ni Ari,Hula-hula,L/P,+3 Generasi,Marga asal nenek dari kakek pihak ayah (Ompung Suhut); sumber pemberkatan tertua.
+TTR_31,Hula-hula,Hula-hula,L/P,Semua Generasi,"Kelompok marga pihak pemberi istri (marga istri, marga ibu, marga nenek) yang wajib dihormati."
+TTR_32,Boru,Boru,L/P,Semua Generasi,"Kelompok marga pihak penerima istri (marga suami saudari, suami namboru, menantu laki-laki) yang melayani dalam adat."
+TTR_33,Dongan Tubu,Dongan Tubu,L/P,Semua Generasi,"Kelompok saudara satu marga, satu rumpun leluhur, atau terikat sumpah padan."
+TTR_34,Dongan Sahuta,Umum,L/P,Semua Generasi,Tetangga atau teman sekampung halaman yang saling menghormati dalam kehidupan bermasyarakat.

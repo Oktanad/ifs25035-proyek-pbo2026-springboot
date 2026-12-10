@@ -1,0 +1,37 @@
+id_rule,prioritas,kode_kondisi,deskripsi_kondisi,gender_a,gender_b,relasi_usia_b_thd_a,panggilan_a_ke_b,panggilan_b_ke_a,kategori_dalihan_b,catatan_logika
+RUL_01,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,L,L,BEDA_1_GENERASI_ATAS,Amangtua / Amanguda,Anaha / Anakku,Dongan Tubu,B berada satu generasi di atas A dalam marga/rumpun yang sama.
+RUL_02,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,L,L,BEDA_1_GENERASI_BAWAH,Anaha / Anakku,Amangtua / Amanguda,Dongan Tubu,B berada satu generasi di bawah A dalam marga/rumpun yang sama.
+RUL_03,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,L,L,LEBIH_TUA,Haha / Abang,Anggi,Dongan Tubu,"Sesama laki-laki semarga/serumpun segenerasi, B lebih tua."
+RUL_04,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,L,L,SEBAYA,Haha / Anggi,Haha / Anggi,Dongan Tubu,Sesama laki-laki semarga/serumpun sebaya; disesuaikan urutan sundut.
+RUL_05,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,L,L,LEBIH_MUDA,Anggi,Haha / Abang,Dongan Tubu,"Sesama laki-laki semarga/serumpun segenerasi, B lebih muda."
+RUL_06,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,L,P,ANY,Ito / Iboto,Ito / Iboto,Dongan Tubu,Laki-laki dan perempuan satu marga/rumpun segenerasi saling memanggil Ito.
+RUL_07,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,P,L,ANY,Ito / Iboto,Ito / Iboto,Dongan Tubu,Perempuan dan laki-laki satu marga/rumpun segenerasi saling memanggil Ito.
+RUL_08,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,P,P,LEBIH_TUA,Angkang / Kakak,Anggi,Dongan Tubu,"Sesama perempuan semarga/serumpun segenerasi, B lebih tua."
+RUL_09,1,DONGAN_TUBU,Satu marga atau satu rumpun leluhur,P,P,LEBIH_MUDA,Anggi,Angkang / Kakak,Dongan Tubu,"Sesama perempuan semarga/serumpun segenerasi, B lebih muda."
+RUL_10,2,MARPADAN,Terikat ikatan janji/sumpah padan leluhur,L,L,LEBIH_TUA,Haha / Abang,Anggi,Dongan Tubu (Padan),Marga berbeda rumpun tetapi marpadan; diperlakukan seperti saudara kandung.
+RUL_11,2,MARPADAN,Terikat ikatan janji/sumpah padan leluhur,L,L,LEBIH_MUDA,Anggi,Haha / Abang,Dongan Tubu (Padan),Marga berbeda rumpun tetapi marpadan; diperlakukan seperti saudara kandung.
+RUL_12,2,MARPADAN,Terikat ikatan janji/sumpah padan leluhur,L,P,ANY,Ito / Iboto,Ito / Iboto,Dongan Tubu (Padan),Laki-laki dan perempuan dari marga yang marpadan dilarang menikah dan saling memanggil Ito.
+RUL_13,2,MARPADAN,Terikat ikatan janji/sumpah padan leluhur,P,L,ANY,Ito / Iboto,Ito / Iboto,Dongan Tubu (Padan),Perempuan dan laki-laki dari marga yang marpadan dilarang menikah dan saling memanggil Ito.
+RUL_14,3,B_MARGA_IBU_A,Marga B sama dengan marga ibu A (Pihak Tulang),L,L,BEDA_1_GENERASI_ATAS,Tulang,Bere,Hula-hula,B adalah saudara laki-laki segenerasi ibu A.
+RUL_15,3,B_MARGA_IBU_A,Marga B sama dengan marga ibu A (Pihak Tulang),P,L,BEDA_1_GENERASI_ATAS,Tulang,Ibebere,Hula-hula,B adalah saudara laki-laki segenerasi ibu A (A perempuan).
+RUL_16,3,B_MARGA_IBU_A,Marga B sama dengan marga ibu A (Anak Tulang),L,L,SEBAYA,Lae / Tulang Naposo,Lae / Bere,Hula-hula,B adalah anak laki-laki dari Tulang A (segini/segenerasi).
+RUL_17,3,B_MARGA_IBU_A,Marga B sama dengan marga ibu A (Anak Tulang),L,P,SEBAYA,Pariban,Pariban,Hula-hula,B adalah anak perempuan dari Tulang A (Boru ni Tulang).
+RUL_18,3,B_MARGA_IBU_A,Marga B sama dengan marga ibu A (Anak Tulang),P,P,SEBAYA,Eda,Eda,Hula-hula,Sesama perempuan di mana B adalah boru ni Tulang dari A.
+RUL_19,4,A_MARGA_IBU_B,Marga A sama dengan marga ibu B (A pihak Tulang),L,L,BEDA_1_GENERASI_ATAS,Bere,Tulang,Boru,A adalah Tulang dari B (laki-laki).
+RUL_20,4,A_MARGA_IBU_B,Marga A sama dengan marga ibu B (A pihak Tulang),L,P,BEDA_1_GENERASI_ATAS,Ibebere,Tulang,Boru,A adalah Tulang dari B (perempuan).
+RUL_21,4,A_MARGA_IBU_B,Marga A sama dengan marga ibu B (Anak Namboru),P,L,SEBAYA,Pariban,Pariban,Boru,B adalah anak laki-laki dari Namboru A (Anak ni Namboru).
+RUL_22,5,IBU_A_SAMA_IBU_B,Marga ibu A dan marga ibu B sama (Satu Hula-hula),L,L,LEBIH_TUA,Haha / Abang,Anggi,Dongan Pariban,Ibu mereka bersaudara/semarga; anak-anaknya bersaudara layaknya kandung.
+RUL_23,5,IBU_A_SAMA_IBU_B,Marga ibu A dan marga ibu B sama (Satu Hula-hula),L,P,ANY,Ito / Iboto,Ito / Iboto,Dongan Pariban,Ibu mereka semarga (satu Tulang); dilarang menikah dan saling memanggil Ito.
+RUL_24,5,IBU_A_SAMA_IBU_B,Marga ibu A dan marga ibu B sama (Satu Hula-hula),P,L,ANY,Ito / Iboto,Ito / Iboto,Dongan Pariban,Ibu mereka semarga (satu Tulang); dilarang menikah dan saling memanggil Ito.
+RUL_25,6,B_MARGA_ISTRI_A,Marga B sama dengan marga istri A (Hula-hula),L,L,BEDA_1_GENERASI_ATAS,Amang / Simatua,Hela,Hula-hula,B segenerasi dengan ayah mertua A.
+RUL_26,6,B_MARGA_ISTRI_A,Marga B sama dengan marga istri A (Hula-hula),L,L,SEBAYA,Tunggane / Lae,Lae,Hula-hula,B adalah saudara laki-laki segenerasi istri A.
+RUL_27,6,B_MARGA_ISTRI_A,Marga B sama dengan marga istri A (Hula-hula),L,P,SEBAYA,Inang / Angkang / Anggi,Lae / Ito,Hula-hula,B adalah saudari perempuan dari istri A (Pariban istri).
+RUL_28,7,B_MARGA_SUAMI_A,Marga B sama dengan marga suami A (Keluarga Suami),P,L,BEDA_1_GENERASI_ATAS,Amang / Simatua,Parumaen,Dongan Tubu Suami,B segenerasi dengan ayah mertua A.
+RUL_29,7,B_MARGA_SUAMI_A,Marga B sama dengan marga suami A (Keluarga Suami),P,L,LEBIH_TUA,Amangtua / Haha,Inang / Anggi,Dongan Tubu Suami,B adalah abang dari suami A (sangat dihormati; tabu bersentuhan langsung).
+RUL_30,7,B_MARGA_SUAMI_A,Marga B sama dengan marga suami A (Keluarga Suami),P,L,LEBIH_MUDA,Anggi,Angkang,Dongan Tubu Suami,B adalah adik laki-laki dari suami A.
+RUL_31,7,B_MARGA_SUAMI_A,Marga B sama dengan marga suami A (Keluarga Suami),P,P,SEBAYA,Eda,Eda,Dongan Tubu Suami,B adalah saudara perempuan dari suami A (Namboru dari anak-anak A).
+RUL_32,8,UMUM,Sapaan umum antar marga berbeda tanpa jalur langsung,L,L,BEDA_1_GENERASI_ATAS,Amang / Tulang,Anaha / Bere,Sapaan Umum,Sapaan penghormatan kepada pria yang jauh lebih tua beda marga.
+RUL_33,8,UMUM,Sapaan umum antar marga berbeda tanpa jalur langsung,L,L,SEBAYA,Lae,Lae,Sapaan Umum,Sapaan standar penuh keakraban antar sesama pria Batak berbeda marga.
+RUL_34,8,UMUM,Sapaan umum antar marga berbeda tanpa jalur langsung,L,P,SEBAYA,Ito,Ito,Sapaan Umum,Sapaan sopan standar antara pria dan wanita Batak berbeda marga segenerasi.
+RUL_35,8,UMUM,Sapaan umum antar marga berbeda tanpa jalur langsung,P,L,SEBAYA,Ito,Ito,Sapaan Umum,Sapaan sopan standar antara wanita dan pria Batak berbeda marga segenerasi.
+RUL_36,8,UMUM,Sapaan umum antar marga berbeda tanpa jalur langsung,P,P,SEBAYA,Eda,Eda,Sapaan Umum,Sapaan akrab standar antar sesama wanita Batak berbeda marga segenerasi.

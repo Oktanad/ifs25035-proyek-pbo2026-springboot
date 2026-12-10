@@ -1,0 +1,420 @@
+/* ===== Tema TuturToba: gorga Batak Toba, merah, hitam, putih ===== */
+:root {
+    --tt-red: #B91C1C;
+    --tt-red-dark: #7F1D1D;
+    --tt-red-soft: #FEF2F2;
+    --tt-black: #111111;
+    --tt-line: #E5E7EB;
+
+    --tt-gelap: #120D0D;
+    --tt-sisi: #171111;
+    --tt-garis: #4A2A2A;
+    --tt-aksen: #B04A4A;
+    --tt-terang: #E9E2D8;
+    --tt-redup: #A89E94;
+
+    /* Gambar gorga: taruh di src/main/resources/META-INF/resources/img/ */
+    --tt-gorga: url("/img/gorga-pola.png");
+    --tt-gigi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Crect width='20' height='10' fill='%23111111'/%3E%3Cpolygon points='0,10 10,1 20,10' fill='%23B91C1C'/%3E%3Cpolygon points='5,10 10,5 15,10' fill='%23FFFFFF'/%3E%3C/svg%3E");
+
+    --lumo-primary-color: #B91C1C;
+    --lumo-primary-color-50pct: rgba(185, 28, 28, 0.5);
+    --lumo-primary-color-10pct: rgba(185, 28, 28, 0.1);
+    --lumo-primary-text-color: #B91C1C;
+    --lumo-primary-contrast-color: #FFFFFF;
+    --lumo-secondary-text-color: #374151;
+    --lumo-body-text-color: #111111;
+    --lumo-success-text-color: #166534;
+    --lumo-error-text-color: #B91C1C;
+    --lumo-border-radius-m: 10px;
+    --lumo-border-radius-l: 14px;
+}
+
+/* Latar: pola gorga yang digelapkan, dipakai juga oleh halaman login dan daftar */
+body {
+    min-height: 100vh;
+    background-color: var(--tt-gelap);
+    background-image: linear-gradient(rgba(18, 13, 13, 0.80), rgba(18, 13, 13, 0.88)), var(--tt-gorga);
+    background-size: auto, 150px;
+}
+vaadin-app-layout {
+    background: transparent;
+}
+vaadin-app-layout::part(content) {
+    background: transparent;
+}
+
+/* Pita gorga di awal dan di akhir isi halaman */
+vaadin-app-layout::part(content)::before,
+vaadin-app-layout::part(content)::after {
+    content: "";
+    display: block;
+    height: 64px;
+    flex: none;
+    background: var(--tt-gorga) center / 110px;
+}
+vaadin-app-layout::part(content)::before {
+    border-bottom: 3px solid var(--tt-aksen);
+    margin-bottom: 8px;
+}
+vaadin-app-layout::part(content)::after {
+    border-top: 3px solid var(--tt-aksen);
+    margin-top: 16px;
+}
+
+p { color: #374151; }
+a, a:visited { color: var(--tt-red); }
+
+vaadin-button,
+vaadin-menu-bar-item,
+vaadin-menu-bar-button,
+vaadin-side-nav-item,
+vaadin-drawer-toggle,
+a {
+    cursor: pointer;
+}
+
+/* Header: gradasi hitam ke merah */
+vaadin-app-layout::part(navbar) {
+    background: linear-gradient(90deg, #111111 0%, #7F1D1D 55%, #B91C1C 100%);
+    border-bottom: 3px solid var(--tt-aksen);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    color: #FFFFFF;
+}
+vaadin-app-layout h1 {
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+vaadin-app-layout vaadin-drawer-toggle {
+    color: #FFFFFF;
+}
+vaadin-app-layout vaadin-avatar {
+    --vaadin-avatar-outline-color: #FFFFFF;
+    background: #FFFFFF;
+    color: var(--tt-red-dark);
+}
+
+/* Menu samping: gelap, aksen merah pada menu aktif */
+vaadin-app-layout::part(drawer) {
+    background: var(--tt-sisi);
+    border-inline-end: 1px solid var(--tt-garis);
+}
+vaadin-side-nav [slot="label"] {
+    color: var(--tt-redup);
+    font-size: 0.8rem;
+}
+vaadin-side-nav-item::part(content) {
+    color: var(--tt-terang);
+    border-radius: 8px;
+    margin: 2px 8px;
+    font-weight: 600;
+}
+vaadin-side-nav-item vaadin-icon {
+    color: var(--tt-redup);
+}
+vaadin-side-nav-item:hover::part(content) {
+    background: #2A1818;
+}
+vaadin-side-nav-item[current]::part(content) {
+    background: #3A1E1E;
+    color: #FFFFFF;
+    border-left: 4px solid var(--tt-aksen);
+}
+vaadin-side-nav-item[current] vaadin-icon {
+    color: #E57373;
+}
+
+/* Tombol utama: gradasi merah tua ke merah */
+vaadin-button[theme~="primary"] {
+    background: linear-gradient(90deg, #7F1D1D, #B91C1C);
+    color: #FFFFFF;
+    border-radius: 10px;
+}
+
+/* Dialog: header gradasi hitam ke merah, footer abu-abu muda */
+vaadin-dialog-overlay::part(header) {
+    background: linear-gradient(90deg, #111111, #B91C1C);
+    color: #FFFFFF;
+}
+vaadin-dialog-overlay::part(title) { color: #FFFFFF; }
+vaadin-dialog-overlay::part(footer) {
+    background: #F9FAFB;
+    border-top: 1px solid var(--tt-line);
+    justify-content: flex-end;
+}
+
+/* Kartu: pita motif gigi di bagian atas */
+.page-card {
+    background:
+            var(--tt-gigi) repeat-x left top / auto 10px,
+            #FFFFFF;
+    background-origin: border-box;
+    border: 1px solid var(--tt-line);
+    border-radius: 12px;
+    padding: calc(1.25rem + 10px) 1.25rem 1.25rem 1.25rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.summary-card {
+    flex: 1 1 180px;
+    background: #FFFFFF;
+    border: 1px solid var(--tt-line);
+    border-left: 6px solid var(--tt-red);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+.summary-card:nth-child(even) {
+    border-left-color: var(--tt-black);
+}
+.summary-card .label { font-size: 0.8rem; color: #374151; }
+.summary-card .value { font-size: 1.3rem; font-weight: 700; color: var(--tt-red-dark); }
+
+/* Tabel: judul kolom hitam */
+vaadin-grid { border-radius: 12px; overflow: hidden; }
+vaadin-grid::part(header-cell) {
+    background: var(--tt-black);
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+/* ===== Beranda: banner dengan tokoh gorga ===== */
+.hero-gorga {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(30, 22, 22, 0.92);
+    border: 1.5px solid #9A4444;
+    outline: 1px solid var(--tt-garis);
+    outline-offset: 4px;
+    border-radius: 4px;
+    margin: 4px 0;
+}
+.hero-isi {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 26px;
+}
+.hero-tokoh {
+    height: 190px;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 0 6px rgba(160, 60, 60, 0.45));
+}
+.hero-teks {
+    flex: 1 1 auto;
+    text-align: left;
+}
+.hero-teks h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+    color: #F3ECE2;
+}
+.hero-teks p {
+    color: var(--tt-terang);
+    margin: 4px 0;
+    line-height: 1.6;
+}
+.hero-teks .hero-prinsip {
+    font-style: italic;
+    color: #C9A9A0;
+}
+@media (max-width: 720px) {
+    .hero-isi { flex-direction: column; text-align: center; }
+    .hero-teks { text-align: center; }
+    .hero-tokoh { height: 140px; }
+}
+
+/* ===== Judul bagian, kartu hasil, dan pilihan ===== */
+.bagian-judul {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 6px;
+}
+.bagian-judul .utama {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--tt-black);
+}
+.bagian-judul .arti {
+    font-size: 0.85rem;
+    color: #6B7280;
+}
+
+.chip-baris {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.tutur-kartu {
+    background: #FFFFFF;
+    border: 1px solid var(--tt-line);
+    border-left: 4px solid var(--tt-red);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+}
+.tutur-atas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.tutur-nama {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.tutur-lencana {
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--tt-red-soft);
+    color: var(--tt-red-dark);
+    border: 1px solid #FCA5A5;
+}
+.tutur-kartu p {
+    margin: 6px 0 2px;
+}
+.tutur-meta {
+    font-size: 0.8rem;
+    color: #6B7280;
+}
+.tutur-info {
+    margin: 10px 0 0;
+}
+
+.pilihan-kepala {
+    display: block;
+    font-size: 0.85rem;
+    color: #374151;
+    margin-bottom: 8px;
+}
+.pilihan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+}
+.pilihan-kartu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid var(--tt-line);
+    border-left: 6px solid var(--tt-aksen);
+    border-radius: 6px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pilihan-kartu:hover,
+.pilihan-kartu:focus-visible {
+    border-color: var(--tt-red);
+    box-shadow: 0 2px 8px rgba(185, 28, 28, 0.25);
+    outline: none;
+}
+.pilihan-judul {
+    display: block;
+    font-weight: 700;
+}
+.pilihan-ket {
+    display: block;
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+.penutup-horas {
+    text-align: center;
+    color: #C9BFB4;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 0 14px;
+}
+
+/* ===== Halaman isi: partuturan, adat, tarombo, padan, marga ===== */
+.baris-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    width: 100%;
+}
+.hasil-cek {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+.hasil-panggil {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+}
+.sisi {
+    display: flex;
+    flex-direction: column;
+    background: var(--tt-red-soft);
+    border-left: 5px solid var(--tt-red);
+    border-radius: 6px;
+    padding: 10px 14px;
+}
+.sisi:nth-child(2) {
+    background: #F3F4F6;
+    border-left-color: var(--tt-black);
+}
+.sisi-label { font-size: 0.8rem; color: #374151; }
+.sisi-nilai { font-size: 1.25rem; font-weight: 700; color: var(--tt-red-dark); }
+
+.kamus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+.pilar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+.pilar-kartu {
+    background: #FFFFFF;
+    border: 1px solid var(--tt-line);
+    border-top: 6px solid var(--tt-red);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+.pilar-kartu:nth-child(2) { border-top-color: var(--tt-black); }
+.pilar-nama { display: block; font-size: 1.2rem; font-weight: 800; color: var(--tt-red-dark); }
+.pilar-falsafah { display: block; font-style: italic; color: #374151; margin-bottom: 6px; }
+.jumlah-data { color: #374151; font-size: 0.9rem; }
+
+/* Dialog rincian marga */
+.rincian {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px 14px;
+    width: 100%;
+}
+.rincian-label { font-weight: 700; color: #374151; }
+.rincian-nilai { color: #111111; }
+.chip-kecil {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--tt-red-soft);
+    border: 1px solid #FCA5A5;
+    color: var(--tt-red-dark);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    .hasil-panggil { grid-template-columns: 1fr; }
+    .rincian { grid-template-columns: 1fr; }
+}
