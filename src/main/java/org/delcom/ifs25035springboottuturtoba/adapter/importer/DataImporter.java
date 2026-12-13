@@ -87,10 +87,10 @@ public class DataImporter {
             return;
         }
 
-        jdbc.execute("""
-                TRUNCATE TABLE master_rumpun, master_marga, silsilah_marga, master_partuturan,
-                    rule_partuturan, aturan_padan RESTART IDENTITY
-                """);
+        for (String tabel : new String[]{"master_rumpun", "master_marga", "silsilah_marga",
+                "master_partuturan", "rule_partuturan", "aturan_padan"}) {
+            jdbc.execute("TRUNCATE TABLE " + tabel + " RESTART IDENTITY");
+        }
         data.rumpun.forEach(rumpunRepo::save);
         data.marga.forEach(margaRepo::save);
         data.silsilah.forEach(silsilahRepo::save);
@@ -98,10 +98,12 @@ public class DataImporter {
         data.rules.forEach(ruleRepo::save);
         data.padan.forEach(padanRepo::save);
 
-        jdbc.update("""
-                INSERT INTO import_log (nama, hash, waktu) VALUES (?, ?, now())
-                ON CONFLICT (nama) DO UPDATE SET hash = EXCLUDED.hash, waktu = now()
-                """, NAMA_IMPOR, hashBaru);
+        int diperbarui = jdbc.update(
+                "UPDATE import_log SET hash = ?, waktu = now() WHERE nama = ?", hashBaru, NAMA_IMPOR);
+        if (diperbarui == 0) {
+            jdbc.update("INSERT INTO import_log (nama, hash, waktu) VALUES (?, ?, now())",
+                    NAMA_IMPOR, hashBaru);
+        }
 
         LOG.info("Impor CSV TuturToba selesai: {}", data.ringkas());
         data.peringatan.forEach(p -> LOG.warn("Perhatian data: {}", p));
