@@ -1,10 +1,13 @@
 package org.delcom.peminjamanalatdanruangan.config;
 
+import org.delcom.peminjamanalatdanruangan.adapter.ai.OpenAiCompatibleClient;
 import org.delcom.peminjamanalatdanruangan.adapter.importer.DataImporter;
 import org.delcom.peminjamanalatdanruangan.adapter.repository.JdbcMargaRepository;
 import org.delcom.peminjamanalatdanruangan.adapter.repository.JdbcPadanRepository;
 import org.delcom.peminjamanalatdanruangan.adapter.repository.JdbcPartuturanRepository;
 import org.delcom.peminjamanalatdanruangan.adapter.repository.JdbcRulePartuturanRepository;
+import org.delcom.peminjamanalatdanruangan.adapter.repository.JdbcRumpunRepository;
+import org.delcom.peminjamanalatdanruangan.adapter.repository.JdbcSilsilahRepository;
 import org.delcom.peminjamanalatdanruangan.adapter.repository.JdbcUserRepository;
 import org.delcom.peminjamanalatdanruangan.adapter.repository.SchemaInitializer;
 import org.delcom.peminjamanalatdanruangan.adapter.storage.FileStorage;
@@ -12,10 +15,16 @@ import org.delcom.peminjamanalatdanruangan.domain.repository.IMargaRepository;
 import org.delcom.peminjamanalatdanruangan.domain.repository.IPadanRepository;
 import org.delcom.peminjamanalatdanruangan.domain.repository.IPartuturanRepository;
 import org.delcom.peminjamanalatdanruangan.domain.repository.IRulePartuturanRepository;
+import org.delcom.peminjamanalatdanruangan.domain.repository.IRumpunRepository;
+import org.delcom.peminjamanalatdanruangan.domain.repository.ISilsilahRepository;
 import org.delcom.peminjamanalatdanruangan.domain.repository.IUserRepository;
+import org.delcom.peminjamanalatdanruangan.domain.service.ILlmClient;
 import org.delcom.peminjamanalatdanruangan.usecase.AuthUseCase;
+import org.delcom.peminjamanalatdanruangan.usecase.ManungkunUseCase;
 import org.delcom.peminjamanalatdanruangan.usecase.PartuturanUseCase;
 import org.delcom.peminjamanalatdanruangan.usecase.UserUseCase;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -28,6 +37,8 @@ import javax.sql.DataSource;
 /** Tempat semua objek dirangkai (dependency injection). */
 @Configuration
 public class AppConfig implements WebMvcConfigurer {
+
+    private static final Logger LOG = LoggerFactory.getLogger(AppConfig.class);
 
     private final String uploadDir;
 
@@ -49,6 +60,16 @@ public class AppConfig implements WebMvcConfigurer {
     }
 
     @Bean
+    public IRumpunRepository rumpunRepository(DataSource dataSource, IUserRepository tabelSiap) {
+        return new JdbcRumpunRepository(dataSource);
+    }
+
+    @Bean
+    public ISilsilahRepository silsilahRepository(DataSource dataSource, IUserRepository tabelSiap) {
+        return new JdbcSilsilahRepository(dataSource);
+    }
+
+    @Bean
     public IPartuturanRepository partuturanRepository(DataSource dataSource, IUserRepository tabelSiap) {
         return new JdbcPartuturanRepository(dataSource);
     }
@@ -64,10 +85,12 @@ public class AppConfig implements WebMvcConfigurer {
     }
 
     @Bean
-    public DataImporter dataImporter(DataSource dataSource, IMargaRepository margaRepo,
+    public DataImporter dataImporter(DataSource dataSource, IRumpunRepository rumpunRepo,
+                                     IMargaRepository margaRepo, ISilsilahRepository silsilahRepo,
                                      IPartuturanRepository partuturanRepo,
                                      IRulePartuturanRepository ruleRepo, IPadanRepository padanRepo) {
-        return new DataImporter(dataSource, margaRepo, partuturanRepo, ruleRepo, padanRepo);
+        return new DataImporter(dataSource, rumpunRepo, margaRepo, silsilahRepo,
+                partuturanRepo, ruleRepo, padanRepo);
     }
 
     @Bean
@@ -86,6 +109,23 @@ public class AppConfig implements WebMvcConfigurer {
         return new PartuturanUseCase(partuturanRepo, ruleRepo);
     }
 
+    /** Klien AI. Alamat, kunci, dan model dibaca dari .env (OPENAI_ENDPOINT, OPENAI_KEY, OPENAI_MODEL). */
+    @Bean
+    public ILlmClient llmClient(@Value("${ai.endpoint:}") String endpoint,
+                                @Value("${ai.key:}") String key,
+                                @Value("${ai.model:deepseek-v4-flash}") String model) {
+        return new OpenAiCompatibleClient(endpoint, key, model);
+    }
+
+    @Bean
+    public ManungkunUseCase manungkunUseCase(ILlmClient llm, IMargaRepository margaRepo,
+                                             IRumpunRepository rumpunRepo, ISilsilahRepository silsilahRepo,
+                                             IPartuturanRepository partuturanRepo,
+                                             IRulePartuturanRepository ruleRepo, IPadanRepository padanRepo) {
+        return new ManungkunUseCase(llm, margaRepo, rumpunRepo, silsilahRepo,
+                partuturanRepo, ruleRepo, padanRepo);
+    }
+
     @Bean
     public FileStorage fileStorage() {
         return new FileStorage(uploadDir);
@@ -100,10 +140,28 @@ public class AppConfig implements WebMvcConfigurer {
         return args -> authUseCase.ensureRootAdmin(rootUsername, rootPassword);
     }
 
-    /** Mengisi data marga, partuturan, rule, dan padan dari CSV bila CSV berubah. */
+    /** Mengisi data rumpun, marga, silsilah, partuturan, rule, dan padan dari CSV bila CSV berubah. */
     @Bean
     public ApplicationRunner imporDataTuturToba(DataImporter dataImporter) {
         return args -> dataImporter.imporJikaBerubah();
+    }
+
+    /** Mencatat di log apakah AI sudah siap dan dari mana kuncinya (kunci utuh tidak pernah ditulis). */
+    @Bean
+    public ApplicationRunner infoAi(ILlmClient llm,
+                                    @Value("${ai.model:}") String model,
+                                    @Value("${ai.endpoint:}") String endpoint,
+                                    @Value("${ai.key:}") String key) {
+        return args -> {
+            LOG.info("Manungkun AI: {} (model={}, endpoint={})",
+                    llm.tersedia() ? "siap" : "BELUM DIATUR di .env", model, endpoint);
+            String k = key == null ? "" : key.trim();
+            String ujung = k.length() >= 4 ? k.substring(k.length() - 4) : "(terlalu pendek)";
+            String asal = System.getenv("OPENAI_KEY") != null
+                    ? "VARIABEL WINDOWS (menimpa .env!)" : "file .env";
+            LOG.info("Manungkun AI: kunci dari {} | panjang {} huruf | 4 huruf terakhir: {}",
+                    asal, k.length(), ujung);
+        };
     }
 
     @Override

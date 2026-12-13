@@ -2,62 +2,100 @@ package org.delcom.peminjamanalatdanruangan.framework.view;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.select.Select;
+import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.treegrid.TreeGrid;
+import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import org.delcom.peminjamanalatdanruangan.domain.entity.Marga;
+import org.delcom.peminjamanalatdanruangan.domain.entity.Silsilah;
 import org.delcom.peminjamanalatdanruangan.domain.repository.IMargaRepository;
 import org.delcom.peminjamanalatdanruangan.domain.repository.IPadanRepository;
+import org.delcom.peminjamanalatdanruangan.domain.repository.ISilsilahRepository;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
 
-/** Garis keturunan marga sebagai pohon: marga puncak, lalu cabang-cabangnya. */
+/**
+ * Tarombo sebagai pohon. Pohon disusun dari kolom jalur silsilah: setiap langkah
+ * ("Si Raja Batak", "Guru Tatea Bulan", ...) menjadi satu simpul, dan marga menempel di simpul terakhirnya.
+ */
 @Route(value = "tarombo", layout = MainLayout.class)
 @PageTitle("Tarombo - TuturToba AI")
 public class TaromboView extends VerticalLayout {
 
+    /** Satu simpul pohon. silsilah terisi bila simpul ini adalah sebuah marga. */
+    private static final class Simpul {
+        final String nama;
+        final int generasi;
+        final List<Simpul> anak = new ArrayList<>();
+        Silsilah silsilah;
+
+        Simpul(String nama, int generasi) {
+            this.nama = nama;
+            this.generasi = generasi;
+        }
+    }
+
+    private final ISilsilahRepository silsilahRepo;
     private final IMargaRepository margaRepo;
     private final IPadanRepository padanRepo;
-    private final TreeGrid<Marga> pohon = new TreeGrid<>();
-    private final Select<String> garis = new Select<>();
+    private final TreeGrid<Simpul> pohon = new TreeGrid<>();
+    private final TextField cari = new TextField();
+    private final ComboBox<String> rumpun = new ComboBox<>();
     private final Span jumlah = new Span();
-    private List<Marga> akar = List.of();
+    private List<Simpul> akar = List.of();
+    private List<Simpul> semua = List.of();
 
-    public TaromboView(IMargaRepository margaRepo, IPadanRepository padanRepo) {
+    public TaromboView(ISilsilahRepository silsilahRepo, IMargaRepository margaRepo, IPadanRepository padanRepo) {
+        this.silsilahRepo = silsilahRepo;
         this.margaRepo = margaRepo;
         this.padanRepo = padanRepo;
         setMaxWidth("1200px");
         getStyle().set("margin", "0 auto");
 
-        garis.setLabel("Garis besar");
-        garis.setItems("Guru Tatea Bulan", "Raja Isumbaon");
-        garis.setItemLabelGenerator(g -> g == null ? "Semua" : g);
-        garis.setEmptySelectionAllowed(true);
-        garis.setEmptySelectionCaption("Semua");
-        garis.addValueChangeListener(e -> muat());
+        cari.setLabel("Cari leluhur atau marga");
+        cari.setPlaceholder("Contoh: Sibagot Ni Pohan");
+        cari.setPrefixComponent(VaadinIcon.SEARCH.create());
+        cari.setClearButtonVisible(true);
+        cari.setValueChangeMode(ValueChangeMode.LAZY);
+        cari.addValueChangeListener(e -> muat());
+
+        List<String> daftarRumpun = silsilahRepo.findAll().stream()
+                .map(Silsilah::rumpunUtama).filter(Objects::nonNull).distinct().sorted().toList();
+        rumpun.setLabel("Rumpun");
+        rumpun.setPlaceholder("Semua rumpun");
+        rumpun.setItems(daftarRumpun);
+        rumpun.setClearButtonVisible(true);
+        rumpun.setWidth("300px");
+        rumpun.addValueChangeListener(e -> muat());
 
         Button bukaSemua = new Button("Buka semua", VaadinIcon.ANGLE_DOUBLE_DOWN.create(),
-                e -> pohon.expand(semuaMarga()));
+                e -> pohon.expand(semua));
         Button tutupSemua = new Button("Tutup semua", VaadinIcon.ANGLE_DOUBLE_UP.create(),
-                e -> pohon.collapse(semuaMarga()));
+                e -> pohon.collapse(semua));
 
-        pohon.addHierarchyColumn(Marga::nama).setHeader("Marga").setWidth("320px").setFlexGrow(0);
-        pohon.addColumn(Marga::golonganBesar).setHeader("Garis besar").setWidth("160px").setFlexGrow(0);
-        pohon.addColumn(Marga::rumpunUtama).setHeader("Rumpun").setWidth("160px").setFlexGrow(0);
-        pohon.addColumn(m -> m.catatan() == null ? "" : m.catatan())
-                .setHeader("Catatan").setWidth("240px").setFlexGrow(1);
-        pohon.addComponentColumn(m -> {
+        pohon.addHierarchyColumn(s -> s.nama).setHeader("Leluhur / marga").setWidth("340px").setFlexGrow(0);
+        pohon.addColumn(s -> s.silsilah == null ? "" : s.silsilah.nama())
+                .setHeader("Marga").setWidth("200px").setFlexGrow(1);
+        pohon.addColumn(s -> s.generasi).setHeader("Generasi").setWidth("110px").setFlexGrow(0);
+        pohon.addComponentColumn(s -> {
+            if (s.silsilah == null) {
+                return new Span();
+            }
             Button rincian = new Button(VaadinIcon.INFO_CIRCLE_O.create(),
-                    e -> new MargaRincianDialog(m, margaRepo, padanRepo).open());
+                    e -> MargaRincianDialog.untukSilsilah(s.silsilah, margaRepo, padanRepo).open());
             rincian.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
-            rincian.setAriaLabel("Rincian " + m.nama());
+            rincian.setAriaLabel("Rincian " + s.silsilah.nama());
             return rincian;
         }).setHeader("Rincian").setWidth("100px").setFlexGrow(0);
         GridStyles.apply(pohon);
@@ -65,7 +103,7 @@ public class TaromboView extends VerticalLayout {
         pohon.setAllRowsVisible(true);
         pohon.setWidthFull();
 
-        Div saring = new Div(garis, bukaSemua, tutupSemua);
+        Div saring = new Div(cari, rumpun, bukaSemua, tutupSemua);
         saring.addClassName("baris-form");
         jumlah.addClassName("jumlah-data");
 
@@ -74,34 +112,54 @@ public class TaromboView extends VerticalLayout {
 
         add(Bagian.pengantar(Teks.MENU_TAROMBO, "Silsilah marga",
                         "Menurut tarombo, orang Batak Toba menelusuri leluhurnya ke Si Raja Batak, yang memiliki "
-                                + "dua putra utama: Guru Tatea Bulan dan Raja Isumbaon. Klik panah di sebelah marga "
-                                + "untuk membuka cabangnya, atau pakai tombol Buka semua. Tombol Rincian menampilkan "
-                                + "keterangan lengkap. Versi tarombo bisa berbeda antarkampung."),
+                                + "dua putra utama: Guru Tatea Bulan dan Raja Isumbaon. Klik panah di sebelah leluhur "
+                                + "untuk membuka keturunannya, atau pakai tombol Buka semua. Tombol Rincian muncul "
+                                + "pada baris yang berupa marga. Versi tarombo bisa berbeda antarkampung."),
                 kartu);
         muat();
     }
 
     private void muat() {
-        String pilihan = garis.getValue();
-        akar = margaRepo.findBy(m -> m.parentId() == null || m.parentId().isBlank()).stream()
-                .filter(m -> pilihan == null
-                        || (m.golonganBesar() != null && m.golonganBesar().contains(pilihan)))
+        String k = cari.getValue() == null ? "" : cari.getValue().trim().toLowerCase(Locale.ROOT);
+        String pilihanRumpun = rumpun.getValue();
+        List<Silsilah> data = silsilahRepo.findAll().stream()
+                .filter(s -> pilihanRumpun == null || pilihanRumpun.equals(s.rumpunUtama()))
+                .filter(s -> k.isEmpty() || s.jalurSilsilah().toLowerCase(Locale.ROOT).contains(k))
                 .toList();
-        pohon.setItems(akar, m -> margaRepo.findAnak(m.idMarga()));
-        pohon.expand(akar);
-        jumlah.setText(akar.size() + " marga puncak, " + margaRepo.count() + " marga seluruhnya");
-    }
 
-    /** Semua marga yang sedang tampil di pohon: puncak, lalu cabang, sampai tingkat terdalam. */
-    private List<Marga> semuaMarga() {
-        List<Marga> hasil = new ArrayList<>();
-        List<Marga> tingkat = akar;
-        while (!tingkat.isEmpty()) {
-            hasil.addAll(tingkat);
-            tingkat = tingkat.stream()
-                    .flatMap(m -> margaRepo.findAnak(m.idMarga()).stream())
-                    .toList();
+        Map<String, Simpul> peta = new LinkedHashMap<>();
+        List<Simpul> akarBaru = new ArrayList<>();
+        for (Silsilah s : data) {
+            List<String> langkah = s.langkahJalur();
+            Simpul induk = null;
+            StringBuilder kunci = new StringBuilder();
+            for (int i = 0; i < langkah.size(); i++) {
+                kunci.append(i == 0 ? "" : "→").append(langkah.get(i));
+                Simpul simpul = peta.get(kunci.toString());
+                if (simpul == null) {
+                    simpul = new Simpul(langkah.get(i), i + 1);
+                    peta.put(kunci.toString(), simpul);
+                    if (induk == null) {
+                        akarBaru.add(simpul);
+                    } else {
+                        induk.anak.add(simpul);
+                    }
+                }
+                induk = simpul;
+            }
+            if (induk != null && induk.silsilah == null) {
+                induk.silsilah = s;
+            }
         }
-        return hasil;
+
+        akar = akarBaru;
+        semua = new ArrayList<>(peta.values());
+        pohon.setItems(akar, s -> s.anak);
+        if (k.isEmpty()) {
+            pohon.expand(akar);
+        } else {
+            pohon.expand(semua);
+        }
+        jumlah.setText(data.size() + " marga dari " + silsilahRepo.count() + " dalam silsilah");
     }
 }

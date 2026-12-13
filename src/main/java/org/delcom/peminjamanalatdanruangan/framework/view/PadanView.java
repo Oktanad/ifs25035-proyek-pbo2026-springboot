@@ -41,6 +41,8 @@ public class PadanView extends VerticalLayout {
         grid.addColumn(Padan::margaA).setHeader("Marga").setFlexGrow(1);
         grid.addColumn(Padan::margaB).setHeader("Berpadan dengan").setFlexGrow(1);
         grid.addColumn(Padan::cakupan).setHeader("Cakupan").setFlexGrow(1);
+        grid.addColumn(p -> p.mencakupSeluruh() == null ? "" : p.mencakupSeluruh())
+                .setHeader("Keturunan yang terikat").setFlexGrow(1);
         grid.addColumn(p -> p.keterangan() == null ? "" : p.keterangan()).setHeader("Keterangan").setFlexGrow(3);
         GridStyles.apply(grid);
         grid.addThemeVariants(GridVariant.LUMO_WRAP_CELL_CONTENT);

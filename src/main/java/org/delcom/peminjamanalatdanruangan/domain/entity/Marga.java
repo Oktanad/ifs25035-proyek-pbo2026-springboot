@@ -1,36 +1,38 @@
 package org.delcom.peminjamanalatdanruangan.domain.entity;
 
-/** Satu simpul pohon marga (master_marga.csv). parentId kosong (null) berarti marga puncak. */
+/**
+ * Satu marga beserta sub-marga/cabangnya (Daftar_Marga_Batak_Toba_dan_Sub_Marga.csv).
+ * subMargaCabang berisi daftar cabang dipisah koma, atau null bila tidak ada.
+ */
 public record Marga(
         String idMarga,
         String nama,
-        String parentId,
-        int level,
-        String golonganBesar,
         String rumpunUtama,
         String margaInduk,
-        boolean mandiri,
-        String catatan) {
+        String subMargaCabang,
+        String jalurSilsilah) {
 
-    /**
-     * True bila teks cocok dengan nama marga ini. Cocok dengan nama lengkap dan nama sebelum kurung.
-     * Khusus marga puncak (level 1), isi kurung juga cocok: "Silalahi" cocok dengan
-     * "Silahisabungan (Silalahi)", tetapi tidak dengan "Sidabutar (Silalahi)".
-     */
+    /** Nama tanpa keterangan kurung: "Rambe (Borbor)" menjadi "Rambe". */
+    public String namaDasar() {
+        int buka = nama.indexOf('(');
+        return buka > 0 ? nama.substring(0, buka).trim() : nama;
+    }
+
+    /** True bila teks sama dengan nama lengkap atau nama dasar marga ini (huruf besar/kecil diabaikan). */
     public boolean punyaNama(String teks) {
         if (teks == null || teks.isBlank()) {
             return false;
         }
         String t = teks.trim();
-        if (nama.equalsIgnoreCase(t)) {
-            return true;
+        return nama.equalsIgnoreCase(t) || namaDasar().equalsIgnoreCase(t);
+    }
+
+    /** Daftar cabang sebagai list; kosong bila tidak ada. */
+    public java.util.List<String> daftarCabang() {
+        if (subMargaCabang == null) {
+            return java.util.List.of();
         }
-        int buka = nama.indexOf('(');
-        int tutup = nama.lastIndexOf(')');
-        if (buka > 0 && tutup > buka) {
-            return nama.substring(0, buka).trim().equalsIgnoreCase(t)
-                    || (level == 1 && nama.substring(buka + 1, tutup).trim().equalsIgnoreCase(t));
-        }
-        return false;
+        return java.util.Arrays.stream(subMargaCabang.split(","))
+                .map(String::trim).filter(s -> !s.isEmpty()).toList();
     }
 }

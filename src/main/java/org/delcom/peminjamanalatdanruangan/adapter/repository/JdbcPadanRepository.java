@@ -11,16 +11,18 @@ public class JdbcPadanRepository extends JdbcCrudRepository<Padan> implements IP
     public JdbcPadanRepository(DataSource dataSource) {
         super(dataSource, "aturan_padan", "id_padan", "Padan", (rs, n) -> new Padan(
                 rs.getString("id_padan"), rs.getString("marga_a"), rs.getString("marga_b"),
-                rs.getString("cakupan_padan"), rs.getString("keterangan_adat")));
+                rs.getString("cakupan_padan"), rs.getString("mencakup_seluruh_keturunan"),
+                rs.getString("keterangan_adat")));
     }
 
     @Override
     public Padan save(Padan p) {
         jdbc.update("""
-                INSERT INTO aturan_padan (id_padan, marga_a, marga_b, cakupan_padan, keterangan_adat)
-                VALUES (?,?,?,?,?)
+                INSERT INTO aturan_padan (id_padan, marga_a, marga_b, cakupan_padan,
+                    mencakup_seluruh_keturunan, keterangan_adat)
+                VALUES (?,?,?,?,?,?)
                 """,
-                p.idPadan(), p.margaA(), p.margaB(), p.cakupan(), p.keterangan());
+                p.idPadan(), p.margaA(), p.margaB(), p.cakupan(), p.mencakupSeluruh(), p.keterangan());
         return p;
     }
 
@@ -28,10 +30,11 @@ public class JdbcPadanRepository extends JdbcCrudRepository<Padan> implements IP
     public Padan update(Padan p) throws EntityNotFoundException {
         findById(p.idPadan());
         jdbc.update("""
-                UPDATE aturan_padan SET marga_a = ?, marga_b = ?, cakupan_padan = ?, keterangan_adat = ?
+                UPDATE aturan_padan SET marga_a = ?, marga_b = ?, cakupan_padan = ?,
+                    mencakup_seluruh_keturunan = ?, keterangan_adat = ?
                 WHERE id_padan = ?
                 """,
-                p.margaA(), p.margaB(), p.cakupan(), p.keterangan(), p.idPadan());
+                p.margaA(), p.margaB(), p.cakupan(), p.mencakupSeluruh(), p.keterangan(), p.idPadan());
         return p;
     }
 }

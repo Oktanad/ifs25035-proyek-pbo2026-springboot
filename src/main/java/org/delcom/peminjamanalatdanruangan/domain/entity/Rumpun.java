@@ -1,38 +1,25 @@
 package org.delcom.peminjamanalatdanruangan.domain.entity;
 
-public class Rumpun {
+/** Satu rumpun besar leluhur (Master_Rumpun_Batak_Toba_Lengkap.csv). */
+public record Rumpun(
+        String idRumpun,
+        String nama,
+        String golonganUtama,
+        String leluhurPangkal,
+        String jalurSilsilah,
+        String margaIndukUtama,
+        String keteranganAdat) {
 
-    private int id;
-    private String nama;
-    private String induk;
-    private String keturunan;
-    private String keterangan;
-    private String kelompok;
-
-    public Rumpun(int id, String nama, String induk, String keturunan, String keterangan, String kelompok) {
-        this.id = id;
-        this.nama = nama;
-        this.induk = induk;
-        this.keturunan = keturunan;
-        this.keterangan = keterangan;
-        this.kelompok = kelompok;
+    /**
+     * True bila teks menunjuk rumpun ini. Cocok dengan nama persis atau dengan teks yang
+     * memuat nama itu dalam kurung: "Guru Tatea Bulan (Naimarata)" cocok dengan rumpun "Naimarata".
+     */
+    public boolean cocok(String teks) {
+        if (teks == null || teks.isBlank()) {
+            return false;
+        }
+        String t = teks.trim();
+        return nama.equalsIgnoreCase(t)
+                || t.toLowerCase().endsWith("(" + nama.toLowerCase() + ")");
     }
-
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
-
-    public String getNama() { return nama; }
-    public void setNama(String nama) { this.nama = nama; }
-
-    public String getInduk() { return induk; }
-    public void setInduk(String induk) { this.induk = induk; }
-
-    public String getKeturunan() { return keturunan; }
-    public void setKeturunan(String keturunan) { this.keturunan = keturunan; }
-
-    public String getKeterangan() { return keterangan; }
-    public void setKeterangan(String keterangan) { this.keterangan = keterangan; }
-
-    public String getKelompok() { return kelompok; }
-    public void setKelompok(String kelompok) { this.kelompok = kelompok; }
 }

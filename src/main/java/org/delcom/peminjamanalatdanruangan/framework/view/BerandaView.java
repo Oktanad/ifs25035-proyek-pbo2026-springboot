@@ -37,6 +37,7 @@ public class BerandaView extends VerticalLayout {
 
     public BerandaView(IPartuturanRepository partuturanRepo) {
         this.partuturanRepo = partuturanRepo;
+        setWidthFull();
         setMaxWidth("980px");
         getStyle().set("margin", "0 auto");
         add(buatHero(), buatAsalMuasal(), buatPencarian(), buatPilihan(), buatPenutup());
@@ -147,6 +148,7 @@ public class BerandaView extends VerticalLayout {
         grid.addClassName("pilihan-grid");
 
         Div blok = new Div(kepala, grid);
+        blok.setWidthFull();
         return blok;
     }
 

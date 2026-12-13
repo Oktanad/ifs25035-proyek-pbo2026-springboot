@@ -1,0 +1,38 @@
+package org.delcom.peminjamanalatdanruangan.adapter.repository;
+
+import org.delcom.peminjamanalatdanruangan.domain.entity.Silsilah;
+import org.delcom.peminjamanalatdanruangan.domain.exception.EntityNotFoundException;
+import org.delcom.peminjamanalatdanruangan.domain.repository.ISilsilahRepository;
+
+import javax.sql.DataSource;
+
+public class JdbcSilsilahRepository extends JdbcCrudRepository<Silsilah> implements ISilsilahRepository {
+
+    public JdbcSilsilahRepository(DataSource dataSource) {
+        super(dataSource, "silsilah_marga", "id_silsilah", "Silsilah", (rs, n) -> new Silsilah(
+                rs.getString("id_silsilah"), rs.getString("nama_marga"), rs.getString("rumpun_utama"),
+                rs.getString("marga_induk"), rs.getInt("generasi_ke"), rs.getString("jalur_silsilah")));
+    }
+
+    @Override
+    public Silsilah save(Silsilah s) {
+        jdbc.update("""
+                INSERT INTO silsilah_marga (id_silsilah, nama_marga, rumpun_utama, marga_induk, generasi_ke, jalur_silsilah)
+                VALUES (?,?,?,?,?,?)
+                """,
+                s.idSilsilah(), s.nama(), s.rumpunUtama(), s.margaInduk(), s.generasiKe(), s.jalurSilsilah());
+        return s;
+    }
+
+    @Override
+    public Silsilah update(Silsilah s) throws EntityNotFoundException {
+        findById(s.idSilsilah());
+        jdbc.update("""
+                UPDATE silsilah_marga SET nama_marga = ?, rumpun_utama = ?, marga_induk = ?,
+                    generasi_ke = ?, jalur_silsilah = ?
+                WHERE id_silsilah = ?
+                """,
+                s.nama(), s.rumpunUtama(), s.margaInduk(), s.generasiKe(), s.jalurSilsilah(), s.idSilsilah());
+        return s;
+    }
+}

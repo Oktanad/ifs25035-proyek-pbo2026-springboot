@@ -4,8 +4,8 @@ import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.select.Select;
@@ -22,91 +22,103 @@ import org.delcom.peminjamanalatdanruangan.usecase.PartuturanUseCase;
 
 import java.util.List;
 
-/** Kamus sapaan dan pengecek panggilan berdasarkan aturan partuturan. */
+/** Cek panggilan (hasil langsung muncul) dan kamus istilah (muncul setelah mencari). */
 @Route(value = "partuturan", layout = MainLayout.class)
 @PageTitle("Partuturan - TuturToba AI")
 public class PartuturanView extends VerticalLayout {
 
     private static final List<String> KATEGORI = List.of("Dongan Tubu", "Hula-hula", "Boru", "Umum");
+    private static final List<String> CONTOH = List.of("Tulang", "Namboru", "Pariban", "Lae", "Bere");
     private static final List<RelasiUsia> URUTAN_USIA = List.of(
             RelasiUsia.BEDA_1_GENERASI_ATAS, RelasiUsia.LEBIH_TUA, RelasiUsia.SEBAYA,
             RelasiUsia.LEBIH_MUDA, RelasiUsia.BEDA_1_GENERASI_BAWAH);
 
     private final PartuturanUseCase useCase;
 
-    private final Select<JenisKelamin> kamu = new Select<>();
-    private final Select<JenisKelamin> lawan = new Select<>();
+    private final PilihanTunggal<JenisKelamin> kamu = new PilihanTunggal<>(
+            "1. Kamu adalah", List.of(JenisKelamin.values()), PartuturanView::labelJenis, false);
+    private final PilihanTunggal<JenisKelamin> lawan = new PilihanTunggal<>(
+            "2. Lawan bicaramu adalah", List.of(JenisKelamin.values()), PartuturanView::labelJenis, false);
     private final Select<String> hubungan = new Select<>();
-    private final Select<RelasiUsia> usia = new Select<>();
+    private final PilihanTunggal<RelasiUsia> usia = new PilihanTunggal<>(
+            "4. Usia lawan bicara dibanding kamu (boleh dilewati)", URUTAN_USIA, PartuturanView::labelUsia, true);
     private final Div hasilCek = new Div();
 
     private final TextField cari = new TextField();
-    private final Select<String> kategori = new Select<>();
-    private final Select<JenisKelamin> untuk = new Select<>();
+    private final PilihanTunggal<String> kategori = new PilihanTunggal<>("Kategori", KATEGORI, k -> k, true);
     private final Span jumlah = new Span();
-    private final Div kamus = new Div();
+    private final Div hasilKamus = new Div();
+    private final Button sembunyikan = new Button("Sembunyikan daftar", VaadinIcon.ANGLE_UP.create());
+    private Div panelAwal;
+    private boolean tampilSemua = false;
 
     public PartuturanView(PartuturanUseCase useCase) {
         this.useCase = useCase;
+        setWidthFull();
         setMaxWidth("980px");
         getStyle().set("margin", "0 auto");
         add(Bagian.pengantar(Teks.MENU_PARTUTURAN, "Sistem panggilan kekerabatan",
                         "Di Batak Toba, orang saling menyapa dengan istilah kekerabatan, bukan nama. "
                                 + "Cek panggilan yang tepat untuk lawan bicaramu, atau telusuri kamus istilahnya."),
                 buatCek(), buatKamus());
+        perbaruiCek();
         tampilkanKamus();
     }
 
     // ---------- Cek panggilan ----------
 
     private Component buatCek() {
-        kamu.setLabel("Kamu");
-        kamu.setItems(JenisKelamin.values());
-        kamu.setItemLabelGenerator(PartuturanView::labelJenis);
-
-        lawan.setLabel("Lawan bicara");
-        lawan.setItems(JenisKelamin.values());
-        lawan.setItemLabelGenerator(PartuturanView::labelJenis);
-
-        hubungan.setLabel("Hubungan marga");
+        hubungan.setLabel("3. Hubungan marga (boleh dilewati)");
         hubungan.setItems(useCase.daftarKondisi());
         hubungan.setItemLabelGenerator(k -> k == null ? "Belum tahu" : labelKondisi(k));
         hubungan.setEmptySelectionAllowed(true);
         hubungan.setEmptySelectionCaption("Belum tahu");
-        hubungan.setWidth("340px");
+        hubungan.setWidth("380px");
+        hubungan.setMaxWidth("100%");
+        hubungan.addValueChangeListener(e -> perbaruiCek());
 
-        usia.setLabel("Usia lawan bicara");
-        usia.setItems(URUTAN_USIA);
-        usia.setItemLabelGenerator(u -> u == null ? "Belum tahu" : labelUsia(u));
-        usia.setEmptySelectionAllowed(true);
-        usia.setEmptySelectionCaption("Belum tahu");
-        usia.setWidth("300px");
+        kamu.addPerubahanListener(v -> perbaruiCek());
+        lawan.addPerubahanListener(v -> perbaruiCek());
+        usia.addPerubahanListener(v -> perbaruiCek());
 
-        Button cek = new Button("Cek panggilan", VaadinIcon.SEARCH.create(), e -> tampilkanCek());
-        cek.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        Button ulang = new Button("Atur ulang", VaadinIcon.REFRESH.create(), e -> aturUlang());
+        ulang.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
 
-        Div form = new Div(kamu, lawan, hubungan, usia, cek);
-        form.addClassName("baris-form");
+        Div atas = new Div(kamu, lawan);
+        atas.addClassName("baris-form");
+        Div bawah = new Div(hubungan, ulang);
+        bawah.addClassName("baris-form");
         hasilCek.addClassName("hasil-cek");
 
         PageCard kartu = new PageCard();
-        kartu.add(Bagian.judul("Cek panggilan", "Mau menyapa siapa?"),
-                new Paragraph("Pilih jenis kelamin kamu dan lawan bicara. Hubungan marga dan usia boleh "
-                        + "dikosongkan, nanti semua kemungkinan ditampilkan."),
-                form, hasilCek);
+        kartu.add(Bagian.judul("Cek panggilan", "Hasilnya langsung muncul"), atas, usia, bawah, hasilCek);
         return kartu;
     }
 
-    private void tampilkanCek() {
+    private void aturUlang() {
+        kamu.setValue(null);
+        lawan.setValue(null);
+        usia.setValue(null);
+        hubungan.setValue(null);
+    }
+
+    private void perbaruiCek() {
         hasilCek.removeAll();
+        if (kamu.getValue() == null || lawan.getValue() == null) {
+            hasilCek.add(Bagian.info("Pilih jenis kelamin kamu dan lawan bicaramu, hasilnya langsung muncul di sini."));
+            return;
+        }
         try {
             List<RulePartuturan> cocok = useCase.tentukan(kamu.getValue(), lawan.getValue(),
                     hubungan.getValue(), usia.getValue());
             if (cocok.isEmpty()) {
                 hasilCek.add(Bagian.info(Teks.PERMISI + ", belum ada aturan untuk kombinasi itu. "
-                        + "Coba ubah hubungan marga atau usianya, atau kosongkan agar semua kemungkinan muncul."));
+                        + "Coba ubah hubungan marga atau usianya, atau lepas pilihannya agar semua kemungkinan muncul."));
                 return;
             }
+            Span banyak = new Span(cocok.size() + " kemungkinan sesuai pilihanmu");
+            banyak.addClassName("jumlah-data");
+            hasilCek.add(banyak);
             cocok.forEach(r -> hasilCek.add(kartuAturan(r)));
         } catch (DomainException e) {
             hasilCek.add(Bagian.info(e.getMessage()));
@@ -155,42 +167,77 @@ public class PartuturanView extends VerticalLayout {
         cari.setPlaceholder("Contoh: Tulang");
         cari.setPrefixComponent(VaadinIcon.SEARCH.create());
         cari.setClearButtonVisible(true);
+        cari.setWidth("380px");
+        cari.setMaxWidth("100%");
         cari.setValueChangeMode(ValueChangeMode.LAZY);
         cari.addValueChangeListener(e -> tampilkanKamus());
+        kategori.addPerubahanListener(v -> tampilkanKamus());
 
-        kategori.setLabel("Kategori");
-        kategori.setItems(KATEGORI);
-        kategori.setItemLabelGenerator(k -> k == null ? "Semua kategori" : k);
-        kategori.setEmptySelectionAllowed(true);
-        kategori.setEmptySelectionCaption("Semua kategori");
-        kategori.addValueChangeListener(e -> tampilkanKamus());
-
-        untuk.setLabel("Untuk");
-        untuk.setItems(JenisKelamin.values());
-        untuk.setItemLabelGenerator(j -> j == null ? "Semua" : j.getLabel());
-        untuk.setEmptySelectionAllowed(true);
-        untuk.setEmptySelectionCaption("Semua");
-        untuk.addValueChangeListener(e -> tampilkanKamus());
-
-        Div saring = new Div(cari, kategori, untuk);
-        saring.addClassName("baris-form");
         jumlah.addClassName("jumlah-data");
-        kamus.addClassName("kamus-grid");
+        hasilKamus.addClassName("kamus-grid");
+        sembunyikan.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+        sembunyikan.addClickListener(e -> {
+            tampilSemua = false;
+            tampilkanKamus();
+        });
+        panelAwal = buatPanelAwal();
+
+        Div saring = new Div(cari);
+        saring.addClassName("baris-form");
 
         PageCard kartu = new PageCard();
-        kartu.add(Bagian.judul("Kamus partuturan", "Daftar istilah panggilan"), saring, jumlah, kamus);
+        kartu.add(Bagian.judul("Kamus partuturan", "Cari istilah panggilan"), saring, kategori,
+                panelAwal, jumlah, hasilKamus, sembunyikan);
         return kartu;
     }
 
+    private Div buatPanelAwal() {
+        int total = useCase.kamus("", null, null).size();
+
+        Icon ikon = VaadinIcon.SEARCH.create();
+        Span teks = new Span("Ketik istilah atau pilih kategori untuk mulai mencari.");
+        teks.addClassName("panel-awal-teks");
+
+        Div contoh = new Div();
+        contoh.addClassName("chip-baris");
+        for (String c : CONTOH) {
+            Button b = new Button(c, e -> cari.setValue(c));
+            b.addClassName("pilihan-chip");
+            contoh.add(b);
+        }
+
+        Button semua = new Button("Tampilkan semua istilah (" + total + ")", VaadinIcon.LIST.create(), e -> {
+            tampilSemua = true;
+            tampilkanKamus();
+        });
+        semua.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        Div panel = new Div(ikon, teks, contoh, semua);
+        panel.addClassName("panel-awal");
+        return panel;
+    }
+
     private void tampilkanKamus() {
-        kamus.removeAll();
-        List<Partuturan> hasil = useCase.kamus(cari.getValue(), kategori.getValue(), untuk.getValue());
-        jumlah.setText(hasil.size() + " istilah");
-        if (hasil.isEmpty()) {
-            kamus.add(Bagian.info(Teks.PERMISI + ", tidak ada istilah yang cocok dengan pencarianmu."));
+        String kata = cari.getValue() == null ? "" : cari.getValue();
+        boolean mencari = !kata.isBlank() || kategori.getValue() != null;
+        boolean tampil = mencari || tampilSemua;
+
+        panelAwal.setVisible(!tampil);
+        hasilKamus.setVisible(tampil);
+        jumlah.setVisible(tampil);
+        sembunyikan.setVisible(tampil && tampilSemua && !mencari);
+        hasilKamus.removeAll();
+        if (!tampil) {
             return;
         }
-        hasil.forEach(p -> kamus.add(PartuturanKartu.buat(p)));
+
+        List<Partuturan> hasil = useCase.kamus(kata, kategori.getValue(), null);
+        jumlah.setText(hasil.size() + " istilah");
+        if (hasil.isEmpty()) {
+            hasilKamus.add(Bagian.info(Teks.PERMISI + ", tidak ada istilah yang cocok dengan pencarianmu."));
+            return;
+        }
+        hasil.forEach(p -> hasilKamus.add(PartuturanKartu.buat(p)));
     }
 
     // ---------- Label ----------

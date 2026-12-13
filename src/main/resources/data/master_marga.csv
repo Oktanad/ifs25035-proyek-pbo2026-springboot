@@ -1,214 +1,174 @@
-id_marga,nama_marga,parent_id,level_hierarki,golongan_besar,rumpun_utama,marga_induk,status_mandiri,catatan_adat
-MRG_LIMBONG,Limbong,,1,Guru Tatea Bulan,Limbong Mulana,Limbong,Ya,Induk rumpun Limbong Mulana
-MRG_LMB_HABEAHAN,Habeahan,MRG_LIMBONG,2,Guru Tatea Bulan,Limbong Mulana,Limbong,Ya,Putra pertama Langgat Limbong
-MRG_LMB_SIHOLE,Sihole,MRG_LIMBONG,2,Guru Tatea Bulan,Limbong Mulana,Limbong,Ya,Putra kedua Langgat Limbong
-MRG_LMB_PALIARAJA,Palia Raja,MRG_LIMBONG,2,Guru Tatea Bulan,Limbong Mulana,Limbong,Ya,Cabang Limbong
-MRG_SAGALA,Sagala,,1,Guru Tatea Bulan,Sagala Raja,Sagala,Ya,Induk rumpun Sagala Raja
-MRG_SGL_HUTABAGAS,Sagala Hutabagas,MRG_SAGALA,2,Guru Tatea Bulan,Sagala Raja,Sagala,Tidak,Cabang Sagala
-MRG_SGL_HUTAURAT,Sagala Hutaurat,MRG_SAGALA,2,Guru Tatea Bulan,Sagala Raja,Sagala,Tidak,Cabang Sagala
-MRG_SGL_HUTABALIAN,Sagala Hutabalian,MRG_SAGALA,2,Guru Tatea Bulan,Sagala Raja,Sagala,Tidak,Cabang Sagala
-MRG_MALAU,Malau,,1,Guru Tatea Bulan,Silau Raja,Malau,Ya,Rumpun Silau Raja
-MRG_MLU_PASE,Malau Pase,MRG_MALAU,2,Guru Tatea Bulan,Silau Raja,Malau,Tidak,Cabang Malau
-MRG_MLU_LAMBEAN,Malau Lambean,MRG_MALAU,2,Guru Tatea Bulan,Silau Raja,Malau,Tidak,Cabang Malau
-MRG_MANIK_SILAU,Manik (Manik Raja),,1,Guru Tatea Bulan,Silau Raja,Manik,Ya,Rumpun Silau Raja (berbeda dengan Manik Dairi)
-MRG_AMBARITA,Ambarita,,1,Guru Tatea Bulan,Silau Raja,Ambarita,Ya,Rumpun Silau Raja
-MRG_GURNING,Gurning,,1,Guru Tatea Bulan,Silau Raja,Gurning,Ya,Rumpun Silau Raja
-MRG_SINAGA,Sinaga,,1,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Ya,Induk marga Sinaga
-MRG_SNG_BONOR,Sinaga Bonor,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang utama Sinaga
-MRG_SNG_RATUS,Sinaga Ratus,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang utama Sinaga
-MRG_SNG_URUK,Sinaga Uruk,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang utama Sinaga
-MRG_SNG_SIMANJORANG,Simanjorang,MRG_SNG_URUK,3,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Ya,Keturunan Jorang Raja (Sinaga Uruk)
-MRG_SNG_SIMANDALAHI,Simandalahi,MRG_SNG_URUK,3,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Ya,Alias: Mandalahi; keturunan Jorang Raja
-MRG_SNG_SIMAIBANG,Simaibang,MRG_SNG_URUK,3,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Ya,Keturunan Jorang Raja (Sinaga Uruk)
-MRG_SNG_PORTI,Sinaga Porti,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang Sinaga
-MRG_SNG_BARITARAJA,Sinaga Barita Raja,MRG_SINAGA,2,Guru Tatea Bulan,Si Raja Lontung,Sinaga,Tidak,Cabang Sinaga
-MRG_SITUMORANG,Situmorang,,1,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,Situmorang Sipitu Ama
-MRG_STM_LUMBANPANDE,Situmorang Lumbanpande,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Tidak,Cabang Situmorang
-MRG_STM_LUMBANNAHOR,Situmorang Lumbannahor,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Tidak,Cabang Situmorang
-MRG_STM_SUHUTNIHUTA,Situmorang Suhutnihuta,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Tidak,Cabang Situmorang
-MRG_STM_SIRINGORINGO,Siringoringo,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,Sub-marga mandiri Situmorang
-MRG_STM_RUMAPEA,Rumapea,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,Garis Tuan Ringo Situmorang (berbeda dengan Hutapea)
-MRG_STM_SITOHANG,Sitohang,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,"Garis Ompu Bona Ni Onan (Uruk, Tongatonga, Toruan)"
-MRG_STM_PADANG,Padang,MRG_SITUMORANG,2,Guru Tatea Bulan,Si Raja Lontung,Situmorang,Ya,Afiliasi Situmorang di wilayah Pakpak/Dairi
-MRG_PANDIANGAN,Pandiangan,,1,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Induk marga Pandiangan / Raja Sonang
-MRG_GULTOM,Gultom,MRG_PANDIANGAN,2,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Anak pertama Raja Sonang
-MRG_SAMOSIR,Samosir,MRG_PANDIANGAN,2,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Anak kedua Raja Sonang
-MRG_SMR_SIDARI,Sidari,MRG_SAMOSIR,3,Guru Tatea Bulan,Si Raja Lontung,Samosir,Ya,Cabang marga Samosir
-MRG_SMR_HARIANJA,Harianja,MRG_SMR_SIDARI,4,Guru Tatea Bulan,Si Raja Lontung,Samosir,Ya,Keturunan Sidari / Samosir
-MRG_PAKPAHAN,Pakpahan,MRG_PANDIANGAN,2,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Anak ketiga Raja Sonang
-MRG_PKP_HUTANAMORA,Hutanamora,MRG_PAKPAHAN,3,Guru Tatea Bulan,Si Raja Lontung,Pakpahan,Ya,Cabang Toga Pakpahan dari Onan Runggu
-MRG_PKP_LUMBANBOSI,Pakpahan Lumbanbosi,MRG_PAKPAHAN,3,Guru Tatea Bulan,Si Raja Lontung,Pakpahan,Tidak,Cabang Pakpahan
-MRG_PKP_SIGODANGPOHUL,Pakpahan Sigodangpohul,MRG_PAKPAHAN,3,Guru Tatea Bulan,Si Raja Lontung,Pakpahan,Tidak,Cabang Pakpahan
-MRG_SITINJAK,Sitinjak,MRG_PANDIANGAN,2,Guru Tatea Bulan,Si Raja Lontung,Pandiangan,Ya,Anak keempat Raja Sonang
-MRG_NAINGGOLAN,Nainggolan,,1,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Induk marga Nainggolan
-MRG_NGL_LUMBANTUNGKUP,Nainggolan Lumbantungkup,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Tidak,Cabang Nainggolan
-MRG_NGL_LUMBANRAJA,Nainggolan Lumbanraja,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Tidak,Cabang Nainggolan
-MRG_NGL_LUMBANSIANTAR,Nainggolan Lumbansiantar,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Tidak,Cabang Nainggolan
-MRG_NGL_HUTABALIAN,Nainggolan Hutabalian,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Tidak,Cabang Nainggolan
-MRG_NGL_PARHUSIP,Parhusip,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Sub-marga Nainggolan
-MRG_NGL_SIAHAAN,Siahaan Nainggolan,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Berbeda garis dengan Siahaan Sibagot Ni Pohan
-MRG_NGL_MAHULAE,Mahulae,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Cabang Pusuk Parlilitan (Tuan Ampir Guru Panuju)
-MRG_NGL_PUSUK,Pusuk,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Cabang Pusuk Parlilitan
-MRG_NGL_BUATON,Buaton,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Cabang Pusuk Parlilitan
-MRG_NGL_SIPAPAGA,Sipapaga,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Alias: Siampapaga; sub-marga Nainggolan
-MRG_NGL_BATUARA,Batuara,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Sub-marga Nainggolan
-MRG_NGL_SIBORO,Siboro,MRG_NAINGGOLAN,2,Guru Tatea Bulan,Si Raja Lontung,Nainggolan,Ya,Sub-marga Nainggolan
-MRG_SIMATUPANG,Simatupang,,1,Guru Tatea Bulan,Si Raja Lontung,Simatupang,Ya,Induk marga Simatupang
-MRG_SMTP_TOGATOROP,Togatorop,MRG_SIMATUPANG,2,Guru Tatea Bulan,Si Raja Lontung,Simatupang,Ya,Anak pertama Simatupang
-MRG_SMTP_SIANTURI,Sianturi,MRG_SIMATUPANG,2,Guru Tatea Bulan,Si Raja Lontung,Simatupang,Ya,Anak kedua Simatupang
-MRG_SMTP_SIBURIAN,Siburian,MRG_SIMATUPANG,2,Guru Tatea Bulan,Si Raja Lontung,Simatupang,Ya,Anak ketiga Simatupang
-MRG_ARITONANG,Aritonang,,1,Guru Tatea Bulan,Si Raja Lontung,Aritonang,Ya,Induk marga Aritonang
-MRG_ART_OMPUSUNGGU,Ompusunggu,MRG_ARITONANG,2,Guru Tatea Bulan,Si Raja Lontung,Aritonang,Ya,Anak sulung Toga Aritonang
-MRG_ART_RAJAGUKGUK,Rajagukguk,MRG_ARITONANG,2,Guru Tatea Bulan,Si Raja Lontung,Aritonang,Ya,Anak kedua Toga Aritonang
-MRG_ART_SIMAREMARE,Simaremare,MRG_ARITONANG,2,Guru Tatea Bulan,Si Raja Lontung,Aritonang,Ya,Alias: Aritonang Simaremare; anak bungsu Toga Aritonang
-MRG_SIREGAR,Siregar,,1,Guru Tatea Bulan,Si Raja Lontung,Siregar,Ya,Induk marga Siregar
-MRG_SRG_SILO,Siregar Silo,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Tidak,Cabang Siregar
-MRG_SRG_DONGORAN,Siregar Dongoran,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Tidak,Cabang Siregar
-MRG_SRG_SILALI,Siregar Silali,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Tidak,Cabang Siregar
-MRG_SRG_SIAGIAN,Siregar Siagian,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Tidak,Cabang Siregar
-MRG_SRG_RITONGA,Ritonga,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Ya,Sub-marga Siregar
-MRG_SRG_SORMIN,Sormin,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Ya,Sub-marga Siregar
-MRG_SRG_BAUMI,Baumi,MRG_SIREGAR,2,Guru Tatea Bulan,Si Raja Lontung,Siregar,Ya,Sub-marga Siregar
-MRG_SITOMPUL,Sitompul,,1,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Ya,Induk marga Sitompul
-MRG_STMP_LUMBANTORUAN,Sitompul Lumbantoruan,MRG_SITOMPUL,2,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Tidak,Cabang pertama Sitompul
-MRG_STMP_SIBANGEBANGE,Sibangebange,MRG_SITOMPUL,2,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Ya,Cabang kedua Sitompul (Ompu Sibangebange)
-MRG_STMP_SIRINGKIRON,Sitompul Siringkiron,MRG_SITOMPUL,2,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Tidak,Cabang ketiga Sitompul
-MRG_STMP_SABUNGAN,Sitompul Sabungan,MRG_SITOMPUL,2,Guru Tatea Bulan,Si Raja Lontung,Sitompul,Tidak,Cabang keempat Sitompul
-MRG_BORBOR,Si Raja Borbor,,1,Guru Tatea Bulan,Borbor Marsada,Si Raja Borbor,Tidak,Induk rumpun Borbor Marsada
-MRG_PASARIBU,Pasaribu,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Pasaribu,Ya,"Cabang Habeahan, Bondar, Gorat"
-MRG_BATUBARA,Batubara,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Batubara,Ya,Rumpun Borbor
-MRG_HARAHAP,Harahap,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Harahap,Ya,Rumpun Borbor
-MRG_TANJUNG,Tanjung,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Tanjung,Ya,Rumpun Borbor
-MRG_LUBIS,Lubis,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Lubis,Ya,Rumpun Borbor
-MRG_PULUNGAN,Pulungan,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Pulungan,Ya,Rumpun Borbor
-MRG_SIMARGOLANG,Simargolang,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Simargolang,Ya,Rumpun Borbor
-MRG_SITANGKAR,Sitangkar,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Si Raja Borbor,Ya,Garis keturunan Borbor di Tapanuli/Dairi
-MRG_SIPAHUTAR,Sipahutar,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Sipahutar,Ya,Rumpun Borbor
-MRG_TARIHORAN,Tarihoran,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Tarihoran,Ya,Rumpun Borbor
-MRG_SARUKSUK,Saruksuk,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Saruksuk,Ya,Rumpun Borbor
-MRG_MATONDANG,Matondang,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Matondang,Ya,Rumpun Borbor
-MRG_HUTASUHUT,Hutasuhut,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Hutasuhut,Ya,Rumpun Borbor
-MRG_RANGKUTI,Rangkuti,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Rangkuti,Ya,Rumpun Borbor
-MRG_DAULAY,Daulay,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Daulay,Ya,Rumpun Borbor (berbeda dengan Mahulae)
-MRG_PARNA,Raja Nai Ambaton (PARNA),,1,Raja Isumbaon,PARNA,Nai Ambaton,Tidak,Induk besar kelompok marga PARNA
-MRG_SIMBOLON,Simbolon,MRG_PARNA,2,Raja Isumbaon,PARNA,Simbolon,Ya,Induk cabang Simbolon PARNA
-MRG_TAMBA,Tamba,MRG_PARNA,2,Raja Isumbaon,PARNA,Tamba,Ya,Induk cabang Tamba PARNA
-MRG_SARAGI,Saragi (Toba),MRG_PARNA,2,Raja Isumbaon,PARNA,Saragi,Ya,Alias: Saragih; induk cabang Saragi PARNA
-MRG_MUNTE,Munte,MRG_PARNA,2,Guru/Raja Isumbaon,PARNA,Munte,Ya,Induk cabang Munte PARNA
-MRG_PRN_NAPITU,Napitu,MRG_PARNA,2,Raja Isumbaon,PARNA,Nai Ambaton,Ya,Garis Tuan Sorbadijulu (di Simalungun: Saragih Napitu)
-MRG_PRN_RUMAHORBO,Rumahorbo,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Garis Tamba Tua / Ujung Raja (bukan Nainggolan)
-MRG_PRN_SIAMBATON,Siambaton,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Garis Tamba Tua / Datu Parngongo
-MRG_PRN_SIDABALOK,Sidabalok,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Garis Tamba Tua / Datu Parngongo
-MRG_PRN_SIALLAGAN,Siallagan,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA
-MRG_PRN_TURNIP,Turnip,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA
-MRG_PRN_SIDAURUK,Sidauruk (PARNA),MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA (berbeda garis dengan Sidauruk Silalahi)
-MRG_PRN_SITIO,Sitio,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA
-MRG_PRN_SIJABAT,Sijabat,MRG_TAMBA,3,Raja Isumbaon,PARNA,Tamba,Ya,Cabang Tamba PARNA
-MRG_PRN_SIMARMATA,Simarmata,MRG_SARAGI,3,Raja Isumbaon,PARNA,Saragi,Ya,Cabang Saragi PARNA
-MRG_PRN_NADEAK,Nadeak,MRG_SARAGI,3,Raja Isumbaon,PARNA,Saragi,Ya,Cabang Saragi PARNA
-MRG_PRN_SIDABUTAR,Sidabutar (PARNA),MRG_SARAGI,3,Raja Isumbaon,PARNA,Saragi,Ya,Cabang Saragi PARNA
-MRG_PRN_SITANGGANG,Sitanggang,MRG_MUNTE,3,Raja Isumbaon,PARNA,Munte,Ya,"Garis Raja Sitempang; cabang Bau, Gusar, Lipan, Upar, Silo"
-MRG_PRN_SIGALINGGING,Sigalingging,MRG_PRN_SITANGGANG,4,Raja Isumbaon,PARNA,Sitanggang,Ya,Sub-marga Sitanggang PARNA
-MRG_PRN_MANIHURUK,Manihuruk,MRG_MUNTE,3,Raja Isumbaon,PARNA,Munte,Ya,Cabang Munte PARNA
-MRG_PRN_SINURAT,Sinurat,MRG_MUNTE,3,Raja Isumbaon,PARNA,Munte,Ya,Cabang Munte PARNA
-MRG_NAIRASAON,Nai Rasaon,,1,Raja Isumbaon,Nai Rasaon,Nai Rasaon,Tidak,Induk rumpun Nai Rasaon
-MRG_MANURUNG,Manurung,MRG_NAIRASAON,2,Raja Isumbaon,Nai Rasaon,Manurung,Ya,"Cabang Hutagurgur, Hutagaol, Simanoroni"
-MRG_SITORUS,Sitorus,MRG_NAIRASAON,2,Raja Isumbaon,Nai Rasaon,Sitorus,Ya,"Cabang Pane, Dori, Boltok"
-MRG_STR_PANE,Pane,MRG_SITORUS,3,Raja Isumbaon,Nai Rasaon,Sitorus,Ya,Alias: Sitorus Pane; keturunan Raja Pane (Mata Sopiak Sitorus)
-MRG_SIRAIT,Sirait,MRG_NAIRASAON,2,Raja Isumbaon,Nai Rasaon,Sirait,Ya,Cabang Siahaan Sirait & Siagian Sirait
-MRG_BUTARBUTAR,Butarbutar,MRG_NAIRASAON,2,Raja Isumbaon,Nai Rasaon,Butarbutar,Ya,"Cabang Simananduk, Hutagorat, Simananti"
-MRG_SIBAGOTNIPOHAN,Sibagot Ni Pohan,,1,Raja Isumbaon,Sibagot Ni Pohan,Sibagot Ni Pohan,Tidak,Sub-rumpun besar Nai Suanon
-MRG_TAMPUBOLON,Tampubolon,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Tampubolon,Ya,Induk cabang Tampubolon
-MRG_BARINGBING,Baringbing,MRG_TAMPUBOLON,3,Raja Isumbaon,Sibagot Ni Pohan,Tampubolon,Ya,Sub-marga mandiri dari Tampubolon
-MRG_SILAEN,Silaen,MRG_TAMPUBOLON,3,Raja Isumbaon,Sibagot Ni Pohan,Tampubolon,Ya,Sub-marga mandiri dari Tampubolon
-MRG_SIAHAAN,Siahaan,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Siahaan,Ya,Induk cabang Siahaan Sibagot Ni Pohan
-MRG_SIMANJUNTAK,Simanjuntak,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Simanjuntak,Ya,"Cabang Parsuratan, Mardaup, Sitombuk, Hutabulu"
-MRG_HUTAGAOL,Hutagaol,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Hutagaol,Ya,Induk cabang Hutagaol
-MRG_PANJAITAN,Panjaitan,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Panjaitan,Ya,Induk cabang Panjaitan
-MRG_SIAGIAN,Siagian,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Siagian,Ya,Induk cabang Siagian (Tuan Dibangarna)
-MRG_PARDOSI_SNP,Pardosi,MRG_SIAGIAN,3,Raja Isumbaon,Sibagot Ni Pohan,Siagian,Ya,Keturunan Tuan Dibangarna / Siagian
-MRG_SIPAETTUA,Sipaettua,,1,Raja Isumbaon,Sipaettua,Sipaettua,Tidak,Sub-rumpun besar Nai Suanon
-MRG_HUTAHAEAN,Hutahaean,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Hutahaean,Ya,Cabang Sipaettua
-MRG_ARUAN,Aruan,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Aruan,Ya,Cabang Sipaettua
-MRG_HUTAJULU,Hutajulu,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Hutajulu,Ya,Cabang Sipaettua
-MRG_SIBARANI,Sibarani,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Sibarani,Ya,Cabang Sipaettua
-MRG_SIBUEA,Sibuea,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Sibuea,Ya,Cabang Sipaettua
-MRG_PANGARIBUAN,Pangaribuan,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Pangaribuan,Ya,Cabang Sipaettua
-MRG_HUTAPEA_LGB,Hutapea (Laguboti),MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Hutapea,Ya,PENTING: Berbeda garis dengan Hutapea Tarutung (Siopat Pusoran)
-MRG_SILAHI,Silahisabungan (Silalahi),,1,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Induk rumpun Silahisabungan
-MRG_SLH_SIHALOHO,Sihaloho,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-1 Silahisabungan
-MRG_SLH_SITUNGKIR,Situngkir,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-2 Silahisabungan
-MRG_SLH_RUMASONDI,Rumasondi,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-3 Silahisabungan
-MRG_SLH_RUMASINGAP,Rumasingap,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-4 Silahisabungan
-MRG_SLH_SIDABUTAR,Sidabutar (Silalahi),MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-5 Silahisabungan
-MRG_SLH_SIDABARIBA,Sidabariba,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-6 Silahisabungan
-MRG_SLH_SIDEBANG,Sidebang,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang ke-7 Silahisabungan
-MRG_SLH_PINTUBATU,Pintubatu,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cabang Pintubatu Silahisabungan
-MRG_TAMBUNAN,Tambunan (Tambun),MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Anak bungsu Silahisabungan; berdiri sebagai marga induk mandiri
-MRG_TBN_LUMBANGAOL,Tambunan Lumbangaol,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
-MRG_TBN_LUMBANPEA,Tambunan Lumbanpea,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
-MRG_TBN_BARUARA,Tambunan Baruara,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
-MRG_TBN_SUNGE,Tambunan Sunge,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
-MRG_TBN_PAGARAJI,Tambunan Pagaraji,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
-MRG_TBN_MULIA,Tambunan Mulia,MRG_TAMBUNAN,3,Raja Isumbaon,Silahisabungan,Tambunan,Tidak,Cabang Tambunan
-MRG_SIRAJAOLOAN,Siraja Oloan,,1,Raja Isumbaon,Siraja Oloan,Siraja Oloan,Tidak,Induk sub-rumpun Siraja Oloan
-MRG_NAIBAHO,Naibaho,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Naibaho,Ya,Anak pertama Siraja Oloan
-MRG_NBH_SITINDAON,Sitindaon,MRG_NAIBAHO,3,Raja Isumbaon,Siraja Oloan,Naibaho,Ya,Anak angkat / cabang Naibaho Hutaparik
-MRG_SIHOTANG,Sihotang,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Anak kedua Siraja Oloan (Raja Sigodang Ulu)
-MRG_SHT_SIPARDABUAN,Sipardabuan,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Anak ke-1 Raja Sigodang Ulu Sihotang
-MRG_SHT_SORGANIMUSU,Sorganimusu,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Anak ke-2 Raja Sigodang Ulu Sihotang
-MRG_SHT_TORBANDOLOK,Torbandolok,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Alias: Sitorbandolok; anak ke-3 Raja Sigodang Ulu
-MRG_SHT_SIRANDOS,Sirandos,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Alias: Randos; anak ke-4 Raja Sigodang Ulu
-MRG_SHT_SIMARSOIT,Simarsoit,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Anak ke-5 Raja Sigodang Ulu Sihotang
-MRG_SHT_HASUGIAN,Hasugian,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Cabang Sihotang
-MRG_SHT_MATANIARI,Mataniari,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Cabang Sihotang
-MRG_SHT_SEHUN,Sehun,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Afiliasi Sihotang di wilayah Dairi/Pakpak
-MRG_SHT_SIPANGPANG,Sipangpang,MRG_SIHOTANG,3,Raja Isumbaon,Siraja Oloan,Sihotang,Ya,Afiliasi Sihotang / Marga Si Onom Pakpak Simsim
-MRG_BAKKARA,Bakkara,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Bakkara,Ya,Anak ketiga Siraja Oloan
-MRG_SINAMBELA,Sinambela,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Sinambela,Ya,Anak keempat Siraja Oloan (garis Singamangaraja)
-MRG_SIHITE,Sihite,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Sihite,Ya,Anak kelima Siraja Oloan
-MRG_SIMANULLANG,Simanullang,MRG_SIRAJAOLOAN,2,Raja Isumbaon,Siraja Oloan,Simanullang,Ya,Anak keenam Siraja Oloan
-MRG_SIMAMORA,Simamora,,1,Raja Isumbaon,Toga Simamora,Simamora,Ya,Induk sub-rumpun Toga Simamora (Raja Sumba)
-MRG_PURBA,Purba,MRG_SIMAMORA,2,Raja Isumbaon,Toga Simamora,Simamora,Ya,Sub-marga mandiri dari Simamora
-MRG_MANALU,Manalu,MRG_SIMAMORA,2,Raja Isumbaon,Toga Simamora,Simamora,Ya,Sub-marga mandiri dari Simamora (6 cabang utama)
-MRG_MNL_SORIMUNGGU,Sorimunggu,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-1 Manalu (Mangara Robean)
-MRG_MNL_RUMABUTAR,Rumabutar,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-2 Manalu (Mangara Robean)
-MRG_MNL_RUMAGORGA,Rumagorga,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-3 Manalu (Mangara Robean)
-MRG_MNL_SIGUKGUHI,Sigukguhi,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-4 Manalu (Mangara Robean)
-MRG_MNL_RUMAHOLE,Rumahole,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-5 Manalu (Mangara Dolok)
-MRG_MNL_RUMAIJUK,Rumaijuk,MRG_MANALU,3,Raja Isumbaon,Toga Simamora,Manalu,Ya,Cabang ke-6 Manalu (Mangara Dolok)
-MRG_DEBATARAJA,Debataraja,MRG_SIMAMORA,2,Raja Isumbaon,Toga Simamora,Simamora,Ya,Sub-marga mandiri dari Simamora
-MRG_RAMBE,Rambe,MRG_SIMAMORA,2,Raja Isumbaon,Toga Simamora,Simamora,Ya,Garis Tuan Sumerham Simamora (berafiliasi dengan selatan/Angkola)
-MRG_SIHOMBING,Sihombing,,1,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Induk sub-rumpun Toga Sihombing (Raja Sumba)
-MRG_SILABAN,Silaban,MRG_SIHOMBING,2,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Anak pertama Sihombing (Borsak Jungjungan)
-MRG_LUMBANTORUAN,Lumbantoruan,MRG_SIHOMBING,2,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Anak kedua Sihombing (Borsak Sirumonggur)
-MRG_NABABAN,Nababan,MRG_SIHOMBING,2,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Anak ketiga Sihombing (Borsak Mangatasi)
-MRG_HUTASOIT,Hutasoit,MRG_SIHOMBING,2,Raja Isumbaon,Toga Sihombing,Sihombing,Ya,Anak keempat Sihombing (Borsak Bimbinan)
-MRG_HASIBUAN,Hasibuan (Siopat Pusoran),,1,Raja Isumbaon,Siopat Pusoran,Hasibuan,Ya,Induk rumpun Raja Sobu / Guru Mangaloksa
-MRG_HUTABARAT,Hutabarat,MRG_HASIBUAN,2,Raja Isumbaon,Siopat Pusoran,Hasibuan,Ya,Anak ke-1 Guru Mangaloksa (Siopat Pusoran)
-MRG_PANGGABEAN,Panggabean,MRG_HASIBUAN,2,Raja Isumbaon,Siopat Pusoran,Hasibuan,Ya,Anak ke-2 Guru Mangaloksa (Siopat Pusoran)
-MRG_SIMORANGKIR,Simorangkir,MRG_PANGGABEAN,3,Raja Isumbaon,Siopat Pusoran,Panggabean,Ya,Sub-marga mandiri Panggabean
-MRG_HUTAGALUNG,Hutagalung,MRG_HASIBUAN,2,Raja Isumbaon,Siopat Pusoran,Hasibuan,Ya,Anak ke-3 Guru Mangaloksa (Siopat Pusoran)
-MRG_HUTATORUAN,Hutatoruan,MRG_HASIBUAN,2,Raja Isumbaon,Siopat Pusoran,Hasibuan,Tidak,Anak ke-4 Guru Mangaloksa (menurunkan Hutapea & Tobing)
-MRG_HUTAPEA_TRT,Hutapea (Tarutung),MRG_HUTATORUAN,3,Raja Isumbaon,Siopat Pusoran,Hutatoruan,Ya,PENTING: Berbeda garis dengan Hutapea Laguboti (Sipaettua)
-MRG_LUMBANTOBING,Lumbantobing (Tobing),MRG_HUTATORUAN,3,Raja Isumbaon,Siopat Pusoran,Hutatoruan,Ya,Alias: Tobing; garis Raja Lumbantobing Pearaja Tarutung
-MRG_NAIPOSPOS,Naipospos,,1,Raja Isumbaon,Toga Naipospos,Naipospos,Tidak,Induk sub-rumpun Toga Naipospos
-MRG_MARBUN,Marbun,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,"Menurunkan Lumbanbatu, Banjarnahor, Lumbangaol"
-MRG_MRB_LUMBANBATU,Lumbanbatu,MRG_MARBUN,3,Raja Isumbaon,Toga Naipospos,Marbun,Ya,Sub-marga mandiri Marbun
-MRG_MRB_BANJARNAHOR,Banjarnahor,MRG_MARBUN,3,Raja Isumbaon,Toga Naipospos,Marbun,Ya,Sub-marga mandiri Marbun
-MRG_MRB_LUMBANGAOL,Lumbangaol,MRG_MARBUN,3,Raja Isumbaon,Toga Naipospos,Marbun,Ya,Sub-marga mandiri Marbun
-MRG_SIBAGARIANG,Sibagariang,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,Sub-marga mandiri Naipospos
-MRG_HUTAURUK,Hutauruk,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,Sub-marga mandiri Naipospos
-MRG_SIMANUNGKALIT,Simanungkalit,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,Sub-marga mandiri Naipospos
-MRG_SITUMEANG,Situmeang,MRG_NAIPOSPOS,2,Raja Isumbaon,Toga Naipospos,Naipospos,Ya,Sub-marga mandiri Naipospos
-MRG_EXT_BOANGMANALU,Boangmanalu,,1,Lintas Puak (Pakpak),Pakpak Suak Boang,Boangmanalu,Ya,Marga Pakpak Suak Boang yang berpadan erat dengan Manalu Toba
-MRG_EXT_DAMANIK,Damanik,,1,Lintas Puak (Simalungun),Simalungun,Damanik,Ya,Marga Simalungun yang berpadan persaudaraan dengan Pasaribu Toba
-MRG_SIMANGUNSONG,Simangunsong,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Simangunsong,Ya,Keturunan Sonak Malela (putra keempat Sibagot Ni Pohan)
-MRG_MARPAUNG,Marpaung,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Marpaung,Ya,Keturunan Sonak Malela (putra keempat Sibagot Ni Pohan)
-MRG_NAPITUPULU,Napitupulu,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Napitupulu,Ya,Keturunan Sonak Malela (putra keempat Sibagot Ni Pohan)
-MRG_PARDEDE,Pardede,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Pardede,Ya,Keturunan Sonak Malela (putra keempat Sibagot Ni Pohan)
-MRG_SILITONGA,Silitonga,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Silitonga,Ya,Keturunan Tuan Dibangarna (putra ketiga Sibagot Ni Pohan)
-MRG_SIANIPAR,Sianipar,MRG_SIBAGOTNIPOHAN,2,Raja Isumbaon,Sibagot Ni Pohan,Sianipar,Ya,Keturunan Tuan Dibangarna (putra ketiga Sibagot Ni Pohan)
-MRG_DOLOKSARIBU,Doloksaribu,MRG_SILAHI,2,Raja Isumbaon,Silahisabungan,Silalahi,Ya,Cucu Raja Parmahan Silalahi (Raja Bungabunga)
-MRG_SARUMPAET,Sarumpaet,MRG_SIPAETTUA,2,Raja Isumbaon,Sipaettua,Sarumpaet,Ya,Keturunan Sipaettua; versi tarombo berbeda (lewat Sibarani / Sibuea / Partano Nai Borngin) - PERLU DIVERIFIKASI
-MRG_PARAPAT,Parapat,MRG_BORBOR,2,Guru Tatea Bulan,Borbor Marsada,Parapat,Ya,Keturunan Datu Dalu (rumpun Borbor) - PERLU DIVERIFIKASI
+no,nama_marga,rumpun_utama,marga_induk,sub_marga_cabang,jalur_silsilah
+1,Limbong,Guru Tatea Bulan (Naimarata),Limbong Mulana,"Limbong Mulana, Palu Onggang, Langgat Limbong",Si Raja Batak → Guru Tatea Bulan → Limbong Mulana → Limbong
+2,Sihole,Guru Tatea Bulan (Naimarata),Limbong,-,Si Raja Batak → Guru Tatea Bulan → Limbong Mulana → Langgat Limbong → Sihole
+3,Habeahan,Guru Tatea Bulan (Naimarata),Limbong,-,Si Raja Batak → Guru Tatea Bulan → Limbong Mulana → Langgat Limbong → Habeahan
+4,Sagala,Guru Tatea Bulan (Naimarata),Sagala Raja,Sagala Raja,Si Raja Batak → Guru Tatea Bulan → Sagala Raja → Sagala
+5,Malau,Guru Tatea Bulan (Naimarata),Silau Raja,"Pase, Manik, Ambarita, Gurning",Si Raja Batak → Guru Tatea Bulan → Silau Raja → Malau
+6,Manik,Guru Tatea Bulan (Naimarata),Silau Raja,-,Si Raja Batak → Guru Tatea Bulan → Silau Raja → Manik
+7,Ambarita,Guru Tatea Bulan (Naimarata),Silau Raja,-,Si Raja Batak → Guru Tatea Bulan → Silau Raja → Ambarita
+8,Gurning,Guru Tatea Bulan (Naimarata),Silau Raja,-,Si Raja Batak → Guru Tatea Bulan → Silau Raja → Gurning
+9,Sinaga,Si Raja Lontung,Toga Sinaga,"Bonor, Ompu Ratus, Uruk (Pande, Tiang Ditonga, Suhutnihuta, Simanjorang, Simandalahi, Barutu, Hatoguan, Porti)",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Sinaga → Sinaga
+10,Situmorang,Si Raja Lontung,Toga Situmorang,"Lumban Pande, Lumban Nahor, Suhut Ni Huta",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Situmorang
+11,Siringoringo,Si Raja Lontung,Situmorang,"Ruma Pea, Siagian",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Pangaribuan → Siringoringo
+12,Sitohang,Si Raja Lontung,Situmorang,"Uruk, Tonga, Toruan",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Pangaribuan → Sitohang
+13,Padang,Si Raja Lontung,Situmorang,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Pangaribuan → Sitohang → Padang
+14,Pandiangan,Si Raja Lontung,Toga Pandiangan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Pandiangan
+15,Samosir,Si Raja Lontung,Pandiangan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Samosir
+16,Gultom,Si Raja Lontung,Pandiangan,"Hutatoruan, Hutapea, Hutabagot, Hutabalian",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Gultom
+17,Sidari,Si Raja Lontung,Pandiangan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Sidari
+18,Pakpahan,Si Raja Lontung,Pandiangan,"Hutaraja, Lumbanbosi, Sigodangpohul",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Pakpahan
+19,Sitinjak,Si Raja Lontung,Pandiangan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Sitinjak
+20,Harianja,Si Raja Lontung,Pandiangan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Sitinjak → Harianja
+21,Solina,Si Raja Lontung,Pandiangan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Toga Sahata → Solina
+22,Sebayang,Si Raja Lontung,Pandiangan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Toga Sahata → Sebayang
+23,Nainggolan,Si Raja Lontung,Toga Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Nainggolan
+24,Sibatuara,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Sibatuara
+25,Parhusip,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Parhusip
+26,Siahaan Nainggolan,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sibatu → Siahaan Nainggolan
+27,Lumbanraja,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sibatu → Lumbanraja
+28,Lumbantungkup,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sibatu → Lumbantungkup
+29,Mahulae,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sibatu → Mahulae
+30,Hutabalian,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sihombar → Hutabalian
+31,Lumbansiantar,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sihombar → Lumbansiantar
+32,Pusuk,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sihombar → Pusuk
+33,Buaton,Si Raja Lontung,Nainggolan,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sihombar → Buaton
+34,Simatupang,Si Raja Lontung,Toga Simatupang,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Simatupang → Simatupang
+35,Togatorop,Si Raja Lontung,Simatupang,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Simatupang → Togatorop
+36,Sianturi,Si Raja Lontung,Simatupang,"Simataniari, Simangonding",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Simatupang → Sianturi
+37,Siburian,Si Raja Lontung,Simatupang,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Simatupang → Siburian
+38,Aritonang,Si Raja Lontung,Toga Aritonang,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Aritonang → Aritonang
+39,Ompusunggu,Si Raja Lontung,Aritonang,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Aritonang → Ompusunggu
+40,Rajagukguk,Si Raja Lontung,Aritonang,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Aritonang → Rajagukguk
+41,Simaremare,Si Raja Lontung,Aritonang,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Aritonang → Simaremare
+42,Siregar,Si Raja Lontung,Toga Siregar,"Silo, Dongoran, Silali, Siagian",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar
+43,Siregar Silo,Si Raja Lontung,Siregar,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Silo
+44,Siregar Dongoran,Si Raja Lontung,Siregar,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Dongoran
+45,Siregar Silali,Si Raja Lontung,Siregar,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Silali
+46,Siregar Siagian,Si Raja Lontung,Siregar,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Siagian
+47,Ritonga,Si Raja Lontung,Siregar,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Silali → Ritonga
+48,Sormin,Si Raja Lontung,Siregar,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Sormin
+49,Baumi,Si Raja Lontung,Siregar,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Baumi
+50,Pasaribu,Si Raja Borbor,Tuan Kopul,"Habeahan, Bondar, Gorat",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Pasaribu
+51,Batubara,Si Raja Borbor,Pasaribu,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Batubara
+52,Matondang,Si Raja Borbor,Pasaribu,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Matondang
+53,Tarihoran,Si Raja Borbor,Pasaribu,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Tarihoran
+54,Parapat,Si Raja Borbor,Pasaribu,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Parapat
+55,Lubis,Si Raja Borbor,Datu Taladibabana,"Singasoro, Langit",Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Lubis
+56,Pulungan,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Pulungan
+57,Harahap,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Harahap
+58,Tanjung,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Tanjung
+59,Simargolang,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Simargolang
+60,Rangkuti,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Rangkuti
+61,Sipahutar,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Sipahutar
+62,Rambe (Borbor),Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Rambe
+63,Tinambunan (Borbor),Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Tinambunan
+64,Tumanggor,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Tumanggor
+65,Maharaja,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Maharaja
+66,Turutan,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Turutan
+67,Pinayungan,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Pinayungan
+68,Nahampun,Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Nahampun
+69,Daulay (Borbor),Si Raja Borbor,Datu Taladibabana,-,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Daulay
+70,Simbolon,Nai Ambaton (Parna),Simbolon Tua,"Tuan, Altong, Pande Sahata, Juara Bulan, Suhut Nihuta, Sirimbang, Hapotan",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon
+71,Tinambunan (Parna),Nai Ambaton (Parna),Simbolon,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Tinambunan
+72,Tamba,Nai Ambaton (Parna),Tamba Tua,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Tamba
+73,Siallagan,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Siallagan
+74,Turnip,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Turnip
+75,Sidauruk,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sidauruk
+76,Sitio,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sitio
+77,Sihaloho (Parna),Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sihaloho
+78,Rumahorbo,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Rumahorbo
+79,Napitu,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Napitu
+80,Sidabutar (Parna),Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sidabutar
+81,Sijabat,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sijabat
+82,Siadari,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Siadari
+83,Sidabalok,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sidabalok
+84,Sitanggang,Nai Ambaton (Parna),Tamba,"Lipan, Upar, Silo, Bau, Gusar",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sitanggang
+85,Sigalingging,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sigalingging
+86,Simanihuruk,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Simanihuruk
+87,Siahaan Parna,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Siahaan Parna
+88,Siambaton,Nai Ambaton (Parna),Tamba,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Siambaton
+89,Saragi,Nai Ambaton (Parna),Saragi Tua,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Saragi
+90,Simalango,Nai Ambaton (Parna),Saragi,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Simalango
+91,Saing,Nai Ambaton (Parna),Saragi,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Saing
+92,Simarmata,Nai Ambaton (Parna),Saragi,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Simarmata
+93,Nadeak,Nai Ambaton (Parna),Saragi,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Nadeak
+94,Munte,Nai Ambaton (Parna),Munte Tua,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Munte
+95,Damanik,Nai Ambaton (Parna),Munte,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Damanik
+96,Ginting (Parna),Nai Ambaton (Parna),Munte,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Ginting
+97,Manihuruk,Nai Ambaton (Parna),Munte,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Manihuruk
+98,Sembiring (Parna),Nai Ambaton (Parna),Munte,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Sembiring
+99,Dalimunthe,Nai Ambaton (Parna),Munte,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Dalimunthe
+100,Haromunthe,Nai Ambaton (Parna),Munte,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Haromunthe
+101,Manurung,Nai Rasaon,Raja Mangarerak,"Hutagurgur, Hutagaol, Simanoroni",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangarerak → Raja Manurung → Manurung
+102,Sitorus,Nai Rasaon,Raja Mangatur,"Pane, Dori, Boltok",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Sitorus → Sitorus
+103,Sirait,Nai Rasaon,Raja Mangatur,"Siahaan, Siagian",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Sirait → Sirait
+104,Butarbutar,Nai Rasaon,Raja Mangatur,"Simananduk, Hutagorat, Simananti",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Butarbutar → Butarbutar
+105,Tampubolon,Sibagot Ni Pohan,Tuan Sihubil,"Nidumpang, Sihubil, Mataniari",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Sihubil → Tampubolon
+106,Baringbing,Sibagot Ni Pohan,Tuan Sihubil,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Sihubil → Tampubolon → Baringbing
+107,Silaen,Sibagot Ni Pohan,Tuan Sihubil,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Sihubil → Tampubolon → Silaen
+108,Siahaan,Sibagot Ni Pohan,Tuan Somanimbil,"Hinalang, Balige, Lumban Gorat, Tarabunga",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Somanimbil → Siahaan
+109,Simanjuntak,Sibagot Ni Pohan,Tuan Somanimbil,"Mardaup, Sitombuk, Hutabulu",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Somanimbil → Simanjuntak
+110,Hutagaol,Sibagot Ni Pohan,Tuan Somanimbil,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Somanimbil → Hutagaol
+111,Panjaitan,Sibagot Ni Pohan,Tuan Dibangarna,"Martibi Raja, Raja Dogor, Raja Siponot, Raja Sijanggut ni Huting",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Dibangarna → Raja Panjaitan
+112,Silitonga,Sibagot Ni Pohan,Tuan Dibangarna,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Dibangarna → Raja Silitonga
+113,Siagian,Sibagot Ni Pohan,Tuan Dibangarna,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Dibangarna → Raja Siagian
+114,Sianipar,Sibagot Ni Pohan,Tuan Dibangarna,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Dibangarna → Raja Sianipar
+115,Simangunsong,Sibagot Ni Pohan,Sonak Malela,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Sonak Malela → Simangunsong
+116,Marpaung,Sibagot Ni Pohan,Sonak Malela,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Sonak Malela → Marpaung
+117,Napitupulu,Sibagot Ni Pohan,Sonak Malela,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Sonak Malela → Napitupulu
+118,Pardede,Sibagot Ni Pohan,Sonak Malela,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Sonak Malela → Pardede
+119,Pangaribuan,Sipaettua,Pangulu Ponggok,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pangulu Ponggok → Pangaribuan
+120,Hutapea (Laguboti),Sipaettua,Pangulu Ponggok,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pangulu Ponggok → Hutapea
+121,Pangareahan,Sipaettua,Pangulu Ponggok,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pangulu Ponggok → Pangareahan
+122,Aruan,Sipaettua,Partano Nainggol,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Partano Nainggol → Aruan
+123,Hutahaean,Sipaettua,Partano Nainggol,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Partano Nainggol → Hutahaean
+124,Hutajulu,Sipaettua,Partano Nainggol,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Partano Nainggol → Hutajulu
+125,Sibarani,Sipaettua,Pardungdang,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pardungdang → Sibarani
+126,Sibuea,Sipaettua,Pardungdang,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pardungdang → Sibuea
+127,Silalahi,Silahi Sabungan,Silahi Sabungan,"Tolping, Parmahan, Nabolak, Sipakpahi",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Silalahi
+128,Sihaloho,Silahi Sabungan,Loho Raja,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Loho Raja → Sihaloho
+129,Situngkir,Silahi Sabungan,Tungkir Raja,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Tungkir Raja → Situngkir
+130,Rumasondi,Silahi Sabungan,Sondi Raja,"Rumasingap, Rumabutar",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Sondi Raja → Rumasondi
+131,Sidabutar,Silahi Sabungan,Butar Raja,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Butar Raja → Sidabutar
+132,Sidabariba,Silahi Sabungan,Bariba Raja,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Bariba Raja → Sidabariba
+133,Sidebang,Silahi Sabungan,Debang Raja,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Debang Raja → Sidebang
+134,Pintubatu,Silahi Sabungan,Batu Raja,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Batu Raja → Pintubatu
+135,Tambunan,Silahi Sabungan,Tambun Raja,"Pagaraji, Baruara, Lumban Pea, Lumban Gaol, Sunge, Uluan",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Tambun Raja → Tambunan
+136,Daulay,Silahi Sabungan,Tambun Raja,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Tambun Raja → Daulay
+137,Naibaho,Si Raja Oloan,Si Raja Oloan,"Siahaan, Sitangkaraen, Sidauruk, Hutaparik, Siagian",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Naibaho
+138,Sihotang,Si Raja Oloan,Si Raja Oloan,"Sorganimusu, Torbandolok, Randorimbang, Simarsoit, Hasugian",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Sihotang
+139,Bakara,Si Raja Oloan,Si Raja Oloan,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Bakara
+140,Sinambela,Si Raja Oloan,Si Raja Oloan,"Raja Pareme, Tuan Nabolas, Ompu Raja Bonanionan",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Sinambela
+141,Sihite,Si Raja Oloan,Si Raja Oloan,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Sihite
+142,Simanullang,Si Raja Oloan,Si Raja Oloan,"Lumban Ri, Lumban Naungkup, Lumban Dalom",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Simanullang
+143,Maha,Si Raja Hutalima,Si Raja Hutalima,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Hutalima → Maha
+144,Sambo,Si Raja Hutalima,Si Raja Hutalima,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Hutalima → Sambo
+145,Pardosi,Si Raja Hutalima,Si Raja Hutalima,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Hutalima → Pardosi
+146,Simamora,Si Raja Sumba,Toga Simamora,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Simamora
+147,Purba,Si Raja Sumba,Toga Simamora,"Tua, Manorsa, Tambak, Sigulangbatu, Sidadolog, Siboro, Tanjung, Pakpak, Girsang, Silangit",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Purba
+148,Manalu,Si Raja Sumba,Toga Simamora,"Sorimunggu, Rumagorga, Sigukguhi, Rumaijuk, Rumahole, Rumaodang",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Manalu
+149,Debataraja,Si Raja Sumba,Toga Simamora,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Debataraja
+150,Rambe (Simamora),Si Raja Sumba,Toga Simamora,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Purba → Rambe
+151,Sihombing,Si Raja Sumba,Toga Sihombing,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Sihombing
+152,Silaban,Si Raja Sumba,Toga Sihombing,"Borsak Junjungan, Borsak Sirumonggur, Borsak Bimbinan",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Silaban
+153,Lumbantoruan,Si Raja Sumba,Toga Sihombing,"Hariara, Hutagurgur",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Lumbantoruan
+154,Nababan,Si Raja Sumba,Toga Sihombing,Borsak Mangatasi,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Nababan
+155,Hutasoit,Si Raja Sumba,Toga Sihombing,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Hutasoit
+156,Sitompul,Si Raja Sobu,Toga Sitompul,"Lumban Pea, Lumban Toruan, Siringkiron, Sibangebange",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Sitompul → Sitompul
+157,Hasibuan,Si Raja Sobu,Toga Hasibuan,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Hasibuan
+158,Hutabarat,Si Raja Sobu,Toga Hasibuan,"Hapoltahan, Sosunggulon, Partali",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutabarat
+159,Panggabean,Si Raja Sobu,Toga Hasibuan,"Lumban Ratus, Simorangkir, Lumban Siagian",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Panggabean
+160,Hutagalung,Si Raja Sobu,Toga Hasibuan,"Miralopak, Raja Inaina",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutagalung
+161,Hutatoruan,Si Raja Sobu,Toga Hasibuan,"Lumbantobing, Hutapea Tarutung",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutatoruan
+162,Lumbantobing,Si Raja Sobu,Hutatoruan,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutatoruan → Lumbantobing
+163,Hutapea (Tarutung),Si Raja Sobu,Hutatoruan,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutatoruan → Hutapea
+164,Simorangkir,Si Raja Sobu,Toga Hasibuan,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Hinobaan → Simorangkir
+165,Naipospos,Toga Naipospos,Toga Naipospos,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Naipospos
+166,Sibagariang,Toga Naipospos,Toga Naipospos,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Sibagariang
+167,Hutauruk,Toga Naipospos,Toga Naipospos,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Hutauruk
+168,Simanungkalit,Toga Naipospos,Toga Naipospos,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Simanungkalit
+169,Situmeang,Toga Naipospos,Toga Naipospos,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Situmeang
+170,Marbun,Toga Naipospos,Toga Naipospos,"Lumbanbatu, Banjar Nahor, Lumbangaol",Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Marbun
+171,Lumbanbatu,Toga Naipospos,Marbun,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Marbun → Lumbanbatu
+172,Banjar Nahor,Toga Naipospos,Marbun,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Marbun → Banjar Nahor
+173,Lumbangaol,Toga Naipospos,Marbun,-,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Marbun → Lumbangaol

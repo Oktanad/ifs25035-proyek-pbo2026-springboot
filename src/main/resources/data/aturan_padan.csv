@@ -1,26 +1,36 @@
-id_padan,marga_a,marga_b,cakupan_padan,keterangan_adat
-PDN_01,Hutabarat,Silaban,Seluruh keturunan,Padan ikatan persaudaraan (Siopat Pusoran & Sihombing).
-PDN_02,Hutabarat,Sitio,Seluruh keturunan,Bagian dari satu ikatan padan dengan Silaban (Hutabarat - Silaban - Sitio).
-PDN_03,Manalu,Boangmanalu,Seluruh keturunan,Padan persaudaraan Toba dan Pakpak/Dairi (khususnya garis Rumaijuk).
-PDN_04,Manalu,Banjarnahor,Seluruh keturunan,Padan ikatan persaudaraan lintas rumpun (Simamora & Marbun).
-PDN_05,Purba,Lumbanbatu,Seluruh keturunan,Padan ikatan persaudaraan (Simamora & Marbun).
-PDN_06,Debataraja,Manurung,Seluruh keturunan,Padan persaudaraan (Simamora & Nai Rasaon).
-PDN_07,Debataraja,Lumbangaol,Seluruh keturunan,Padan persaudaraan (Simamora & Marbun).
-PDN_08,Simanullang,Panjaitan,Seluruh keturunan,Padan persaudaraan (Siraja Oloan & Sibagot Ni Pohan).
-PDN_09,Sinambela,Panjaitan,Seluruh keturunan,Padan persaudaraan (Siraja Oloan & Sibagot Ni Pohan).
-PDN_10,Sibuea,Panjaitan,Seluruh keturunan,Padan persaudaraan (Sipaettua & Sibagot Ni Pohan).
-PDN_11,Hutapea (Laguboti),Pangaribuan,Seluruh keturunan,Padan khusus untuk Hutapea keturunan Sipaettua (Laguboti).
-PDN_12,Sitorus,Hutajulu,Seluruh keturunan,Padan persaudaraan (Nai Rasaon & Sipaettua).
-PDN_13,Sitorus,Aruan,Seluruh keturunan,Bagian dari padan Sitorus dengan kelompok Sipaettua tertentu.
-PDN_14,Sitorus,Hutahaean,Seluruh keturunan,Bagian dari padan Sitorus dengan kelompok Sipaettua tertentu.
-PDN_15,Pane,Nababan,Cabang Pane,Padan khusus antara Sitorus cabang Pane dengan Nababan.
-PDN_16,Naibaho,Lumbantoruan,Seluruh keturunan,Padan persaudaraan (Siraja Oloan & Sihombing).
-PDN_17,Silahisabungan (Silalahi),Tampubolon,Seluruh keturunan,Padan ikatan persaudaraan Silahisabungan dengan Tampubolon.
-PDN_18,Tampubolon,Sitompul,Seluruh keturunan,Padan ikatan persaudaraan antara Tampubolon dan Sitompul.
-PDN_19,Sihotang,Marbun,Seluruh keturunan,"Padan persaudaraan (mencakup Lumbanbatu, Banjarnahor, Lumbangaol)."
-PDN_20,Nainggolan,Siregar,Cabang tertentu,Ikatan padan persaudaraan antara cabang Nainggolan dan Siregar.
-PDN_21,Sinaga,Pandiangan,Cabang Suhutnihuta,Padan khusus garis Sinaga Bonor Suhutnihuta & Pandiangan Suhutnihuta.
-PDN_22,Sinaga,Situmorang,Cabang Suhutnihuta,Padan khusus garis Sinaga Bonor Suhutnihuta & Situmorang Suhutnihuta.
-PDN_23,Siahaan,Simanjuntak,Cabang tertentu,Padan antara Siahaan Tuan Maruji dengan Simanjuntak Hutabulu.
-PDN_24,Pasaribu,Damanik,Seluruh keturunan,Padan persaudaraan lintas puak (Toba Borbor & Simalungun).
-PDN_25,Saragi (Toba),Turnip,Cabang tertentu,Padan persaudaraan dalam kelompok PARNA / Simalungun.
+id_padan,marga_a,marga_b,cakupan_padan,mencakup_seluruh_keturunan,keterangan_sejarah_adat
+PDN-01,Panjaitan,Simanullang,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Raja Panjaitan dan Raja Simanullang; dianggap dongan tubu dan dilarang menikah.
+PDN-02,Panjaitan,Sinambela,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Panjaitan dan Sinambela; dianggap bersaudara kandung.
+PDN-03,Panjaitan,Sibuea,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Panjaitan dan Sibuea; dilarang saling menikahi.
+PDN-04,Hutabarat,Silaban (Sitio),Marga & Cabang,Sebagian (Khusus Cabang Tertentu),"Mengikat seluruh marga Hutabarat, namun di pihak Silaban hanya khusus cabang Silaban Sitio (Borsak Bimbinan); cabang Silaban lain (Junjungan & Sirumonggur) tidak terikat."
+PDN-05,Hutapea (Laguboti),Pangaribuan,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Hutapea Laguboti dan Pangaribuan.
+PDN-06,Purba,Lumbanbatu,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Purba (Simamora) dan Marbun Lumbanbatu.
+PDN-07,Sitorus,Hutajulu,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Sitorus dan Hutajulu (serta diperluas ke saudara semarga Hutajulu).
+PDN-08,Sitorus,Hutahaean,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Sitorus dan Hutahaean sebagai bagian dari ikatan Sipaettua (Partano Nainggol).
+PDN-09,Sitorus,Aruan,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Sitorus dan Aruan sebagai bagian dari ikatan Sipaettua (Partano Nainggol).
+PDN-10,Sitorus Pane,Nababan,Cabang & Marga,Sebagian (Khusus Cabang Tertentu),Hanya mengikat cabang Sitorus Pane dengan Nababan; cabang Sitorus Dori dan Boltok tidak termasuk.
+PDN-11,Naibaho,Lumbantoruan,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Naibaho dan Sihombing Lumbantoruan.
+PDN-12,Silalahi,Tampubolon,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Silalahi dan Tampubolon; dianggap dongan sabutuha.
+PDN-13,Tampubolon,Sitompul,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Tampubolon dan Sitompul.
+PDN-14,Sihotang,"Marbun (Lumbanbatu, Banjar Nahor, Lumbangaol)",Marga & Rumpun,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Sihotang dengan seluruh keturunan Toga Marbun (ketiga cabangnya).
+PDN-15,Manalu,Banjar Nahor,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Simamora Manalu dan Marbun Banjar Nahor.
+PDN-16,Simamora Debataraja,Lumbangaol,Cabang & Marga,Sebagian (Khusus Cabang Tertentu),Khusus mengikat keturunan Simamora Debataraja dengan Marbun Lumbangaol (tidak mengikat Purba/Manalu).
+PDN-17,Simamora Debataraja,Manurung,Cabang & Marga,Sebagian (Khusus Cabang Tertentu),Khusus mengikat keturunan Simamora Debataraja dengan seluruh marga Manurung.
+PDN-18,Simanungkalit,Banjarnahor,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Simanungkalit dan Marbun Banjar Nahor.
+PDN-19,Sinaga Bonor (Suhutnihuta),Situmorang (Suhutnihuta),Cabang Spesifik,Sebagian (Khusus Cabang Tertentu),Hanya berlaku antar cabang Suhutnihuta di masing-masing marga Sinaga Bonor dan Situmorang.
+PDN-20,Sinaga Bonor (Suhutnihuta),Pandiangan (Suhutnihuta),Cabang Spesifik,Sebagian (Khusus Cabang Tertentu),Hanya berlaku antar cabang Suhutnihuta pada Sinaga Bonor dan Pandiangan.
+PDN-21,Siregar,Nainggolan (Parhusip),Marga & Cabang,Sebagian (Khusus Cabang Tertentu),Umumnya mengikat erat Siregar dengan cabang Nainggolan Parhusip (dan sebagian cabang Nainggolan di Samosir/Sipahutar).
+PDN-22,Damanik,Pasaribu,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Damanik dan Pasaribu.
+PDN-23,Saragih,Rumpun Parna,Marga & Rumpun,Ya (Seluruh Keturunan),Mengikat seluruh Saragih Simalungun dengan seluruh keturunan Parna (khususnya Saragi).
+PDN-24,Tumanggor,Bancin,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Tumanggor dan Bancin di wilayah Pakpak/Dairi.
+PDN-25,Tumanggor,Boangmanalu,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Tumanggor dan Boangmanalu.
+PDN-26,Bancin,Boangmanalu,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Bancin dan Boangmanalu.
+PDN-27,Siburian,Sianturi,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Siburian dan Sianturi dalam rumpun Simatupang.
+PDN-28,Pakpahan,Sitinjak,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Pakpahan dan Sitinjak (keturunan Raja Sonang).
+PDN-29,Gultom,Pakpahan,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Gultom dan Pakpahan (keturunan Raja Sonang).
+PDN-30,Panggabean,Hutagalung,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Panggabean dan Hutagalung (Si Opat Pusoran).
+PDN-31,Hutabarat,Panggabean,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Hutabarat dan Panggabean (Si Opat Pusoran).
+PDN-32,Hutagalung,Lumbantobing,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Hutagalung dan Lumbantobing (Si Opat Pusoran).
+PDN-33,Sagala,Limbong,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Sagala dan Limbong di Sianjur Mulamula.
+PDN-34,Malau,Manik,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Malau dan Manik (keturunan Silau Raja).
+PDN-35,Ambarita,Gurning,Marga Induk,Ya (Seluruh Keturunan),Mengikat seluruh keturunan Ambarita dan Gurning (keturunan Silau Raja).

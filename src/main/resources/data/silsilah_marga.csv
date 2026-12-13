@@ -1,0 +1,191 @@
+no,nama_marga,rumpun_utama,marga_induk,generasi_ke,jalur_silsilah
+1,Limbong,Guru Tatea Bulan (Naimarata),Limbong,5,Si Raja Batak → Guru Tatea Bulan → Limbong Mulana → Palu Onggang → Limbong
+2,Sihole,Guru Tatea Bulan (Naimarata),Limbong,5,Si Raja Batak → Guru Tatea Bulan → Limbong Mulana → Langgat Limbong → Sihole
+3,Habeahan (Limbong),Guru Tatea Bulan (Naimarata),Limbong,5,Si Raja Batak → Guru Tatea Bulan → Limbong Mulana → Langgat Limbong → Habeahan
+4,Sagala,Guru Tatea Bulan (Naimarata),Sagala,4,Si Raja Batak → Guru Tatea Bulan → Sagala Raja → Sagala
+5,Malau,Guru Tatea Bulan (Naimarata),Silau Raja,4,Si Raja Batak → Guru Tatea Bulan → Silau Raja → Malau
+6,Manik,Guru Tatea Bulan (Naimarata),Silau Raja,4,Si Raja Batak → Guru Tatea Bulan → Silau Raja → Manik
+7,Ambarita,Guru Tatea Bulan (Naimarata),Silau Raja,4,Si Raja Batak → Guru Tatea Bulan → Silau Raja → Ambarita
+8,Gurning,Guru Tatea Bulan (Naimarata),Silau Raja,4,Si Raja Batak → Guru Tatea Bulan → Silau Raja → Gurning
+9,Sinaga,Si Raja Lontung,Sinaga,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Sinaga → Sinaga
+10,Sinaga Bonor,Si Raja Lontung,Sinaga,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Sinaga → Sinaga Bonor
+11,Sinaga Ompu Ratus,Si Raja Lontung,Sinaga,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Sinaga → Sinaga Ompu Ratus
+12,Sinaga Uruk,Si Raja Lontung,Sinaga,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Sinaga → Sinaga Uruk
+13,Situmorang,Si Raja Lontung,Situmorang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Situmorang
+14,Lumban Pande,Si Raja Lontung,Situmorang,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Panopa → Lumban Pande
+15,Lumban Nahor,Si Raja Lontung,Situmorang,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Panopa → Lumban Nahor
+16,Suhut Ni Huta,Si Raja Lontung,Situmorang,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Panopa → Suhut Ni Huta
+17,Siringoringo,Si Raja Lontung,Situmorang,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Pangaribuan → Siringoringo
+18,Sitohang,Si Raja Lontung,Situmorang,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Pangaribuan → Sitohang
+19,Padang,Si Raja Lontung,Situmorang,8,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Situmorang → Ompu Pangaribuan → Sitohang → Padang
+20,Pandiangan,Si Raja Lontung,Pandiangan,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Pandiangan
+21,Samosir,Si Raja Lontung,Pandiangan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Samosir
+22,Gultom,Si Raja Lontung,Pandiangan,8,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Gultom
+23,Sidari,Si Raja Lontung,Pandiangan,8,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Sidari
+24,Pakpahan,Si Raja Lontung,Pandiangan,8,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Pakpahan
+25,Sitinjak,Si Raja Lontung,Pandiangan,8,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Sitinjak
+26,Harianja,Si Raja Lontung,Pandiangan,9,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Raja Humirtap → Raja Sonang → Sitinjak → Harianja
+27,Solina,Si Raja Lontung,Pandiangan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Toga Sahata → Solina
+28,Sebayang,Si Raja Lontung,Pandiangan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Pandiangan → Toga Sahata → Sebayang
+29,Nainggolan,Si Raja Lontung,Nainggolan,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Nainggolan
+30,Sibatuara,Si Raja Lontung,Nainggolan,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Sibatuara
+31,Parhusip,Si Raja Lontung,Nainggolan,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Parhusip
+32,Siahaan Nainggolan,Si Raja Lontung,Nainggolan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sibatu → Siahaan Nainggolan
+33,Lumbanraja,Si Raja Lontung,Nainggolan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sibatu → Lumbanraja
+34,Lumbantungkup,Si Raja Lontung,Nainggolan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sibatu → Lumbantungkup
+35,Mahulae,Si Raja Lontung,Nainggolan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sibatu → Mahulae
+36,Hutabalian,Si Raja Lontung,Nainggolan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sihombar → Hutabalian
+37,Lumbansiantar,Si Raja Lontung,Nainggolan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sihombar → Lumbansiantar
+38,Pusuk,Si Raja Lontung,Nainggolan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sihombar → Pusuk
+39,Buaton,Si Raja Lontung,Nainggolan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Nainggolan → Toga Sihombar → Buaton
+40,Simatupang,Si Raja Lontung,Simatupang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Simatupang → Simatupang
+41,Togatorop,Si Raja Lontung,Simatupang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Simatupang → Togatorop
+42,Sianturi,Si Raja Lontung,Simatupang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Simatupang → Sianturi
+43,Siburian,Si Raja Lontung,Simatupang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Simatupang → Siburian
+44,Aritonang,Si Raja Lontung,Aritonang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Aritonang → Aritonang
+45,Ompusunggu,Si Raja Lontung,Aritonang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Aritonang → Ompusunggu
+46,Rajagukguk,Si Raja Lontung,Aritonang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Aritonang → Rajagukguk
+47,Simaremare,Si Raja Lontung,Aritonang,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Aritonang → Simaremare
+48,Siregar,Si Raja Lontung,Siregar,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar
+49,Siregar Silo,Si Raja Lontung,Siregar,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Sormin / Silo → Siregar Silo
+50,Siregar Dongoran,Si Raja Lontung,Siregar,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Dongoran
+51,Siregar Silali,Si Raja Lontung,Siregar,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Silali
+52,Siregar Siagian,Si Raja Lontung,Siregar,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Siagian
+53,Ritonga,Si Raja Lontung,Siregar,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Siregar Silali → Ritonga
+54,Sormin,Si Raja Lontung,Siregar,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Sormin
+55,Baumi,Si Raja Lontung,Siregar,6,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Si Raja Lontung → Toga Siregar → Baumi
+56,Pasaribu,Si Raja Borbor,Pasaribu,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Pasaribu
+57,Pasaribu Habeahan,Si Raja Borbor,Pasaribu,8,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Pasaribu → Pasaribu Habeahan
+58,Pasaribu Bondar,Si Raja Borbor,Pasaribu,8,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Pasaribu → Pasaribu Bondar
+59,Pasaribu Gorat,Si Raja Borbor,Pasaribu,8,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Pasaribu → Pasaribu Gorat
+60,Batubara,Si Raja Borbor,Pasaribu,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Batubara
+61,Matondang,Si Raja Borbor,Pasaribu,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Matondang
+62,Tarihoran,Si Raja Borbor,Pasaribu,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Tarihoran
+63,Parapat,Si Raja Borbor,Pasaribu,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Tuan Kopul → Parapat
+64,Lubis,Si Raja Borbor,Lubis,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Lubis
+65,Pulungan,Si Raja Borbor,Pulungan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Pulungan
+66,Harahap,Si Raja Borbor,Harahap,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Harahap
+67,Tanjung,Si Raja Borbor,Tanjung,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Tanjung
+68,Simargolang,Si Raja Borbor,Simargolang,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Simargolang
+69,Rangkuti,Si Raja Borbor,Rangkuti,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Rangkuti
+70,Sipahutar,Si Raja Borbor,Sipahutar,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Sipahutar
+71,Rambe (Borbor),Si Raja Borbor,Rambe,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Rambe
+72,Tinambunan (Borbor),Si Raja Borbor,Tinambunan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Tinambunan
+73,Tumanggor,Si Raja Borbor,Tumanggor,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Tumanggor
+74,Maharaja,Si Raja Borbor,Maharaja,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Maharaja
+75,Turutan,Si Raja Borbor,Turutan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Turutan
+76,Pinayungan,Si Raja Borbor,Pinayungan,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Pinayungan
+77,Nahampun,Si Raja Borbor,Nahampun,7,Si Raja Batak → Guru Tatea Bulan → Tuan Saribu Raja → Raja Borbor → Balasahunu → Datu Taladibabana → Nahampun
+78,Simbolon,Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon
+79,Simbolon Tuan,Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon Tuan
+80,Simbolon Altong,Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon Altong
+81,Simbolon Pande Sahata,Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon Pande Sahata
+82,Simbolon Juara Bulan,Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon Juara Bulan
+83,Simbolon Suhut Nihuta,Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon Suhut Nihuta
+84,Simbolon Sirimbang,Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon Sirimbang
+85,Simbolon Hapotan,Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Simbolon Hapotan
+86,Tinambunan (Parna),Nai Ambaton (Parna),Simbolon,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Simbolon Tua → Tinambunan
+87,Tamba,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Tamba
+88,Siallagan,Nai Ambaton (Parna),Tamba,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sitanggang / Tamba → Siallagan
+89,Turnip,Nai Ambaton (Parna),Tamba,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sitanggang / Tamba → Turnip
+90,Sidauruk,Nai Ambaton (Parna),Tamba,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sitanggang / Tamba → Sidauruk
+91,Sitio,Nai Ambaton (Parna),Tamba,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sitanggang / Tamba → Sitio
+92,Sihaloho (Parna),Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sihaloho
+93,Rumahorbo,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Rumahorbo
+94,Napitu,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Napitu
+95,Sidabutar (Parna),Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sidabutar
+96,Sijabat,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sijabat
+97,Siadari,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Siadari
+98,Sidabalok,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sidabalok
+99,Sitanggang,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sitanggang
+100,Sigalingging,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Sigalingging
+101,Simanihuruk,Nai Ambaton (Parna),Tamba,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Tamba Tua → Simanihuruk
+102,Saragi,Nai Ambaton (Parna),Saragi,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Saragi
+103,Simalango,Nai Ambaton (Parna),Saragi,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Simalango
+104,Saing,Nai Ambaton (Parna),Saragi,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Saing
+105,Simarmata,Nai Ambaton (Parna),Saragi,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Simarmata
+106,Nadeak,Nai Ambaton (Parna),Saragi,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Saragi Tua → Nadeak
+107,Munte,Nai Ambaton (Parna),Munte,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Munte
+108,Damanik,Nai Ambaton (Parna),Munte,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Damanik
+109,Ginting (Parna),Nai Ambaton (Parna),Munte,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Ginting
+110,Manihuruk,Nai Ambaton (Parna),Munte,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Manihuruk
+111,Sembiring (Parna),Nai Ambaton (Parna),Munte,6,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Ambaton → Munte Tua → Sembiring
+112,Manurung,Nai Rasaon,Manurung,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangarerak → Raja Manurung → Manurung
+113,Manurung Hutagurgur,Nai Rasaon,Manurung,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangarerak → Raja Manurung → Manurung Hutagurgur
+114,Manurung Hutagaol,Nai Rasaon,Manurung,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangarerak → Raja Manurung → Manurung Hutagaol
+115,Manurung Simanoroni,Nai Rasaon,Manurung,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangarerak → Raja Manurung → Manurung Simanoroni
+116,Sitorus,Nai Rasaon,Sitorus,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Sitorus → Sitorus
+117,Sitorus Pane,Nai Rasaon,Sitorus,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Sitorus → Sitorus Pane
+118,Sitorus Dori,Nai Rasaon,Sitorus,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Sitorus → Sitorus Dori
+119,Sitorus Boltok,Nai Rasaon,Sitorus,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Sitorus → Sitorus Boltok
+120,Sirait,Nai Rasaon,Sirait,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Sirait → Sirait
+121,Butarbutar,Nai Rasaon,Butarbutar,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Rasaon → Raja Mangatur → Raja Butarbutar → Butarbutar
+122,Tampubolon,Sibagot Ni Pohan,Tuan Sihubil,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Sihubil → Tampubolon
+123,Baringbing,Sibagot Ni Pohan,Tuan Sihubil,9,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Sihubil → Tampubolon → Baringbing
+124,Silaen,Sibagot Ni Pohan,Tuan Sihubil,9,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Sihubil → Tampubolon → Silaen
+125,Siahaan,Sibagot Ni Pohan,Tuan Somanimbil,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Somanimbil → Siahaan
+126,Simanjuntak,Sibagot Ni Pohan,Tuan Somanimbil,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Somanimbil → Simanjuntak
+127,Hutagaol,Sibagot Ni Pohan,Tuan Somanimbil,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Somanimbil → Hutagaol
+128,Panjaitan,Sibagot Ni Pohan,Tuan Dibangarna,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Dibangarna → Raja Panjaitan
+129,Silitonga,Sibagot Ni Pohan,Tuan Dibangarna,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Dibangarna → Raja Silitonga
+130,Siagian,Sibagot Ni Pohan,Tuan Dibangarna,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Dibangarna → Raja Siagian
+131,Sianipar,Sibagot Ni Pohan,Tuan Dibangarna,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Tuan Dibangarna → Raja Sianipar
+132,Simangunsong,Sibagot Ni Pohan,Sonak Malela,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Sonak Malela → Simangunsong
+133,Marpaung,Sibagot Ni Pohan,Sonak Malela,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Sonak Malela → Marpaung
+134,Napitupulu,Sibagot Ni Pohan,Sonak Malela,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Sonak Malela → Napitupulu
+135,Pardede,Sibagot Ni Pohan,Sonak Malela,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sibagot Ni Pohan → Sonak Malela → Pardede
+136,Pangaribuan,Sipaettua,Pangulu Ponggok,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pangulu Ponggok → Pangaribuan
+137,Hutapea (Laguboti),Sipaettua,Pangulu Ponggok,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pangulu Ponggok → Hutapea
+138,Pangareahan,Sipaettua,Pangulu Ponggok,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pangulu Ponggok → Pangareahan
+139,Aruan,Sipaettua,Partano Nainggol,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Partano Nainggol → Aruan
+140,Hutahaean,Sipaettua,Partano Nainggol,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Partano Nainggol → Hutahaean
+141,Hutajulu,Sipaettua,Partano Nainggol,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Partano Nainggol → Hutajulu
+142,Sibarani,Sipaettua,Pardungdang,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pardungdang → Sibarani
+143,Sibuea,Sipaettua,Pardungdang,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Sipaettua → Pardungdang → Sibuea
+144,Silalahi,Silahi Sabungan,Silalahi,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Silalahi
+145,Sihaloho,Silahi Sabungan,Silahi Sabungan,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Loho Raja → Sihaloho
+146,Situngkir,Silahi Sabungan,Silahi Sabungan,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Tungkir Raja → Situngkir
+147,Rumasondi,Silahi Sabungan,Silahi Sabungan,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Sondi Raja → Rumasondi
+148,Sidabutar,Silahi Sabungan,Silahi Sabungan,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Butar Raja → Sidabutar
+149,Sidabariba,Silahi Sabungan,Silahi Sabungan,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Bariba Raja → Sidabariba
+150,Sidebang,Silahi Sabungan,Silahi Sabungan,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Debang Raja → Sidebang
+151,Pintubatu,Silahi Sabungan,Silahi Sabungan,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Batu Raja → Pintubatu
+152,Tambunan,Silahi Sabungan,Tambun Raja,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Tambun Raja → Tambunan
+153,Daulay,Silahi Sabungan,Tambun Raja,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Silahi Sabungan → Tambun Raja → Daulay
+154,Naibaho,Si Raja Oloan,Naibaho,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Naibaho
+155,Sihotang,Si Raja Oloan,Sihotang,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Sihotang
+156,Bakara,Si Raja Oloan,Bakara,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Bakara
+157,Sinambela,Si Raja Oloan,Sinambela,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Sinambela
+158,Sihite,Si Raja Oloan,Sihite,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Sihite
+159,Simanullang,Si Raja Oloan,Simanullang,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Oloan → Simanullang
+160,Maha,Si Raja Hutalima,Maha,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Hutalima → Maha
+161,Sambo,Si Raja Hutalima,Sambo,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Hutalima → Sambo
+162,Pardosi,Si Raja Hutalima,Pardosi,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Hutalima → Pardosi
+163,Simamora,Si Raja Sumba,Toga Simamora,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Simamora
+164,Purba,Si Raja Sumba,Toga Simamora,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Purba
+165,Manalu,Si Raja Sumba,Toga Simamora,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Manalu
+166,Debataraja,Si Raja Sumba,Toga Simamora,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Debataraja
+167,Rambe (Simamora),Si Raja Sumba,Toga Simamora,9,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Simamora → Purba → Rambe
+168,Sihombing,Si Raja Sumba,Toga Sihombing,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Sihombing
+169,Silaban,Si Raja Sumba,Toga Sihombing,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Silaban
+170,Lumbantoruan,Si Raja Sumba,Toga Sihombing,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Lumbantoruan
+171,Nababan,Si Raja Sumba,Toga Sihombing,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Nababan
+172,Hutasoit,Si Raja Sumba,Toga Sihombing,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sumba → Toga Sihombing → Hutasoit
+173,Sitompul,Si Raja Sobu,Toga Sitompul,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Sitompul → Sitompul
+174,Hasibuan,Si Raja Sobu,Toga Hasibuan,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Hasibuan
+175,Hutabarat,Si Raja Sobu,Toga Hasibuan,10,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutabarat
+176,Panggabean,Si Raja Sobu,Toga Hasibuan,10,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Panggabean
+177,Hutagalung,Si Raja Sobu,Toga Hasibuan,10,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutagalung
+178,Hutatoruan,Si Raja Sobu,Toga Hasibuan,10,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutatoruan
+179,Lumbantobing,Si Raja Sobu,Toga Hasibuan,11,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutatoruan → Lumbantobing
+180,Hutapea (Tarutung),Si Raja Sobu,Toga Hasibuan,11,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Mangaloksa → Hutatoruan → Hutapea
+181,Simorangkir,Si Raja Sobu,Toga Hasibuan,10,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Si Raja Sobu → Toga Hasibuan → Raja Manjalang → Guru Hinobaan → Simorangkir
+182,Naipospos,Toga Naipospos,Toga Naipospos,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Naipospos
+183,Sibagariang,Toga Naipospos,Toga Naipospos,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Sibagariang
+184,Hutauruk,Toga Naipospos,Toga Naipospos,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Hutauruk
+185,Simanungkalit,Toga Naipospos,Toga Naipospos,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Simanungkalit
+186,Situmeang,Toga Naipospos,Toga Naipospos,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Situmeang
+187,Marbun,Toga Naipospos,Toga Naipospos,7,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Marbun
+188,Lumbanbatu,Toga Naipospos,Marbun,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Marbun → Lumbanbatu
+189,Banjar Nahor,Toga Naipospos,Marbun,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Marbun → Banjar Nahor
+190,Lumbangaol,Toga Naipospos,Marbun,8,Si Raja Batak → Raja Isumbaon → Tuan Sori Mangaraja → Nai Suanon → Tuan Sorba Dibanua → Toga Naipospos → Marbun → Lumbangaol

@@ -21,3 +21,8 @@ app:
 
 vaadin:
   launch-browser: false
+
+ai:
+  endpoint: ${OPENAI_ENDPOINT:https://delcom.org/api/v1}
+  key: ${OPENAI_KEY:}
+  model: ${OPENAI_MODEL:deepseek-v4-flash}

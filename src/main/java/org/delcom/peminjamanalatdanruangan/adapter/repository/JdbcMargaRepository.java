@@ -10,21 +10,17 @@ public class JdbcMargaRepository extends JdbcCrudRepository<Marga> implements IM
 
     public JdbcMargaRepository(DataSource dataSource) {
         super(dataSource, "master_marga", "id_marga", "Marga", (rs, n) -> new Marga(
-                rs.getString("id_marga"), rs.getString("nama_marga"), rs.getString("parent_id"),
-                rs.getInt("level_hierarki"), rs.getString("golongan_besar"),
-                rs.getString("rumpun_utama"), rs.getString("marga_induk"),
-                rs.getBoolean("status_mandiri"), rs.getString("catatan_adat")));
+                rs.getString("id_marga"), rs.getString("nama_marga"), rs.getString("rumpun_utama"),
+                rs.getString("marga_induk"), rs.getString("sub_marga_cabang"), rs.getString("jalur_silsilah")));
     }
 
     @Override
     public Marga save(Marga m) {
         jdbc.update("""
-                INSERT INTO master_marga (id_marga, nama_marga, parent_id, level_hierarki, golongan_besar,
-                    rumpun_utama, marga_induk, status_mandiri, catatan_adat)
-                VALUES (?,?,?,?,?,?,?,?,?)
+                INSERT INTO master_marga (id_marga, nama_marga, rumpun_utama, marga_induk, sub_marga_cabang, jalur_silsilah)
+                VALUES (?,?,?,?,?,?)
                 """,
-                m.idMarga(), m.nama(), m.parentId(), m.level(), m.golonganBesar(),
-                m.rumpunUtama(), m.margaInduk(), m.mandiri(), m.catatan());
+                m.idMarga(), m.nama(), m.rumpunUtama(), m.margaInduk(), m.subMargaCabang(), m.jalurSilsilah());
         return m;
     }
 
@@ -32,12 +28,11 @@ public class JdbcMargaRepository extends JdbcCrudRepository<Marga> implements IM
     public Marga update(Marga m) throws EntityNotFoundException {
         findById(m.idMarga());
         jdbc.update("""
-                UPDATE master_marga SET nama_marga = ?, parent_id = ?, level_hierarki = ?, golongan_besar = ?,
-                    rumpun_utama = ?, marga_induk = ?, status_mandiri = ?, catatan_adat = ?
+                UPDATE master_marga SET nama_marga = ?, rumpun_utama = ?, marga_induk = ?,
+                    sub_marga_cabang = ?, jalur_silsilah = ?
                 WHERE id_marga = ?
                 """,
-                m.nama(), m.parentId(), m.level(), m.golonganBesar(),
-                m.rumpunUtama(), m.margaInduk(), m.mandiri(), m.catatan(), m.idMarga());
+                m.nama(), m.rumpunUtama(), m.margaInduk(), m.subMargaCabang(), m.jalurSilsilah(), m.idMarga());
         return m;
     }
 }

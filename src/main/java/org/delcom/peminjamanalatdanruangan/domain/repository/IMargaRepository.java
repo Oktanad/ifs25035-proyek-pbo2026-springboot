@@ -10,14 +10,14 @@ public interface IMargaRepository extends IRepository<Marga, String> {
 
     Marga save(Marga marga);
 
-    /** Mencari marga lewat nama (juga nama sebelum kurung atau isi kurung untuk marga puncak). */
+    /** Mencari marga lewat nama lengkap atau nama sebelum kurung. */
     default Optional<Marga> findByNama(String nama) {
         return findBy(m -> m.punyaNama(nama)).stream().findFirst();
     }
 
-    /** Keturunan langsung (anak) dari sebuah marga. */
-    default List<Marga> findAnak(String idMarga) {
-        return findBy(m -> idMarga != null && idMarga.equals(m.parentId()));
+    /** Semua marga dalam satu rumpun (nama rumpun persis seperti di kolom rumpun_utama). */
+    default List<Marga> findByRumpun(String rumpunUtama) {
+        return findBy(m -> m.rumpunUtama().equalsIgnoreCase(rumpunUtama == null ? "" : rumpunUtama.trim()));
     }
 
     /** Marga yang namanya mengandung kata kunci. Kata kunci kosong berarti semua marga. */
