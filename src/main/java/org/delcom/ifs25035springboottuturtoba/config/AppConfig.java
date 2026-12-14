@@ -154,14 +154,29 @@ public class AppConfig implements WebMvcConfigurer {
                                     @Value("${ai.key:}") String key) {
         return args -> {
             LOG.info("Manungkun AI: {} (model={}, endpoint={})",
-                    llm.tersedia() ? "siap" : "BELUM DIATUR di .env", model, endpoint);
-            String k = key == null ? "" : key.trim();
-            String ujung = k.length() >= 4 ? k.substring(k.length() - 4) : "(terlalu pendek)";
-            String asal = System.getenv("OPENAI_KEY") != null
-                    ? "VARIABEL WINDOWS (menimpa .env!)" : "file .env";
+                    statusAi(llm.tersedia()), model, endpoint);
             LOG.info("Manungkun AI: kunci dari {} | panjang {} huruf | 4 huruf terakhir: {}",
-                    asal, k.length(), ujung);
+                    asalKunci(System.getenv("OPENAI_KEY")), panjangKunci(key), ujungKunci(key));
         };
+    }
+
+    static String statusAi(boolean siap) {
+        return siap ? "siap" : "BELUM DIATUR di .env";
+    }
+
+    /** Dari mana kunci berasal: variabel Windows menimpa .env, jadi perlu diberi tahu. */
+    static String asalKunci(String nilaiVariabelOs) {
+        return nilaiVariabelOs != null ? "VARIABEL WINDOWS (menimpa .env!)" : "file .env";
+    }
+
+    static int panjangKunci(String key) {
+        return key == null ? 0 : key.trim().length();
+    }
+
+    /** Hanya 4 huruf terakhir yang boleh muncul di log. */
+    static String ujungKunci(String key) {
+        String k = key == null ? "" : key.trim();
+        return k.length() >= 4 ? k.substring(k.length() - 4) : "(terlalu pendek)";
     }
 
     @Override
