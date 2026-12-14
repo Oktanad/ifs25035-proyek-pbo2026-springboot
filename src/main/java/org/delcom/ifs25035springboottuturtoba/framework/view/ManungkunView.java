@@ -25,6 +25,7 @@ import java.util.concurrent.CompletableFuture;
 @PageTitle("Manungkun AI - TuturToba AI")
 public class ManungkunView extends VerticalLayout {
 
+    private static final String WARNA_TEKS = "color";
     private static final List<String> CONTOH = List.of(
             "Apa arti Tulang dan kapan dipakai?",
             "Siapa saja yang marpadan dengan Panjaitan?",
@@ -40,7 +41,7 @@ public class ManungkunView extends VerticalLayout {
     private final Div contoh = new Div();
     private final TextField isian = new TextField();
     private final Button kirim = new Button("Kirim", VaadinIcon.PAPERPLANE.create());
-    private boolean sibuk = false;
+    private boolean sibuk;
 
     public ManungkunView(ManungkunUseCase useCase) {
         this.useCase = useCase;
@@ -99,7 +100,7 @@ public class ManungkunView extends VerticalLayout {
         if (!useCase.tersedia()) {
             Div peringatan = gelembung("AI belum diatur. Isi OPENAI_ENDPOINT, OPENAI_KEY, dan OPENAI_MODEL "
                     + "di file .env, lalu jalankan ulang aplikasi.", false);
-            peringatan.getStyle().set("color", "var(--lumo-error-text-color)");
+            peringatan.getStyle().set(WARNA_TEKS, "var(--lumo-error-text-color)");
             percakapan.add(peringatan);
             isian.setEnabled(false);
             kirim.setEnabled(false);
@@ -151,7 +152,7 @@ public class ManungkunView extends VerticalLayout {
         percakapan.remove(menunggu);
         Div balasan = gelembung(hasil.teks(), false);
         if (hasil.gagal()) {
-            balasan.getStyle().set("color", "var(--lumo-error-text-color)");
+            balasan.getStyle().set(WARNA_TEKS, "var(--lumo-error-text-color)");
         } else {
             riwayat.add(PesanChat.pengguna(tanya));
             riwayat.add(PesanChat.asisten(hasil.teks()));
@@ -195,7 +196,7 @@ public class ManungkunView extends VerticalLayout {
                 .set("overflow-wrap", "anywhere");
         if (pengguna) {
             d.getStyle().set("align-self", "flex-end").set("background", "var(--lumo-primary-color)")
-                    .set("color", "var(--lumo-primary-contrast-color)");
+                    .set(WARNA_TEKS, "var(--lumo-primary-contrast-color)");
         } else {
             d.getStyle().set("align-self", "flex-start").set("background", "var(--lumo-contrast-5pct)");
         }
