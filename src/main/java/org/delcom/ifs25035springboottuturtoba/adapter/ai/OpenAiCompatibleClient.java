@@ -36,7 +36,7 @@ public class OpenAiCompatibleClient implements ILlmClient {
     }
 
     OpenAiCompatibleClient(String endpoint, String key, String model, Duration batasWaktu) {
-        this.endpoint = endpoint == null ? "" : endpoint.trim().replaceAll("/+$", "");
+        this.endpoint = endpoint == null ? "" : tanpaGarisMiring(endpoint.trim());
         this.key = key == null ? "" : key.trim();
         this.model = model == null ? "" : model.trim();
         this.batasWaktu = batasWaktu;
@@ -88,6 +88,14 @@ public class OpenAiCompatibleClient implements ILlmClient {
         LOG.log(System.Logger.Level.INFO, "Manungkun AI: balasan HTTP {0} setelah {1} ms",
                 respons.statusCode(), lamaMs(mulai));
         return ambilJawaban(respons.statusCode(), respons.body());
+    }
+
+    private static String tanpaGarisMiring(String teks) {
+        int akhir = teks.length();
+        while (akhir > 0 && teks.charAt(akhir - 1) == '/') {
+            akhir--;
+        }
+        return teks.substring(0, akhir);
     }
 
     private static long lamaMs(long mulaiNano) {

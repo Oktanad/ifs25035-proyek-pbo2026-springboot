@@ -43,7 +43,11 @@ public class JdbcUserRepository implements IUserRepository {
             ps.setString(4, role.name());
             return ps;
         }, keyHolder);
-        int id = keyHolder.getKey().intValue();
+        Number kunci = keyHolder.getKey();
+        if (kunci == null) {
+            throw new IllegalStateException("Database tidak mengembalikan ID user yang baru dibuat");
+        }
+        int id = kunci.intValue();
         return new User(id, username, passwordHash, fullName, role, null);
     }
 
