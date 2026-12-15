@@ -45,7 +45,7 @@ class OpenAiCompatibleClientTest {
                 if (tahanBalasan) {
                     try {
                         dibuka.await(10, TimeUnit.SECONDS);
-                    } catch (InterruptedException e) {
+                    } catch (InterruptedException _) {
                         Thread.currentThread().interrupt();
                     }
                 }
@@ -56,7 +56,7 @@ class OpenAiCompatibleClientTest {
                     try (OutputStream out = tukar.getResponseBody()) {
                         out.write(data);
                     }
-                } catch (IOException e) {
+                } catch (IOException _) {
                     // klien sudah memutus koneksi (kasus batas waktu)
                 }
             });

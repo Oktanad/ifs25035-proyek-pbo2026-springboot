@@ -23,7 +23,7 @@ class RepositoryDefaultMethodTest {
 
     // ---------- repository tiruan ----------
 
-    abstract static class Dasar<T, ID> implements IRepository<T, ID> {
+    abstract static class Dasar<T, K> implements IRepository<T, K> {
         final List<T> data = new ArrayList<>();
 
         @Override
@@ -32,7 +32,7 @@ class RepositoryDefaultMethodTest {
         }
 
         @Override
-        public T findById(ID id) throws EntityNotFoundException {
+        public T findById(K id) throws EntityNotFoundException {
             throw new EntityNotFoundException("tidak ada");
         }
 
@@ -42,7 +42,7 @@ class RepositoryDefaultMethodTest {
         }
 
         @Override
-        public void delete(ID id) {
+        public void delete(K id) {
             // tidak dipakai dalam tes ini
         }
     }

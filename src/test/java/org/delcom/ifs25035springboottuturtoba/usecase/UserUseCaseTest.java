@@ -19,6 +19,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -61,7 +62,7 @@ class UserUseCaseTest {
     void updateProfileTanpaPasswordBaruMempertahankanHashLama() throws Exception {
         useCase.updateProfile(3, " Budi Baru ", null);
         useCase.updateProfile(3, "Budi Baru", "   ");
-        verify(users, org.mockito.Mockito.times(2)).updateProfile(3, "Budi Baru", "hash-lama");
+        verify(users, times(2)).updateProfile(3, "Budi Baru", "hash-lama");
     }
 
     @Test

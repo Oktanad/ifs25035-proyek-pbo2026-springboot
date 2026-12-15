@@ -26,7 +26,7 @@ class FileStorageTest {
     }
 
     @Test
-    void menolakFormatSelainGambar(@TempDir Path dir) throws IOException {
+    void menolakFormatSelainGambar(@TempDir Path dir) {
         FileStorage storage = new FileStorage(dir.toString());
         assertThrows(IOException.class, () -> storage.save("skrip.exe", new byte[]{1}));
         assertThrows(IOException.class, () -> storage.save("tanpa-ekstensi", new byte[]{1}));
