@@ -126,7 +126,7 @@ public class OpenAiCompatibleClient implements ILlmClient {
         Object json = null;
         try {
             json = MiniJson.baca(body == null ? "" : body);
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException _) {
             // bukan JSON; ditangani di bawah
         }
 

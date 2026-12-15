@@ -35,10 +35,10 @@ public class ManungkunView extends VerticalLayout {
     private record Hasil(String teks, boolean gagal) {
     }
 
-    private final ManungkunUseCase useCase;
+    private final transient ManungkunUseCase useCase;
     private final List<PesanChat> riwayat = new ArrayList<>();
     private final Div percakapan = new Div();
-    private final Div contoh = new Div();
+    private final Div barisContoh = new Div();
     private final TextField isian = new TextField();
     private final Button kirim = new Button("Kirim", VaadinIcon.PAPERPLANE.create());
     private boolean sibuk;
@@ -66,11 +66,11 @@ public class ManungkunView extends VerticalLayout {
         percakapan.add(gelembung("Horas! Tanyakan apa saja tentang marga, padan, tarombo, atau cara "
                 + "saling memanggil. Pilih contoh di bawah atau tulis pertanyaanmu sendiri.", false));
 
-        contoh.getStyle().set("display", "flex").set("flex-wrap", "wrap").set("gap", "var(--lumo-space-xs)");
+        barisContoh.getStyle().set("display", "flex").set("flex-wrap", "wrap").set("gap", "var(--lumo-space-xs)");
         for (String c : CONTOH) {
             Button b = new Button(c, e -> kirim(c));
             b.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
-            contoh.add(b);
+            barisContoh.add(b);
         }
 
         isian.setPlaceholder("Tulis pertanyaanmu...");
@@ -91,7 +91,7 @@ public class ManungkunView extends VerticalLayout {
                 + "kepada tetua adat atau parhata.");
 
         PageCard kartu = new PageCard();
-        kartu.add(percakapan, contoh, baris, hapus, catatan);
+        kartu.add(percakapan, barisContoh, baris, hapus, catatan);
         return kartu;
     }
 
@@ -104,7 +104,7 @@ public class ManungkunView extends VerticalLayout {
             percakapan.add(peringatan);
             isian.setEnabled(false);
             kirim.setEnabled(false);
-            contoh.setEnabled(false);
+            barisContoh.setEnabled(false);
         }
     }
 
@@ -117,7 +117,7 @@ public class ManungkunView extends VerticalLayout {
             return;
         }
 
-        contoh.setVisible(false);
+        barisContoh.setVisible(false);
         percakapan.add(gelembung(tanya, true));
         Div menunggu = gelembung("Sedang berpikir...", false);
         menunggu.getStyle().set("opacity", "0.6");
@@ -131,7 +131,7 @@ public class ManungkunView extends VerticalLayout {
         CompletableFuture.supplyAsync(() -> jawab(salinan, tanya)).thenAccept(hasil -> {
             try {
                 ui.access(() -> tampilkan(menunggu, tanya, hasil));
-            } catch (RuntimeException e) {
+            } catch (RuntimeException _) {
                 // halaman sudah ditutup sebelum jawaban datang
             }
         });
@@ -143,7 +143,7 @@ public class ManungkunView extends VerticalLayout {
             return new Hasil(useCase.tanya(salinan, tanya), false);
         } catch (DomainException e) {
             return new Hasil(e.getMessage(), true);
-        } catch (RuntimeException e) {
+        } catch (RuntimeException _) {
             return new Hasil("Terjadi kesalahan tak terduga. Coba kirim ulang.", true);
         }
     }
@@ -174,7 +174,7 @@ public class ManungkunView extends VerticalLayout {
         riwayat.clear();
         percakapan.removeAll();
         percakapan.add(gelembung("Percakapan baru dimulai. Silakan bertanya.", false));
-        contoh.setVisible(true);
+        barisContoh.setVisible(true);
         aturKetersediaan();
     }
 

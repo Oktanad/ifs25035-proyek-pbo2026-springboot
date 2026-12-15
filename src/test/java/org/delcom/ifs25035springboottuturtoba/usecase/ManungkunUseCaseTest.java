@@ -94,6 +94,7 @@ class ManungkunUseCaseTest {
         }
 
         public void delete(String id) {
+            // tidak dipakai dalam tes ini
         }
 
         public Marga save(Marga m) {
@@ -115,6 +116,7 @@ class ManungkunUseCaseTest {
         }
 
         public void delete(String id) {
+            // tidak dipakai dalam tes ini
         }
 
         public Rumpun save(Rumpun r) {
@@ -136,6 +138,7 @@ class ManungkunUseCaseTest {
         }
 
         public void delete(String id) {
+            // tidak dipakai dalam tes ini
         }
 
         public Silsilah save(Silsilah s) {
@@ -157,6 +160,7 @@ class ManungkunUseCaseTest {
         }
 
         public void delete(String id) {
+            // tidak dipakai dalam tes ini
         }
 
         public Partuturan save(Partuturan p) {
@@ -178,6 +182,7 @@ class ManungkunUseCaseTest {
         }
 
         public void delete(String id) {
+            // tidak dipakai dalam tes ini
         }
 
         public RulePartuturan save(RulePartuturan r) {
@@ -199,6 +204,7 @@ class ManungkunUseCaseTest {
         }
 
         public void delete(String id) {
+            // tidak dipakai dalam tes ini
         }
 
         public Padan save(Padan p) {

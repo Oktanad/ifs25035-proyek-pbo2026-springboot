@@ -12,8 +12,6 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -33,19 +31,17 @@ class OpenAiCompatibleClientTest {
         final AtomicReference<String> jalur = new AtomicReference<>();
         final AtomicReference<String> otorisasi = new AtomicReference<>();
         final AtomicReference<String> isiPermintaan = new AtomicReference<>();
-        /** Dibuka saat server ditutup, supaya balasan yang sengaja ditahan ikut berhenti. */
-        private final CountDownLatch dibuka = new CountDownLatch(1);
 
-        Palsu(int status, String balasan, boolean tahanBalasan) throws IOException {
+        Palsu(int status, String balasan, long tundaMs) throws IOException {
             server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
             server.createContext("/", tukar -> {
                 jalur.set(tukar.getRequestURI().getPath());
                 otorisasi.set(tukar.getRequestHeaders().getFirst("Authorization"));
                 isiPermintaan.set(new String(tukar.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
-                if (tahanBalasan) {
+                if (tundaMs > 0) {
                     try {
-                        dibuka.await(10, TimeUnit.SECONDS);
-                    } catch (InterruptedException e) {
+                        Thread.sleep(tundaMs);
+                    } catch (InterruptedException _) {
                         Thread.currentThread().interrupt();
                     }
                 }
@@ -56,7 +52,7 @@ class OpenAiCompatibleClientTest {
                     try (OutputStream out = tukar.getResponseBody()) {
                         out.write(data);
                     }
-                } catch (IOException e) {
+                } catch (IOException _) {
                     // klien sudah memutus koneksi (kasus batas waktu)
                 }
             });
@@ -69,13 +65,12 @@ class OpenAiCompatibleClientTest {
 
         @Override
         public void close() {
-            dibuka.countDown();
             server.stop(0);
         }
     }
 
     private static String jawab(int status, String balasan) throws Exception {
-        try (Palsu p = new Palsu(status, balasan, false)) {
+        try (Palsu p = new Palsu(status, balasan, 0)) {
             return new OpenAiCompatibleClient(p.alamat() + "/v1", "kunci", "model-x").chat(OBROLAN);
         }
     }
@@ -107,7 +102,7 @@ class OpenAiCompatibleClientTest {
 
     @Test
     void mengirimPermintaanYangBenarDanMemangkasJawaban() throws Exception {
-        try (Palsu p = new Palsu(200, "{\"choices\":[{\"message\":{\"content\":\"  Tulang itu paman.  \"}}]}", false)) {
+        try (Palsu p = new Palsu(200, "{\"choices\":[{\"message\":{\"content\":\"  Tulang itu paman.  \"}}]}", 0)) {
             OpenAiCompatibleClient klien = new OpenAiCompatibleClient(p.alamat() + "/v1///", " kunci-rahasia ", " model-x ");
             assertEquals("Tulang itu paman.", klien.chat(OBROLAN));
 
@@ -124,7 +119,7 @@ class OpenAiCompatibleClientTest {
 
     @Test
     void alamatYangSudahLengkapTidakDitambahLagi() throws Exception {
-        try (Palsu p = new Palsu(200, "{\"choices\":[{\"message\":{\"content\":\"ok\"}}]}", false)) {
+        try (Palsu p = new Palsu(200, "{\"choices\":[{\"message\":{\"content\":\"ok\"}}]}", 0)) {
             new OpenAiCompatibleClient(p.alamat() + "/api/chat/completions", "k", "m").chat(OBROLAN);
             assertEquals("/api/chat/completions", p.jalur.get());
         }
@@ -171,7 +166,7 @@ class OpenAiCompatibleClientTest {
     @Test
     void layananTidakBisaDihubungi() throws Exception {
         String alamat;
-        try (Palsu p = new Palsu(200, "{}", false)) {
+        try (Palsu p = new Palsu(200, "{}", 0)) {
             alamat = p.alamat();
         }
         String tujuan = alamat;
@@ -182,7 +177,7 @@ class OpenAiCompatibleClientTest {
 
     @Test
     void melewatiBatasWaktuDilaporkanSebagaiGagalMenghubungi() throws Exception {
-        try (Palsu p = new Palsu(200, "{}", true)) {
+        try (Palsu p = new Palsu(200, "{}", 1500)) {
             OpenAiCompatibleClient klien = new OpenAiCompatibleClient(p.alamat(), "k", "m", Duration.ofMillis(200));
             LlmException e = assertThrows(LlmException.class, () -> klien.chat(OBROLAN));
             assertTrue(e.getMessage().contains("Tidak bisa menghubungi"));
