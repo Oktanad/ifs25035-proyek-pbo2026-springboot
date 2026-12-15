@@ -46,7 +46,7 @@ public class BerandaView extends VerticalLayout {
     // ---------- Banner ----------
 
     private Component buatHero() {
-        Image tokoh = new Image("/img/gorga-tokoh.webp", "Ornamen gorga Batak Toba");
+        Image tokoh = new Image("/img/gorga-tokoh.png", "Ornamen gorga Batak Toba");
         tokoh.addClassName("hero-tokoh");
 
         Paragraph sapa = new Paragraph(Teks.SAPAAN_HERO);

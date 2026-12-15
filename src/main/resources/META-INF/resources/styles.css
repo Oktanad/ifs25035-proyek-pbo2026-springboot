@@ -14,7 +14,7 @@
     --tt-redup: #A89E94;
 
     /* Gambar gorga: taruh di src/main/resources/META-INF/resources/img/ */
-    --tt-gorga: url("/img/gorga-pola.webp");
+    --tt-gorga: url("/img/gorga-pola.png");
     --tt-gigi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Crect width='20' height='10' fill='%23111111'/%3E%3Cpolygon points='0,10 10,1 20,10' fill='%23B91C1C'/%3E%3Cpolygon points='5,10 10,5 15,10' fill='%23FFFFFF'/%3E%3C/svg%3E");
 
     --lumo-primary-color: #B91C1C;
@@ -189,7 +189,6 @@ vaadin-grid::part(header-cell) {
     outline-offset: 4px;
     border-radius: 4px;
     margin: 4px 0;
-    animation: muncul 0.4s ease both, denyut 5s ease-in-out 0.4s infinite;
 }
 .hero-isi {
     display: flex;
@@ -287,12 +286,10 @@ vaadin-grid::part(header-cell) {
     margin: 10px 0 0;
 }
 
-/* Tulisan "Ingin tahu lebih jauh?" berada di latar gelap */
 .pilihan-kepala {
     display: block;
     font-size: 0.85rem;
-    color: var(--tt-terang);
-    font-weight: 600;
+    color: #374151;
     margin-bottom: 8px;
 }
 .pilihan-grid {
@@ -434,6 +431,9 @@ vaadin-grid::part(header-cell) {
 .page-card, .tutur-kartu, .pilihan-kartu, .fakta-kartu, .langkah, .pilar-kartu {
     animation: muncul 0.4s ease both;
 }
+.hero-gorga {
+    animation: muncul 0.4s ease both, denyut 5s ease-in-out 0.4s infinite;
+}
 .tutur-kartu, .pilihan-kartu, .langkah, .pilar-kartu {
     transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
@@ -443,6 +443,12 @@ vaadin-grid::part(header-cell) {
 }
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
+}
+
+/* Tulisan "Ingin tahu lebih jauh?" berada di latar gelap */
+.pilihan-kepala {
+    color: var(--tt-terang);
+    font-weight: 600;
 }
 
 /* Tombol pilihan berbentuk pil */
@@ -576,10 +582,4 @@ vaadin-button.pilihan-chip.terpilih {
     border-radius: 10px;
     border: 2px solid #111111;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-}
-
-/* Sasaran sentuh cukup besar untuk layar HP */
-.page-card a {
-    display: inline-block;
-    padding: 0.75rem 0;
 }
