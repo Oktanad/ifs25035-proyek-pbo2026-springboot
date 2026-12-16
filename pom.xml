@@ -96,6 +96,13 @@
                         <goals>
                             <goal>report</goal>
                         </goals>
+                        <configuration>
+                            <excludes>
+                                <!-- Lapisan UI Vaadin (dirender di browser) dan bootstrap aplikasi tidak diukur -->
+                                <exclude>**/framework/**</exclude>
+                                <exclude>**/App.class</exclude>
+                            </excludes>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
