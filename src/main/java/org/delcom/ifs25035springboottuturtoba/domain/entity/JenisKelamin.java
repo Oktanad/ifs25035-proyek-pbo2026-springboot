@@ -1,5 +1,7 @@
 package org.delcom.ifs25035springboottuturtoba.domain.entity;
 
+import java.util.Locale;
+
 public enum JenisKelamin {
     LAKI_LAKI("Laki-laki"),
     PEREMPUAN("Perempuan");
@@ -17,7 +19,7 @@ public enum JenisKelamin {
     /** "L" menjadi LAKI_LAKI, "P" menjadi PEREMPUAN (huruf besar/kecil tidak berpengaruh). */
     public static JenisKelamin dariKode(String kode) {
         if (kode != null) {
-            String k = kode.trim().toUpperCase();
+            String k = kode.trim().toUpperCase(Locale.ROOT);
             if (k.equals("L")) {
                 return LAKI_LAKI;
             }

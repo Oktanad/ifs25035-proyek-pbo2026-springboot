@@ -1,7 +1,7 @@
 package org.delcom.ifs25035springboottuturtoba.adapter.importer;
 
-import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.PushbackReader;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -14,88 +14,114 @@ import java.util.Map;
  */
 final class CsvParser {
 
+    private static final int BOM = '\uFEFF';
+
     private CsvParser() {
     }
 
     static List<Map<String, String>> baca(Reader input) throws IOException {
-        Reader reader = input.markSupported() ? input : new BufferedReader(input);
-        List<List<String>> table = new ArrayList<>();
-        List<String> row = new ArrayList<>();
-        StringBuilder cell = new StringBuilder();
-        boolean inQuotes = false;
-        boolean first = true;
+        PushbackReader reader = new PushbackReader(input, 1);
+        Penampung penampung = new Penampung();
+        boolean dalamKutip = false;
 
-        int c;
-        while ((c = reader.read()) != -1) {
-            if (first) {
-                first = false;
-                if (c == '\uFEFF') {
-                    continue;
-                }
-            }
+        int c = reader.read();
+        if (c == BOM) {
+            c = reader.read();
+        }
+        while (c != -1) {
             char ch = (char) c;
-            if (inQuotes) {
-                if (ch == '"') {
-                    reader.mark(1);
-                    int next = reader.read();
-                    if (next == '"') {
-                        cell.append('"');
-                    } else {
-                        inQuotes = false;
-                        if (next != -1) {
-                            reader.reset();
-                        }
-                    }
-                } else {
-                    cell.append(ch);
-                }
-            } else if (ch == '"') {
-                inQuotes = true;
-            } else if (ch == ',') {
-                row.add(cell.toString());
-                cell.setLength(0);
-            } else if (ch == '\n' || ch == '\r') {
-                if (ch == '\r') {
-                    reader.mark(1);
-                    int next = reader.read();
-                    if (next != '\n' && next != -1) {
-                        reader.reset();
-                    }
-                }
-                row.add(cell.toString());
-                cell.setLength(0);
-                addRow(table, row);
-                row = new ArrayList<>();
-            } else {
-                cell.append(ch);
-            }
+            dalamKutip = dalamKutip
+                    ? bacaDalamKutip(reader, ch, penampung)
+                    : bacaLuarKutip(reader, ch, penampung);
+            c = reader.read();
         }
-        if (cell.length() > 0 || !row.isEmpty()) {
-            row.add(cell.toString());
-            addRow(table, row);
-        }
-
-        List<Map<String, String>> result = new ArrayList<>();
-        if (table.isEmpty()) {
-            return result;
-        }
-        List<String> header = table.get(0);
-        for (int i = 1; i < table.size(); i++) {
-            List<String> values = table.get(i);
-            Map<String, String> map = new LinkedHashMap<>();
-            for (int j = 0; j < header.size(); j++) {
-                map.put(header.get(j).trim(), j < values.size() ? values.get(j) : "");
-            }
-            result.add(map);
-        }
-        return result;
+        penampung.selesai();
+        return keBentukPeta(penampung.tabel);
     }
 
-    /** Baris yang seluruh selnya kosong dilewati. */
-    private static void addRow(List<List<String>> table, List<String> row) {
-        boolean kosong = row.stream().allMatch(String::isBlank);
-        if (!kosong) {
-            table.add(row);
+    /** Mengembalikan true bila kita masih berada di dalam kutip setelah karakter ini. */
+    private static boolean bacaDalamKutip(PushbackReader reader, char ch, Penampung p) throws IOException {
+        if (ch != '"') {
+            p.sel.append(ch);
+            return true;
+        }
+        int berikut = reader.read();
+        if (berikut == '"') {
+            p.sel.append('"');
+            return true;
+        }
+        kembalikan(reader, berikut);
+        return false;
+    }
+
+    /** Mengembalikan true bila karakter ini membuka kutip. */
+    private static boolean bacaLuarKutip(PushbackReader reader, char ch, Penampung p) throws IOException {
+        if (ch == '"') {
+            return true;
+        }
+        if (ch == ',') {
+            p.akhiriSel();
+        } else if (ch == '\n') {
+            p.akhiriBaris();
+        } else if (ch == '\r') {
+            int berikut = reader.read();
+            if (berikut != '\n') {
+                kembalikan(reader, berikut);
+            }
+            p.akhiriBaris();
+        } else {
+            p.sel.append(ch);
+        }
+        return false;
+    }
+
+    private static void kembalikan(PushbackReader reader, int karakter) throws IOException {
+        if (karakter != -1) {
+            reader.unread(karakter);
+        }
+    }
+
+    private static List<Map<String, String>> keBentukPeta(List<List<String>> tabel) {
+        List<Map<String, String>> hasil = new ArrayList<>();
+        if (tabel.isEmpty()) {
+            return hasil;
+        }
+        List<String> judul = tabel.get(0);
+        for (int i = 1; i < tabel.size(); i++) {
+            List<String> nilai = tabel.get(i);
+            Map<String, String> peta = new LinkedHashMap<>();
+            for (int j = 0; j < judul.size(); j++) {
+                peta.put(judul.get(j).trim(), j < nilai.size() ? nilai.get(j) : "");
+            }
+            hasil.add(peta);
+        }
+        return hasil;
+    }
+
+    /** Tempat sementara sel dan baris yang sedang dibaca. */
+    private static final class Penampung {
+        final List<List<String>> tabel = new ArrayList<>();
+        final StringBuilder sel = new StringBuilder();
+        private List<String> baris = new ArrayList<>();
+
+        void akhiriSel() {
+            baris.add(sel.toString());
+            sel.setLength(0);
+        }
+
+        /** Baris yang seluruh selnya kosong dilewati. */
+        void akhiriBaris() {
+            akhiriSel();
+            if (!baris.stream().allMatch(String::isBlank)) {
+                tabel.add(baris);
+            }
+            baris = new ArrayList<>();
+        }
+
+        void selesai() {
+            if (sel.length() > 0 || !baris.isEmpty()) {
+                akhiriBaris();
+            }
         }
     }
 }

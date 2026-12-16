@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Locale;
 
 /**
  * Mengenali jenis tiap CSV dari kolomnya (bukan dari nama file), lalu mengubah baris menjadi entity.
@@ -123,7 +124,7 @@ public final class CsvMapper {
                 throw new IllegalArgumentException("marga: nomor ganda: " + b.get("no"));
             }
             String namaMarga = wajib(b, "nama_marga", kode);
-            if (!nama.add(namaMarga.toLowerCase())) {
+            if (!nama.add(namaMarga.toLowerCase(Locale.ROOT))) {
                 data.peringatan.add("marga: nama ganda \"" + namaMarga + "\" (" + kode + ")");
             }
             String rumpun = wajib(b, "rumpun_utama", kode);
@@ -220,16 +221,16 @@ public final class CsvMapper {
      */
     private static boolean dikenal(DataTuturToba data, String teks) {
         String dasar = teks.contains("(") ? teks.substring(0, teks.indexOf('(')).trim() : teks.trim();
-        String kecil = dasar.toLowerCase();
+        String kecil = dasar.toLowerCase(Locale.ROOT);
         for (Marga m : data.marga) {
             if (m.punyaNama(teks) || m.punyaNama(dasar)
-                    || kecil.startsWith(m.namaDasar().toLowerCase() + " ")) {
+                    || kecil.startsWith(m.namaDasar().toLowerCase(Locale.ROOT) + " ")) {
                 return true;
             }
         }
         if (kecil.startsWith("rumpun ")) {
             String sisa = kecil.substring(7).trim();
-            return data.rumpun.stream().anyMatch(r -> r.nama().toLowerCase().contains(sisa));
+            return data.rumpun.stream().anyMatch(r -> r.nama().toLowerCase(Locale.ROOT).contains(sisa));
         }
         return false;
     }

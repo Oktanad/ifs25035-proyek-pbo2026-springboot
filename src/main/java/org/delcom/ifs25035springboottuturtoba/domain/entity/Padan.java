@@ -1,5 +1,7 @@
 package org.delcom.ifs25035springboottuturtoba.domain.entity;
 
+import java.util.Locale;
+
 /** Satu ikatan padan antara dua marga (Data_Padan_Marga_Batak_Toba_Lengkap-v2.csv). */
 public record Padan(
         String idPadan,
@@ -11,7 +13,7 @@ public record Padan(
 
     /** True bila padan ini mengikat seluruh keturunan; false bila hanya cabang tertentu. */
     public boolean seluruhKeturunan() {
-        return mencakupSeluruh != null && mencakupSeluruh.trim().toLowerCase().startsWith("ya");
+        return mencakupSeluruh != null && mencakupSeluruh.trim().toLowerCase(Locale.ROOT).startsWith("ya");
     }
 
     /** True bila marga ini adalah salah satu pihak padan (nama persis, huruf besar/kecil diabaikan). */
@@ -51,8 +53,8 @@ public record Padan(
         if (sisi == null || nama == null || nama.isBlank()) {
             return false;
         }
-        String s = sisi.trim().toLowerCase();
-        String n = nama.trim().toLowerCase();
+        String s = sisi.trim().toLowerCase(Locale.ROOT);
+        String n = nama.trim().toLowerCase(Locale.ROOT);
         String sd = dasar(s);
         String nd = dasar(n);
         return s.equals(n) || sd.equals(nd) || sd.startsWith(nd + " ") || nd.startsWith(sd + " ");
