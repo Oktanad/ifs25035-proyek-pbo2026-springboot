@@ -181,6 +181,7 @@ vaadin-grid::part(header-cell) {
 
 /* ===== Beranda: banner dengan tokoh gorga ===== */
 .hero-gorga {
+    animation: muncul 0.4s ease both, denyut 5s ease-in-out 0.4s infinite;
     width: 100%;
     box-sizing: border-box;
     background: rgba(30, 22, 22, 0.92);
@@ -286,10 +287,12 @@ vaadin-grid::part(header-cell) {
     margin: 10px 0 0;
 }
 
+/* Tulisan "Ingin tahu lebih jauh?" berada di latar gelap */
 .pilihan-kepala {
     display: block;
     font-size: 0.85rem;
-    color: #374151;
+    color: var(--tt-terang);
+    font-weight: 600;
     margin-bottom: 8px;
 }
 .pilihan-grid {
@@ -431,9 +434,6 @@ vaadin-grid::part(header-cell) {
 .page-card, .tutur-kartu, .pilihan-kartu, .fakta-kartu, .langkah, .pilar-kartu {
     animation: muncul 0.4s ease both;
 }
-.hero-gorga {
-    animation: muncul 0.4s ease both, denyut 5s ease-in-out 0.4s infinite;
-}
 .tutur-kartu, .pilihan-kartu, .langkah, .pilar-kartu {
     transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
@@ -443,12 +443,6 @@ vaadin-grid::part(header-cell) {
 }
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
-}
-
-/* Tulisan "Ingin tahu lebih jauh?" berada di latar gelap */
-.pilihan-kepala {
-    color: var(--tt-terang);
-    font-weight: 600;
 }
 
 /* Tombol pilihan berbentuk pil */

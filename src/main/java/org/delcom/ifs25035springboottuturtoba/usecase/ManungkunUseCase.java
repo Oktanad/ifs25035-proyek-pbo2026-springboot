@@ -117,8 +117,11 @@ public class ManungkunUseCase {
                     .append(" | ").append(n(p.penjelasan())).append('\n');
         }
 
-        sb.append("\nATURAN PENENTUAN PANGGILAN (A = penutur, B = lawan bicara; L = laki-laki, "
-                + "P = perempuan; prioritas kecil dicoba lebih dulu)\n");
+        sb.append("""
+
+                ATURAN PENENTUAN PANGGILAN (A = penutur, B = lawan bicara; L = laki-laki, \
+                P = perempuan; prioritas kecil dicoba lebih dulu)
+                """);
         for (RulePartuturan r : ruleRepo.findAllUrutPrioritas()) {
             sb.append("- prioritas ").append(r.prioritas()).append(" | ").append(n(r.kodeKondisi()))
                     .append(" (").append(n(r.deskripsiKondisi())).append(") | A=")
