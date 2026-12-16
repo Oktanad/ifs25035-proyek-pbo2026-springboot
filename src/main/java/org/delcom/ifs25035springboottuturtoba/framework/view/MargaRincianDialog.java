@@ -24,7 +24,7 @@ public class MargaRincianDialog extends Dialog {
         Integer generasi = silsilahRepo.findUntukMarga(marga).map(Silsilah::generasiKe).orElse(null);
         List<Padan> padan = padanRepo.findBy(p -> p.menyangkut(marga.nama()));
         return new MargaRincianDialog(marga.nama(), marga.rumpunUtama(), marga.margaInduk(),
-                marga.daftarCabang(), generasi, marga.jalurSilsilah(), marga.nama(), padan);
+                marga.daftarCabang(), generasi, marga.jalurSilsilah(), padan);
     }
 
     /** Rincian dari baris silsilah (pohon tarombo); cabang diambil dari daftar marga bila ada. */
@@ -37,11 +37,11 @@ public class MargaRincianDialog extends Dialog {
         List<String> cabang = marga == null ? List.of() : marga.daftarCabang();
         List<Padan> padan = padanRepo.findBy(p -> p.menyangkut(silsilah.nama()));
         return new MargaRincianDialog(silsilah.nama(), silsilah.rumpunUtama(), silsilah.margaInduk(),
-                cabang, silsilah.generasiKe(), silsilah.jalurSilsilah(), silsilah.nama(), padan);
+                cabang, silsilah.generasiKe(), silsilah.jalurSilsilah(), padan);
     }
 
     private MargaRincianDialog(String nama, String rumpun, String margaInduk, List<String> cabang,
-                               Integer generasi, String jalur, String namaPadan, List<Padan> padan) {
+                               Integer generasi, String jalur, List<Padan> padan) {
         setHeaderTitle(nama);
         setWidth("560px");
         setMaxWidth("95vw");
@@ -59,10 +59,9 @@ public class MargaRincianDialog extends Dialog {
 
         Div daftarPadan = new Div();
         for (Padan p : padan) {
-            String lain = p.pihakLain(namaPadan);
+            String lain = p.pihakLain(nama);
             String cakupan = p.cakupan() == null ? "" : p.cakupan();
-            String luas = p.mencakupSeluruh() == null ? "" : (p.seluruhKeturunan() ? ", seluruh keturunan" : ", sebagian cabang");
-            daftarPadan.add(chip(lain + " (" + cakupan + luas + ")"));
+            daftarPadan.add(chip(lain + " (" + cakupan + luasPadan(p) + ")"));
         }
         barisKomponen(isi, "Berpadan dengan", padan.isEmpty() ? chip("Tidak ada di data") : daftarPadan);
 
@@ -71,6 +70,14 @@ public class MargaRincianDialog extends Dialog {
         Button tutup = new Button("Tutup", e -> close());
         tutup.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         getFooter().add(tutup);
+    }
+
+    /** Keterangan tambahan cakupan padan: seluruh keturunan atau hanya sebagian cabang. */
+    private static String luasPadan(Padan p) {
+        if (p.mencakupSeluruh() == null) {
+            return "";
+        }
+        return p.seluruhKeturunan() ? ", seluruh keturunan" : ", sebagian cabang";
     }
 
     private static void baris(Div isi, String label, String nilai) {

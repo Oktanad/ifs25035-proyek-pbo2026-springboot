@@ -46,20 +46,15 @@ public class TaromboView extends VerticalLayout {
         }
     }
 
-    private final ISilsilahRepository silsilahRepo;
-    private final IMargaRepository margaRepo;
-    private final IPadanRepository padanRepo;
+    private final transient ISilsilahRepository silsilahRepo;
     private final TreeGrid<Simpul> pohon = new TreeGrid<>();
     private final TextField cari = new TextField();
     private final ComboBox<String> rumpun = new ComboBox<>();
     private final Span jumlah = new Span();
-    private List<Simpul> akar = List.of();
-    private List<Simpul> semua = List.of();
+    private transient List<Simpul> semua = List.of();
 
     public TaromboView(ISilsilahRepository silsilahRepo, IMargaRepository margaRepo, IPadanRepository padanRepo) {
         this.silsilahRepo = silsilahRepo;
-        this.margaRepo = margaRepo;
-        this.padanRepo = padanRepo;
         setMaxWidth("1200px");
         getStyle().set("margin", "0 auto");
 
@@ -128,38 +123,43 @@ public class TaromboView extends VerticalLayout {
                 .toList();
 
         Map<String, Simpul> peta = new LinkedHashMap<>();
-        List<Simpul> akarBaru = new ArrayList<>();
-        for (Silsilah s : data) {
-            List<String> langkah = s.langkahJalur();
-            Simpul induk = null;
-            StringBuilder kunci = new StringBuilder();
-            for (int i = 0; i < langkah.size(); i++) {
-                kunci.append(i == 0 ? "" : "→").append(langkah.get(i));
-                Simpul simpul = peta.get(kunci.toString());
-                if (simpul == null) {
-                    simpul = new Simpul(langkah.get(i), i + 1);
-                    peta.put(kunci.toString(), simpul);
-                    if (induk == null) {
-                        akarBaru.add(simpul);
-                    } else {
-                        induk.anak.add(simpul);
-                    }
-                }
-                induk = simpul;
-            }
-            if (induk != null && induk.silsilah == null) {
-                induk.silsilah = s;
-            }
-        }
+        List<Simpul> akar = new ArrayList<>();
+        data.forEach(s -> sisipkan(s, peta, akar));
 
-        akar = akarBaru;
         semua = new ArrayList<>(peta.values());
         pohon.setItems(akar, s -> s.anak);
-        if (k.isEmpty()) {
-            pohon.expand(akar);
-        } else {
-            pohon.expand(semua);
-        }
+        pohon.expand(k.isEmpty() ? akar : semua);
         jumlah.setText(data.size() + " marga dari " + silsilahRepo.count() + " dalam silsilah");
+    }
+
+    /** Menyisipkan satu marga ke pohon: setiap langkah jalur menjadi simpul, marga menempel di ujungnya. */
+    private static void sisipkan(Silsilah s, Map<String, Simpul> peta, List<Simpul> akar) {
+        List<String> langkah = s.langkahJalur();
+        Simpul induk = null;
+        StringBuilder kunci = new StringBuilder();
+        for (int i = 0; i < langkah.size(); i++) {
+            kunci.append(i == 0 ? "" : "→").append(langkah.get(i));
+            induk = simpulUntuk(kunci.toString(), langkah.get(i), i + 1, induk, peta, akar);
+        }
+        if (induk != null && induk.silsilah == null) {
+            induk.silsilah = s;
+        }
+    }
+
+    /** Mengambil simpul untuk kunci jalur ini; kalau belum ada, dibuat dan dipasang di bawah induknya. */
+    private static Simpul simpulUntuk(String kunci, String nama, int generasi, Simpul induk,
+                                      Map<String, Simpul> peta, List<Simpul> akar) {
+        Simpul ada = peta.get(kunci);
+        if (ada != null) {
+            return ada;
+        }
+        Simpul baru = new Simpul(nama, generasi);
+        peta.put(kunci, baru);
+        if (induk == null) {
+            akar.add(baru);
+        } else {
+            induk.anak.add(baru);
+        }
+        return baru;
     }
 }
