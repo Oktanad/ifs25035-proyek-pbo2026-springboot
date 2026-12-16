@@ -34,16 +34,6 @@ import java.util.Map;
  */
 public class DataImporter {
 
-    /** Perintah tetap (tanpa gabungan teks) agar aman dari injeksi SQL. */
-    private static final List<String> TRUNCATE_TABEL = List.of(
-            "TRUNCATE TABLE master_rumpun RESTART IDENTITY",
-            "TRUNCATE TABLE master_marga RESTART IDENTITY",
-            "TRUNCATE TABLE silsilah_marga RESTART IDENTITY",
-            "TRUNCATE TABLE master_partuturan RESTART IDENTITY",
-            "TRUNCATE TABLE rule_partuturan RESTART IDENTITY",
-            "TRUNCATE TABLE aturan_padan RESTART IDENTITY");
-
-
     private static final String POLA = "classpath*:data/*.csv";
     private static final String NAMA_IMPOR = "tuturtoba-data";
     private static final Logger LOG = LoggerFactory.getLogger(DataImporter.class);
@@ -97,7 +87,10 @@ public class DataImporter {
             return;
         }
 
-        TRUNCATE_TABEL.forEach(jdbc::execute);
+        for (String tabel : new String[]{"master_rumpun", "master_marga", "silsilah_marga",
+                "master_partuturan", "rule_partuturan", "aturan_padan"}) {
+            jdbc.execute("TRUNCATE TABLE " + tabel + " RESTART IDENTITY");
+        }
         data.rumpun.forEach(rumpunRepo::save);
         data.marga.forEach(margaRepo::save);
         data.silsilah.forEach(silsilahRepo::save);

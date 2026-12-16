@@ -58,18 +58,16 @@ final class MiniJson {
     static Object ambil(Object akar, Object... jalur) {
         Object sekarang = akar;
         for (Object kunci : jalur) {
-            sekarang = langkah(sekarang, kunci);
+            if (kunci instanceof String k && sekarang instanceof Map<?, ?> m) {
+                sekarang = m.get(k);
+            } else if (kunci instanceof Integer idx && sekarang instanceof List<?> l
+                    && idx >= 0 && idx < l.size()) {
+                sekarang = l.get(idx);
+            } else {
+                return null;
+            }
         }
         return sekarang;
-    }
-
-    /** Satu langkah menyusuri JSON; null bila kunci tidak cocok dengan bentuk nilai saat ini. */
-    private static Object langkah(Object sekarang, Object kunci) {
-        return switch (kunci) {
-            case String k when sekarang instanceof Map<?, ?> m -> m.get(k);
-            case Integer idx when sekarang instanceof List<?> l && idx >= 0 && idx < l.size() -> l.get(idx);
-            case null, default -> null;
-        };
     }
 
     private Object nilai() {
@@ -141,36 +139,34 @@ final class MiniJson {
             }
             if (c != '\\') {
                 sb.append(c);
-            } else if (i >= s.length()) {
+                continue;
+            }
+            if (i >= s.length()) {
                 break;
-            } else {
-                escape(sb, s.charAt(i++));
+            }
+            char e = s.charAt(i++);
+            switch (e) {
+                case '"', '\\', '/' -> sb.append(e);
+                case 'n' -> sb.append('\n');
+                case 'r' -> sb.append('\r');
+                case 't' -> sb.append('\t');
+                case 'b' -> sb.append('\b');
+                case 'f' -> sb.append('\f');
+                case 'u' -> {
+                    if (i + 4 > s.length()) {
+                        throw salah("Escape \\u tidak lengkap");
+                    }
+                    try {
+                        sb.append((char) Integer.parseInt(s.substring(i, i + 4), 16));
+                    } catch (NumberFormatException ex) {
+                        throw salah("Escape \\u tidak valid");
+                    }
+                    i += 4;
+                }
+                default -> throw salah("Escape tidak dikenal: \\" + e);
             }
         }
         throw salah("Teks tidak ditutup");
-    }
-
-    private void escape(StringBuilder sb, char e) {
-        switch (e) {
-            case '"', '\\', '/' -> sb.append(e);
-            case 'n' -> sb.append('\n');
-            case 'r' -> sb.append('\r');
-            case 't' -> sb.append('\t');
-            case 'b' -> sb.append('\b');
-            case 'f' -> sb.append('\f');
-            case 'u' -> {
-                if (i + 4 > s.length()) {
-                    throw salah("Escape \\u tidak lengkap");
-                }
-                try {
-                    sb.append((char) Integer.parseInt(s.substring(i, i + 4), 16));
-                } catch (NumberFormatException _) {
-                    throw salah("Escape \\u tidak valid");
-                }
-                i += 4;
-            }
-            default -> throw salah("Escape tidak dikenal: \\" + e);
-        }
     }
 
     private Object kata() {
@@ -199,7 +195,7 @@ final class MiniJson {
         }
         try {
             return Double.valueOf(s.substring(awal, i));
-        } catch (NumberFormatException _) {
+        } catch (NumberFormatException e) {
             throw salah("Angka tidak valid");
         }
     }

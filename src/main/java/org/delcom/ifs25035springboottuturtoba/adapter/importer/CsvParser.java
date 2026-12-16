@@ -14,88 +14,67 @@ import java.util.Map;
  */
 final class CsvParser {
 
-    private final Reader reader;
-    private final List<List<String>> table = new ArrayList<>();
-    private List<String> row = new ArrayList<>();
-    private final StringBuilder cell = new StringBuilder();
-    private boolean inQuotes = false;
-
-    private CsvParser(Reader reader) {
-        this.reader = reader;
+    private CsvParser() {
     }
 
     static List<Map<String, String>> baca(Reader input) throws IOException {
         Reader reader = input.markSupported() ? input : new BufferedReader(input);
-        CsvParser parser = new CsvParser(reader);
-        parser.bacaSemua();
-        return parser.petakan();
-    }
+        List<List<String>> table = new ArrayList<>();
+        List<String> row = new ArrayList<>();
+        StringBuilder cell = new StringBuilder();
+        boolean inQuotes = false;
+        boolean first = true;
 
-    private void bacaSemua() throws IOException {
-        int c = reader.read();
-        if (c == '\uFEFF') {
-            c = reader.read();
+        int c;
+        while ((c = reader.read()) != -1) {
+            if (first) {
+                first = false;
+                if (c == '\uFEFF') {
+                    continue;
+                }
+            }
+            char ch = (char) c;
+            if (inQuotes) {
+                if (ch == '"') {
+                    reader.mark(1);
+                    int next = reader.read();
+                    if (next == '"') {
+                        cell.append('"');
+                    } else {
+                        inQuotes = false;
+                        if (next != -1) {
+                            reader.reset();
+                        }
+                    }
+                } else {
+                    cell.append(ch);
+                }
+            } else if (ch == '"') {
+                inQuotes = true;
+            } else if (ch == ',') {
+                row.add(cell.toString());
+                cell.setLength(0);
+            } else if (ch == '\n' || ch == '\r') {
+                if (ch == '\r') {
+                    reader.mark(1);
+                    int next = reader.read();
+                    if (next != '\n' && next != -1) {
+                        reader.reset();
+                    }
+                }
+                row.add(cell.toString());
+                cell.setLength(0);
+                addRow(table, row);
+                row = new ArrayList<>();
+            } else {
+                cell.append(ch);
+            }
         }
-        while (c != -1) {
-            proses((char) c);
-            c = reader.read();
-        }
-        if (!cell.isEmpty() || !row.isEmpty()) {
-            akhiriSel();
+        if (cell.length() > 0 || !row.isEmpty()) {
+            row.add(cell.toString());
             addRow(table, row);
         }
-    }
 
-    private void proses(char ch) throws IOException {
-        if (inQuotes) {
-            dalamKutip(ch);
-        } else if (ch == '"') {
-            inQuotes = true;
-        } else if (ch == ',') {
-            akhiriSel();
-        } else if (ch == '\n' || ch == '\r') {
-            akhiriBaris(ch);
-        } else {
-            cell.append(ch);
-        }
-    }
-
-    private void dalamKutip(char ch) throws IOException {
-        if (ch != '"') {
-            cell.append(ch);
-            return;
-        }
-        reader.mark(1);
-        int next = reader.read();
-        if (next == '"') {
-            cell.append('"');
-        } else {
-            inQuotes = false;
-            if (next != -1) {
-                reader.reset();
-            }
-        }
-    }
-
-    private void akhiriBaris(char ch) throws IOException {
-        if (ch == '\r') {
-            reader.mark(1);
-            int next = reader.read();
-            if (next != '\n' && next != -1) {
-                reader.reset();
-            }
-        }
-        akhiriSel();
-        addRow(table, row);
-        row = new ArrayList<>();
-    }
-
-    private void akhiriSel() {
-        row.add(cell.toString());
-        cell.setLength(0);
-    }
-
-    private List<Map<String, String>> petakan() {
         List<Map<String, String>> result = new ArrayList<>();
         if (table.isEmpty()) {
             return result;
