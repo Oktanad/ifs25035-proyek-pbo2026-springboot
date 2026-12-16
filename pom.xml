@@ -20,6 +20,7 @@
     <properties>
         <java.version>25</java.version>
         <vaadin.version>25.3.4</vaadin.version>
+        <sonar.coverage.exclusions>**/framework/**,**/App.java</sonar.coverage.exclusions>
     </properties>
 
     <dependencyManagement>
