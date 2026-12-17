@@ -71,7 +71,7 @@ class RepositoryIntegrationTest {
     private static void hapusJikaAda(Aksi aksi) {
         try {
             aksi.jalankan();
-        } catch (EntityNotFoundException e) {
+        } catch (EntityNotFoundException _) {
             // memang belum ada, tidak perlu dibersihkan
         }
     }

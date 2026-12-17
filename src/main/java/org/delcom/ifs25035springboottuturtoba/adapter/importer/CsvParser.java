@@ -56,21 +56,20 @@ final class CsvParser {
 
     /** Mengembalikan true bila karakter ini membuka kutip. */
     private static boolean bacaLuarKutip(PushbackReader reader, char ch, Penampung p) throws IOException {
-        if (ch == '"') {
-            return true;
-        }
-        if (ch == ',') {
-            p.akhiriSel();
-        } else if (ch == '\n') {
-            p.akhiriBaris();
-        } else if (ch == '\r') {
-            int berikut = reader.read();
-            if (berikut != '\n') {
-                kembalikan(reader, berikut);
+        switch (ch) {
+            case '"' -> {
+                return true;
             }
-            p.akhiriBaris();
-        } else {
-            p.sel.append(ch);
+            case ',' -> p.akhiriSel();
+            case '\n' -> p.akhiriBaris();
+            case '\r' -> {
+                int berikut = reader.read();
+                if (berikut != '\n') {
+                    kembalikan(reader, berikut);
+                }
+                p.akhiriBaris();
+            }
+            default -> p.sel.append(ch);
         }
         return false;
     }
@@ -119,7 +118,7 @@ final class CsvParser {
         }
 
         void selesai() {
-            if (sel.length() > 0 || !baris.isEmpty()) {
+            if (!sel.isEmpty() || !baris.isEmpty()) {
                 akhiriBaris();
             }
         }

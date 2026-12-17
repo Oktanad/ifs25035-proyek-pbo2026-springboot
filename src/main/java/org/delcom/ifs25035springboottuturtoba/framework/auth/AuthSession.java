@@ -60,7 +60,7 @@ public final class AuthSession {
         }
         try {
             return repository.findById(id);
-        } catch (EntityNotFoundException e) {
+        } catch (EntityNotFoundException _) {
             return null;
         }
     }

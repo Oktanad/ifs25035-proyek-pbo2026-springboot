@@ -28,7 +28,7 @@ import org.delcom.ifs25035springboottuturtoba.usecase.AuthUseCase;
 @PageTitle("TuturToba AI - Masuk")
 public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
-    private final IUserRepository userRepository;
+    private final transient IUserRepository userRepository;
 
     public LoginView(AuthUseCase authUseCase, IUserRepository userRepository) {
         this.userRepository = userRepository;

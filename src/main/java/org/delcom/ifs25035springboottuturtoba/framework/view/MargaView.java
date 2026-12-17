@@ -27,7 +27,7 @@ import java.util.Objects;
 @PageTitle("Marga - TuturToba AI")
 public class MargaView extends VerticalLayout {
 
-    private final IMargaRepository margaRepo;
+    private final transient IMargaRepository margaRepo;
     private final TextField cari = new TextField();
     private final ComboBox<String> rumpun = new ComboBox<>();
     private final Span jumlah = new Span();
