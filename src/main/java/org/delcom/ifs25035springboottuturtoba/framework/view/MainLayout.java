@@ -24,7 +24,7 @@ import org.delcom.ifs25035springboottuturtoba.framework.auth.AuthSession;
 
 public class MainLayout extends AppLayout implements BeforeEnterObserver {
 
-    private final transient IUserRepository userRepository;
+    private final IUserRepository userRepository;
     private boolean built = false;
 
     public MainLayout(IUserRepository userRepository) {

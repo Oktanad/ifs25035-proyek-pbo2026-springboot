@@ -22,7 +22,7 @@ import org.delcom.ifs25035springboottuturtoba.framework.auth.AuthSession;
 import org.delcom.ifs25035springboottuturtoba.usecase.UserUseCase;
 
 import java.io.IOException;
-
+import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
 @Route(value = "profile", layout = MainLayout.class)
 @PageTitle("TuturToba AI - Profil")
 public class ProfileView extends VerticalLayout {

@@ -15,7 +15,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.Locale;
 
 /**
  * Mengenali jenis tiap CSV dari kolomnya (bukan dari nama file), lalu mengubah baris menjadi entity.
@@ -57,44 +56,37 @@ public final class CsvMapper {
     }
 
     /** Menentukan jenis tiap file dari kolomnya. Salah satu jenis hilang atau ganda: impor dihentikan. */
-    private static void daftarkan(String nama, List<Map<String, String>> baris,
-                                  Map<Jenis, List<Map<String, String>>> hasil, Map<Jenis, String> asal,
-                                  List<String> peringatan) {
-        if (baris.isEmpty()) {
-            peringatan.add("File " + nama + " kosong, dilewati");
-            return;
-        }
-        Set<String> kolom = baris.get(0).keySet();
-        Jenis jenis = cariJenis(kolom);
-        if (jenis == null) {
-            peringatan.add("File " + nama + " tidak dikenali (kolom: " + kolom + "), diabaikan");
-            return;
-        }
-        if (hasil.containsKey(jenis)) {
-            throw new IllegalArgumentException("Dua file sama-sama berisi data " + jenis + ": "
-                    + asal.get(jenis) + " dan " + nama
-                    + ". Hapus salah satunya (periksa juga folder target/classes/data).");
-        }
-        hasil.put(jenis, baris);
-        asal.put(jenis, nama);
-    }
-
-    private static Jenis cariJenis(Set<String> kolom) {
-        for (Jenis j : Jenis.values()) {
-            if (kolom.contains(j.kolomPenanda)) {
-                return j;
-            }
-        }
-        return null;
-    }
-
     static Map<Jenis, List<Map<String, String>>> kelompokkan(
             Map<String, List<Map<String, String>>> perFile, List<String> peringatan) {
         Map<Jenis, List<Map<String, String>>> hasil = new EnumMap<>(Jenis.class);
         Map<Jenis, String> asal = new EnumMap<>(Jenis.class);
 
         for (Map.Entry<String, List<Map<String, String>>> e : perFile.entrySet()) {
-            daftarkan(e.getKey(), e.getValue(), hasil, asal, peringatan);
+            String nama = e.getKey();
+            List<Map<String, String>> baris = e.getValue();
+            if (baris.isEmpty()) {
+                peringatan.add("File " + nama + " kosong, dilewati");
+                continue;
+            }
+            Set<String> kolom = baris.get(0).keySet();
+            Jenis jenis = null;
+            for (Jenis j : Jenis.values()) {
+                if (kolom.contains(j.kolomPenanda)) {
+                    jenis = j;
+                    break;
+                }
+            }
+            if (jenis == null) {
+                peringatan.add("File " + nama + " tidak dikenali (kolom: " + kolom + "), diabaikan");
+                continue;
+            }
+            if (hasil.containsKey(jenis)) {
+                throw new IllegalArgumentException("Dua file sama-sama berisi data " + jenis + ": "
+                        + asal.get(jenis) + " dan " + nama
+                        + ". Hapus salah satunya (periksa juga folder target/classes/data).");
+            }
+            hasil.put(jenis, baris);
+            asal.put(jenis, nama);
         }
 
         for (Jenis j : Jenis.values()) {
@@ -131,7 +123,7 @@ public final class CsvMapper {
                 throw new IllegalArgumentException("marga: nomor ganda: " + b.get("no"));
             }
             String namaMarga = wajib(b, "nama_marga", kode);
-            if (!nama.add(namaMarga.toLowerCase(Locale.ROOT))) {
+            if (!nama.add(namaMarga.toLowerCase())) {
                 data.peringatan.add("marga: nama ganda \"" + namaMarga + "\" (" + kode + ")");
             }
             String rumpun = wajib(b, "rumpun_utama", kode);
@@ -184,7 +176,7 @@ public final class CsvMapper {
             RelasiUsia relasi;
             try {
                 relasi = RelasiUsia.valueOf(wajib(b, "relasi_usia_b_thd_a", kode));
-            } catch (IllegalArgumentException _) {
+            } catch (IllegalArgumentException e) {
                 throw new IllegalArgumentException(kode + ": relasi_usia_b_thd_a tidak dikenal: "
                         + b.get("relasi_usia_b_thd_a"));
             }
@@ -228,16 +220,16 @@ public final class CsvMapper {
      */
     private static boolean dikenal(DataTuturToba data, String teks) {
         String dasar = teks.contains("(") ? teks.substring(0, teks.indexOf('(')).trim() : teks.trim();
-        String kecil = dasar.toLowerCase(Locale.ROOT);
+        String kecil = dasar.toLowerCase();
         for (Marga m : data.marga) {
             if (m.punyaNama(teks) || m.punyaNama(dasar)
-                    || kecil.startsWith(m.namaDasar().toLowerCase(Locale.ROOT) + " ")) {
+                    || kecil.startsWith(m.namaDasar().toLowerCase() + " ")) {
                 return true;
             }
         }
         if (kecil.startsWith("rumpun ")) {
             String sisa = kecil.substring(7).trim();
-            return data.rumpun.stream().anyMatch(r -> r.nama().toLowerCase(Locale.ROOT).contains(sisa));
+            return data.rumpun.stream().anyMatch(r -> r.nama().toLowerCase().contains(sisa));
         }
         return false;
     }
@@ -274,7 +266,7 @@ public final class CsvMapper {
     private static int angka(Map<String, String> baris, String kolom, String konteks) {
         try {
             return Integer.parseInt(nilai(baris, kolom));
-        } catch (NumberFormatException _) {
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException(konteks + ": kolom " + kolom + " bukan angka: " + baris.get(kolom));
         }
     }

@@ -1,4 +1,4 @@
-package org.delcom.ifs25035springboottuturtoba.usecase;
+package org.delcom.ifs25035springboottuturtoba;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

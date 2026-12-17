@@ -38,15 +38,6 @@ public class DataImporter {
     private static final String NAMA_IMPOR = "tuturtoba-data";
     private static final Logger LOG = LoggerFactory.getLogger(DataImporter.class);
 
-    /** Perintah tetap (tanpa menyambung teks) untuk mengosongkan semua tabel data sebelum diisi ulang. */
-    private static final List<String> PERINTAH_KOSONGKAN = List.of(
-            "TRUNCATE TABLE master_rumpun RESTART IDENTITY",
-            "TRUNCATE TABLE master_marga RESTART IDENTITY",
-            "TRUNCATE TABLE silsilah_marga RESTART IDENTITY",
-            "TRUNCATE TABLE master_partuturan RESTART IDENTITY",
-            "TRUNCATE TABLE rule_partuturan RESTART IDENTITY",
-            "TRUNCATE TABLE aturan_padan RESTART IDENTITY");
-
     private final JdbcTemplate jdbc;
     private final IRumpunRepository rumpunRepo;
     private final IMargaRepository margaRepo;
@@ -96,7 +87,10 @@ public class DataImporter {
             return;
         }
 
-        PERINTAH_KOSONGKAN.forEach(jdbc::execute);
+        for (String tabel : new String[]{"master_rumpun", "master_marga", "silsilah_marga",
+                "master_partuturan", "rule_partuturan", "aturan_padan"}) {
+            jdbc.execute("TRUNCATE TABLE " + tabel + " RESTART IDENTITY");
+        }
         data.rumpun.forEach(rumpunRepo::save);
         data.marga.forEach(margaRepo::save);
         data.silsilah.forEach(silsilahRepo::save);
@@ -111,9 +105,7 @@ public class DataImporter {
                     NAMA_IMPOR, hashBaru);
         }
 
-        if (LOG.isInfoEnabled()) {
-            LOG.info("Impor CSV TuturToba selesai: {}", data.ringkas());
-        }
+        LOG.info("Impor CSV TuturToba selesai: {}", data.ringkas());
         data.peringatan.forEach(p -> LOG.warn("Perhatian data: {}", p));
     }
 

@@ -21,7 +21,7 @@ import java.util.Locale;
 @PageTitle("Padan - TuturToba AI")
 public class PadanView extends VerticalLayout {
 
-    private final transient IPadanRepository padanRepo;
+    private final IPadanRepository padanRepo;
     private final TextField cari = new TextField();
     private final Span jumlah = new Span();
     private final Grid<Padan> grid = new Grid<>();

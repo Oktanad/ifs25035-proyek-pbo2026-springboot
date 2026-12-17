@@ -18,19 +18,19 @@ public final class DotEnv {
             return;
         }
         for (String raw : Files.readAllLines(file)) {
-            aturProperti(raw.trim());
-        }
-    }
-
-    private static void aturProperti(String line) {
-        int idx = line.indexOf('=');
-        if (line.isEmpty() || line.startsWith("#") || idx < 0) {
-            return;
-        }
-        String key = line.substring(0, idx).trim();
-        String value = line.substring(idx + 1).trim();
-        if (System.getenv(key) == null && System.getProperty(key) == null) {
-            System.setProperty(key, value);
+            String line = raw.trim();
+            if (line.isEmpty() || line.startsWith("#")) {
+                continue;
+            }
+            int idx = line.indexOf('=');
+            if (idx < 0) {
+                continue;
+            }
+            String key = line.substring(0, idx).trim();
+            String value = line.substring(idx + 1).trim();
+            if (System.getenv(key) == null && System.getProperty(key) == null) {
+                System.setProperty(key, value);
+            }
         }
     }
 }

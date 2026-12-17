@@ -25,7 +25,6 @@ import java.util.concurrent.CompletableFuture;
 @PageTitle("Manungkun AI - TuturToba AI")
 public class ManungkunView extends VerticalLayout {
 
-    private static final String WARNA_TEKS = "color";
     private static final List<String> CONTOH = List.of(
             "Apa arti Tulang dan kapan dipakai?",
             "Siapa saja yang marpadan dengan Panjaitan?",
@@ -35,13 +34,13 @@ public class ManungkunView extends VerticalLayout {
     private record Hasil(String teks, boolean gagal) {
     }
 
-    private final transient ManungkunUseCase useCase;
+    private final ManungkunUseCase useCase;
     private final List<PesanChat> riwayat = new ArrayList<>();
     private final Div percakapan = new Div();
-    private final Div barisContoh = new Div();
+    private final Div contoh = new Div();
     private final TextField isian = new TextField();
     private final Button kirim = new Button("Kirim", VaadinIcon.PAPERPLANE.create());
-    private boolean sibuk;
+    private boolean sibuk = false;
 
     public ManungkunView(ManungkunUseCase useCase) {
         this.useCase = useCase;
@@ -66,11 +65,11 @@ public class ManungkunView extends VerticalLayout {
         percakapan.add(gelembung("Horas! Tanyakan apa saja tentang marga, padan, tarombo, atau cara "
                 + "saling memanggil. Pilih contoh di bawah atau tulis pertanyaanmu sendiri.", false));
 
-        barisContoh.getStyle().set("display", "flex").set("flex-wrap", "wrap").set("gap", "var(--lumo-space-xs)");
+        contoh.getStyle().set("display", "flex").set("flex-wrap", "wrap").set("gap", "var(--lumo-space-xs)");
         for (String c : CONTOH) {
             Button b = new Button(c, e -> kirim(c));
             b.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_CONTRAST);
-            barisContoh.add(b);
+            contoh.add(b);
         }
 
         isian.setPlaceholder("Tulis pertanyaanmu...");
@@ -91,7 +90,7 @@ public class ManungkunView extends VerticalLayout {
                 + "kepada tetua adat atau parhata.");
 
         PageCard kartu = new PageCard();
-        kartu.add(percakapan, barisContoh, baris, hapus, catatan);
+        kartu.add(percakapan, contoh, baris, hapus, catatan);
         return kartu;
     }
 
@@ -100,11 +99,11 @@ public class ManungkunView extends VerticalLayout {
         if (!useCase.tersedia()) {
             Div peringatan = gelembung("AI belum diatur. Isi OPENAI_ENDPOINT, OPENAI_KEY, dan OPENAI_MODEL "
                     + "di file .env, lalu jalankan ulang aplikasi.", false);
-            peringatan.getStyle().set(WARNA_TEKS, "var(--lumo-error-text-color)");
+            peringatan.getStyle().set("color", "var(--lumo-error-text-color)");
             percakapan.add(peringatan);
             isian.setEnabled(false);
             kirim.setEnabled(false);
-            barisContoh.setEnabled(false);
+            contoh.setEnabled(false);
         }
     }
 
@@ -117,7 +116,7 @@ public class ManungkunView extends VerticalLayout {
             return;
         }
 
-        barisContoh.setVisible(false);
+        contoh.setVisible(false);
         percakapan.add(gelembung(tanya, true));
         Div menunggu = gelembung("Sedang berpikir...", false);
         menunggu.getStyle().set("opacity", "0.6");
@@ -131,7 +130,7 @@ public class ManungkunView extends VerticalLayout {
         CompletableFuture.supplyAsync(() -> jawab(salinan, tanya)).thenAccept(hasil -> {
             try {
                 ui.access(() -> tampilkan(menunggu, tanya, hasil));
-            } catch (RuntimeException _) {
+            } catch (RuntimeException e) {
                 // halaman sudah ditutup sebelum jawaban datang
             }
         });
@@ -143,7 +142,7 @@ public class ManungkunView extends VerticalLayout {
             return new Hasil(useCase.tanya(salinan, tanya), false);
         } catch (DomainException e) {
             return new Hasil(e.getMessage(), true);
-        } catch (RuntimeException _) {
+        } catch (RuntimeException e) {
             return new Hasil("Terjadi kesalahan tak terduga. Coba kirim ulang.", true);
         }
     }
@@ -152,13 +151,13 @@ public class ManungkunView extends VerticalLayout {
         percakapan.remove(menunggu);
         Div balasan = gelembung(hasil.teks(), false);
         if (hasil.gagal()) {
-            balasan.getStyle().set(WARNA_TEKS, "var(--lumo-error-text-color)");
+            balasan.getStyle().set("color", "var(--lumo-error-text-color)");
         } else {
             riwayat.add(PesanChat.pengguna(tanya));
             riwayat.add(PesanChat.asisten(hasil.teks()));
             while (riwayat.size() > 40) {
-                riwayat.removeFirst();
-                riwayat.removeFirst();
+                riwayat.remove(0);
+                riwayat.remove(0);
             }
         }
         percakapan.add(balasan);
@@ -174,7 +173,7 @@ public class ManungkunView extends VerticalLayout {
         riwayat.clear();
         percakapan.removeAll();
         percakapan.add(gelembung("Percakapan baru dimulai. Silakan bertanya.", false));
-        barisContoh.setVisible(true);
+        contoh.setVisible(true);
         aturKetersediaan();
     }
 
@@ -196,7 +195,7 @@ public class ManungkunView extends VerticalLayout {
                 .set("overflow-wrap", "anywhere");
         if (pengguna) {
             d.getStyle().set("align-self", "flex-end").set("background", "var(--lumo-primary-color)")
-                    .set(WARNA_TEKS, "var(--lumo-primary-contrast-color)");
+                    .set("color", "var(--lumo-primary-contrast-color)");
         } else {
             d.getStyle().set("align-self", "flex-start").set("background", "var(--lumo-contrast-5pct)");
         }

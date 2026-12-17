@@ -20,8 +20,6 @@
     <properties>
         <java.version>25</java.version>
         <vaadin.version>25.3.4</vaadin.version>
-        <sonar.coverage.exclusions>**/framework/**,**/App.java,src/main/frontend/**</sonar.coverage.exclusions>
-        <sonar.exclusions>src/main/frontend/**,**/node_modules/**</sonar.exclusions>
     </properties>
 
     <dependencyManagement>
@@ -98,13 +96,6 @@
                         <goals>
                             <goal>report</goal>
                         </goals>
-                        <configuration>
-                            <excludes>
-                                <!-- Lapisan UI Vaadin (dirender di browser) dan bootstrap aplikasi tidak diukur -->
-                                <exclude>**/framework/**</exclude>
-                                <exclude>**/App.class</exclude>
-                            </excludes>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>

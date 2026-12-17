@@ -26,7 +26,7 @@ import org.delcom.ifs25035springboottuturtoba.usecase.AuthUseCase;
 @PageTitle("TuturToba AI - Daftar")
 public class RegisterView extends VerticalLayout implements BeforeEnterObserver {
 
-    private final transient IUserRepository userRepository;
+    private final IUserRepository userRepository;
 
     public RegisterView(AuthUseCase authUseCase, IUserRepository userRepository) {
         this.userRepository = userRepository;

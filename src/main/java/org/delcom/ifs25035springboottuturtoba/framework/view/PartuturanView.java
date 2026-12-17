@@ -27,15 +27,13 @@ import java.util.List;
 @PageTitle("Partuturan - TuturToba AI")
 public class PartuturanView extends VerticalLayout {
 
-    private static final String BARIS_FORM = "baris-form";
-    private static final String BELUM_TAHU = "Belum tahu";
     private static final List<String> KATEGORI = List.of("Dongan Tubu", "Hula-hula", "Boru", "Umum");
     private static final List<String> CONTOH = List.of("Tulang", "Namboru", "Pariban", "Lae", "Bere");
     private static final List<RelasiUsia> URUTAN_USIA = List.of(
             RelasiUsia.BEDA_1_GENERASI_ATAS, RelasiUsia.LEBIH_TUA, RelasiUsia.SEBAYA,
             RelasiUsia.LEBIH_MUDA, RelasiUsia.BEDA_1_GENERASI_BAWAH);
 
-    private final transient PartuturanUseCase useCase;
+    private final PartuturanUseCase useCase;
 
     private final PilihanTunggal<JenisKelamin> kamu = new PilihanTunggal<>(
             "1. Kamu adalah", List.of(JenisKelamin.values()), PartuturanView::labelJenis, false);
@@ -47,12 +45,12 @@ public class PartuturanView extends VerticalLayout {
     private final Div hasilCek = new Div();
 
     private final TextField cari = new TextField();
-    private final PilihanTunggal<String> pilihKategori = new PilihanTunggal<>("Kategori", KATEGORI, k -> k, true);
+    private final PilihanTunggal<String> kategori = new PilihanTunggal<>("Kategori", KATEGORI, k -> k, true);
     private final Span jumlah = new Span();
     private final Div hasilKamus = new Div();
     private final Button sembunyikan = new Button("Sembunyikan daftar", VaadinIcon.ANGLE_UP.create());
     private Div panelAwal;
-    private boolean tampilSemua;
+    private boolean tampilSemua = false;
 
     public PartuturanView(PartuturanUseCase useCase) {
         this.useCase = useCase;
@@ -72,9 +70,9 @@ public class PartuturanView extends VerticalLayout {
     private Component buatCek() {
         hubungan.setLabel("3. Hubungan marga (boleh dilewati)");
         hubungan.setItems(useCase.daftarKondisi());
-        hubungan.setItemLabelGenerator(k -> k == null ? BELUM_TAHU : labelKondisi(k));
+        hubungan.setItemLabelGenerator(k -> k == null ? "Belum tahu" : labelKondisi(k));
         hubungan.setEmptySelectionAllowed(true);
-        hubungan.setEmptySelectionCaption(BELUM_TAHU);
+        hubungan.setEmptySelectionCaption("Belum tahu");
         hubungan.setWidth("380px");
         hubungan.setMaxWidth("100%");
         hubungan.addValueChangeListener(e -> perbaruiCek());
@@ -87,9 +85,9 @@ public class PartuturanView extends VerticalLayout {
         ulang.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
 
         Div atas = new Div(kamu, lawan);
-        atas.addClassName(BARIS_FORM);
+        atas.addClassName("baris-form");
         Div bawah = new Div(hubungan, ulang);
-        bawah.addClassName(BARIS_FORM);
+        bawah.addClassName("baris-form");
         hasilCek.addClassName("hasil-cek");
 
         PageCard kartu = new PageCard();
@@ -173,7 +171,7 @@ public class PartuturanView extends VerticalLayout {
         cari.setMaxWidth("100%");
         cari.setValueChangeMode(ValueChangeMode.LAZY);
         cari.addValueChangeListener(e -> tampilkanKamus());
-        pilihKategori.addPerubahanListener(v -> tampilkanKamus());
+        kategori.addPerubahanListener(v -> tampilkanKamus());
 
         jumlah.addClassName("jumlah-data");
         hasilKamus.addClassName("kamus-grid");
@@ -185,10 +183,10 @@ public class PartuturanView extends VerticalLayout {
         panelAwal = buatPanelAwal();
 
         Div saring = new Div(cari);
-        saring.addClassName(BARIS_FORM);
+        saring.addClassName("baris-form");
 
         PageCard kartu = new PageCard();
-        kartu.add(Bagian.judul("Kamus partuturan", "Cari istilah panggilan"), saring, pilihKategori,
+        kartu.add(Bagian.judul("Kamus partuturan", "Cari istilah panggilan"), saring, kategori,
                 panelAwal, jumlah, hasilKamus, sembunyikan);
         return kartu;
     }
@@ -221,7 +219,7 @@ public class PartuturanView extends VerticalLayout {
 
     private void tampilkanKamus() {
         String kata = cari.getValue() == null ? "" : cari.getValue();
-        boolean mencari = !kata.isBlank() || pilihKategori.getValue() != null;
+        boolean mencari = !kata.isBlank() || kategori.getValue() != null;
         boolean tampil = mencari || tampilSemua;
 
         panelAwal.setVisible(!tampil);
@@ -233,7 +231,7 @@ public class PartuturanView extends VerticalLayout {
             return;
         }
 
-        List<Partuturan> hasil = useCase.kamus(kata, pilihKategori.getValue(), null);
+        List<Partuturan> hasil = useCase.kamus(kata, kategori.getValue(), null);
         jumlah.setText(hasil.size() + " istilah");
         if (hasil.isEmpty()) {
             hasilKamus.add(Bagian.info(Teks.PERMISI + ", tidak ada istilah yang cocok dengan pencarianmu."));
@@ -267,7 +265,7 @@ public class PartuturanView extends VerticalLayout {
 
     private static String labelUsia(RelasiUsia u) {
         if (u == null) {
-            return BELUM_TAHU;
+            return "Belum tahu";
         }
         return switch (u) {
             case BEDA_1_GENERASI_ATAS -> "Satu generasi di atasmu";

@@ -16,7 +16,7 @@ import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
 @PageTitle("TuturToba AI - Pengguna")
 public class UsersView extends VerticalLayout implements BeforeEnterObserver {
 
-    private final transient IUserRepository userRepository;
+    private final IUserRepository userRepository;
 
     public UsersView(UserUseCase userUseCase, IUserRepository userRepository) {
         this.userRepository = userRepository;

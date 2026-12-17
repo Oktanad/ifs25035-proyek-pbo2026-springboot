@@ -14,10 +14,8 @@ import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
-
 import java.time.LocalDate;
 import java.util.List;
-import java.time.ZoneId;
 
 /** Adat Batak Toba: Dalihan Na Tolu, cara martarombo, sapaan sehari-hari, ulos, dan upacara adat. */
 @Route(value = "adat", layout = MainLayout.class)
@@ -34,7 +32,7 @@ public class AdatView extends VerticalLayout {
             "Dalihan Na Tolu berarti tiga tungku, seperti periuk yang berdiri di atas tiga batu.");
 
     private final Span faktaTeks = new Span();
-    private int faktaKe = LocalDate.now(ZoneId.of("Asia/Jakarta")).getDayOfYear() % FAKTA.size();
+    private int faktaKe = LocalDate.now().getDayOfYear() % FAKTA.size();
 
     public AdatView() {
         setWidthFull();

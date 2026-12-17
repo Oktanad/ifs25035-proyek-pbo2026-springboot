@@ -1,7 +1,5 @@
 package org.delcom.ifs25035springboottuturtoba.domain.entity;
 
-import java.util.Locale;
-
 /** Satu rumpun besar leluhur (Master_Rumpun_Batak_Toba_Lengkap.csv). */
 public record Rumpun(
         String idRumpun,
@@ -22,6 +20,6 @@ public record Rumpun(
         }
         String t = teks.trim();
         return nama.equalsIgnoreCase(t)
-                || t.toLowerCase(Locale.ROOT).endsWith("(" + nama.toLowerCase(Locale.ROOT) + ")");
+                || t.toLowerCase().endsWith("(" + nama.toLowerCase() + ")");
     }
 }

@@ -10,7 +10,7 @@ public class JdbcPartuturanRepository extends JdbcCrudRepository<Partuturan>
         implements IPartuturanRepository {
 
     public JdbcPartuturanRepository(DataSource dataSource) {
-        super(dataSource, "master_partuturan", "id_tutur", "Partuturan", (rs, n) -> new Partuturan(
+        super(dataSource, "master_partuturan", "id_tutur", "rules_partuturan.csv", (rs, n) -> new Partuturan(
                 rs.getString("id_tutur"), rs.getString("nama_panggilan"),
                 rs.getString("kategori_dalihan"), rs.getString("gender_target"),
                 rs.getString("tingkat_generasi"), rs.getString("penjelasan_singkat")));

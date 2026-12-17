@@ -31,7 +31,7 @@ public class BerandaView extends VerticalLayout {
     private static final int BATAS_HASIL = 6;
     private static final List<String> CONTOH = List.of("Tulang", "Namboru", "Pariban", "Lae", "Amangboru");
 
-    private final transient IPartuturanRepository partuturanRepo;
+    private final IPartuturanRepository partuturanRepo;
     private final TextField kolomCari = new TextField();
     private final Div hasil = new Div();
 
