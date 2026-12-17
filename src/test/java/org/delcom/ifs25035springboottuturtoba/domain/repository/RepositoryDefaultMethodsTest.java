@@ -32,7 +32,9 @@ class RepositoryDefaultMethodsTest {
             public List<Marga> findAll() { return list; }
             public Marga findById(String id) { return null; }
             public Marga update(Marga m) { return m; }
-            public void delete(String id) { }
+            public void delete(String id) {
+                // tidak dipakai pada tes ini
+            }
         };
     }
 
@@ -66,7 +68,9 @@ class RepositoryDefaultMethodsTest {
             public List<Padan> findAll() { return list; }
             public Padan findById(String id) { return null; }
             public Padan update(Padan p) { return p; }
-            public void delete(String id) { }
+            public void delete(String id) {
+                // tidak dipakai pada tes ini
+            }
         };
     }
 
@@ -97,7 +101,9 @@ class RepositoryDefaultMethodsTest {
             public List<Partuturan> findAll() { return list; }
             public Partuturan findById(String id) { return null; }
             public Partuturan update(Partuturan p) { return p; }
-            public void delete(String id) { }
+            public void delete(String id) {
+                // tidak dipakai pada tes ini
+            }
         };
     }
 
@@ -128,7 +134,9 @@ class RepositoryDefaultMethodsTest {
             public List<RulePartuturan> findAll() { return data; }
             public RulePartuturan findById(String id) { return null; }
             public RulePartuturan update(RulePartuturan r) { return r; }
-            public void delete(String id) { }
+            public void delete(String id) {
+                // tidak dipakai pada tes ini
+            }
         };
         assertEquals(2, repo.findByKondisi("K1").size());
         assertEquals(0, repo.findByKondisi("X").size());
@@ -148,7 +156,9 @@ class RepositoryDefaultMethodsTest {
             public List<Rumpun> findAll() { return data; }
             public Rumpun findById(String id) { return null; }
             public Rumpun update(Rumpun r) { return r; }
-            public void delete(String id) { }
+            public void delete(String id) {
+                // tidak dipakai pada tes ini
+            }
         };
         assertTrue(repo.findByTeks("Naimarata").isPresent());
         assertTrue(repo.findByTeks("Guru Tatea Bulan (Naimarata)").isPresent());
@@ -169,7 +179,9 @@ class RepositoryDefaultMethodsTest {
             public List<Silsilah> findAll() { return list; }
             public Silsilah findById(String id) { return null; }
             public Silsilah update(Silsilah s) { return s; }
-            public void delete(String id) { }
+            public void delete(String id) {
+                // tidak dipakai pada tes ini
+            }
         };
     }
 
