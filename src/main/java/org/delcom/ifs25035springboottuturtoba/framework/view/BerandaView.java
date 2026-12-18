@@ -31,7 +31,7 @@ public class BerandaView extends VerticalLayout {
     private static final int BATAS_HASIL = 6;
     private static final List<String> CONTOH = List.of("Tulang", "Namboru", "Pariban", "Lae", "Amangboru");
 
-    private final IPartuturanRepository partuturanRepo;
+    private final transient IPartuturanRepository partuturanRepo;
     private final TextField kolomCari = new TextField();
     private final Div hasil = new Div();
 
@@ -46,7 +46,7 @@ public class BerandaView extends VerticalLayout {
     // ---------- Banner ----------
 
     private Component buatHero() {
-        Image tokoh = new Image("/img/gorga-tokoh.png", "Ornamen gorga Batak Toba");
+        Image tokoh = new Image("/img/gorga-tokoh.webp", "Ornamen gorga Batak Toba");
         tokoh.addClassName("hero-tokoh");
 
         Paragraph sapa = new Paragraph(Teks.SAPAAN_HERO);

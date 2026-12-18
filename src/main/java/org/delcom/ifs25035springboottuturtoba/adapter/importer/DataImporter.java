@@ -105,7 +105,9 @@ public class DataImporter {
                     NAMA_IMPOR, hashBaru);
         }
 
-        LOG.info("Impor CSV TuturToba selesai: {}", data.ringkas());
+        if (LOG.isInfoEnabled()) {
+            LOG.info("Impor CSV TuturToba selesai: {}", data.ringkas());
+        }
         data.peringatan.forEach(p -> LOG.warn("Perhatian data: {}", p));
     }
 
