@@ -35,12 +35,12 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         setJustifyContentMode(JustifyContentMode.CENTER);
 
         TextField username = new TextField("Username");
-        username.setId("login-username"); username.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER); username.setWidthFull();
-        username.setAutocomplete(Autocomplete.USERNAME);
+        username.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER); username.setWidthFull();
+        username.setAutocomplete(Autocomplete.USERNAME); pasangIdInput(username, "login-username");
 
         PasswordField password = new PasswordField("Password");
-        password.setId("login-password"); password.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER); password.setWidthFull();
-        password.setAutocomplete(Autocomplete.CURRENT_PASSWORD);
+        password.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER); password.setWidthFull();
+        password.setAutocomplete(Autocomplete.CURRENT_PASSWORD); pasangIdInput(password, "login-password");
 
         ProgressBar progress = new ProgressBar();
         progress.setIndeterminate(true);
@@ -79,6 +79,8 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
         add(new Main(card));
     }
+
+    private static void pasangIdInput(com.vaadin.flow.component.Component field, String id) { field.getElement().executeJs("const el = this; let n = 0; const pasang = () => { const i = el.querySelector('input'); if (i) { i.id = $0; } else if (n++ < 40) { setTimeout(pasang, 50); } }; pasang();", id); }
 
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
