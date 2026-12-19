@@ -35,11 +35,11 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         setJustifyContentMode(JustifyContentMode.CENTER);
 
         TextField username = new TextField("Username");
-        username.setWidthFull();
+        username.setId("login-username"); username.setWidthFull();
         username.setAutocomplete(Autocomplete.USERNAME);
 
         PasswordField password = new PasswordField("Password");
-        password.setWidthFull();
+        password.setId("login-password"); password.setWidthFull();
         password.setAutocomplete(Autocomplete.CURRENT_PASSWORD);
 
         ProgressBar progress = new ProgressBar();
@@ -48,7 +48,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
         Button loginButton = new Button("Masuk");
         loginButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        loginButton.setWidthFull();
+        loginButton.setId("login-submit"); loginButton.setWidthFull();
         loginButton.getStyle().set("margin-top", "0.85rem");
         loginButton.addClickShortcut(Key.ENTER);
         loginButton.addClickListener(e -> {
