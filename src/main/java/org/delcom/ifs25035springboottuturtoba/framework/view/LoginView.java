@@ -35,11 +35,11 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         setJustifyContentMode(JustifyContentMode.CENTER);
 
         TextField username = new TextField("Username");
-        username.setId("login-username"); username.setWidthFull();
+        username.setId("login-username"); username.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER); username.setWidthFull();
         username.setAutocomplete(Autocomplete.USERNAME);
 
         PasswordField password = new PasswordField("Password");
-        password.setId("login-password"); password.setWidthFull();
+        password.setId("login-password"); password.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER); password.setWidthFull();
         password.setAutocomplete(Autocomplete.CURRENT_PASSWORD);
 
         ProgressBar progress = new ProgressBar();
