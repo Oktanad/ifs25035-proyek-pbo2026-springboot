@@ -65,11 +65,14 @@ final class MiniJson {
 
     /** Satu langkah menyusuri JSON: kunci teks untuk objek, angka untuk daftar. Salah jalan: null. */
     private static Object langkah(Object sekarang, Object kunci) {
-        return switch (kunci) {
-            case String k when sekarang instanceof Map<?, ?> m -> m.get(k);
-            case Integer idx when sekarang instanceof List<?> l && idx >= 0 && idx < l.size() -> l.get(idx);
-            case null, default -> null;
-        };
+        if (kunci instanceof String nama && sekarang instanceof Map<?, ?> peta) {
+            return peta.get(nama);
+        }
+        if (kunci instanceof Integer urutan && sekarang instanceof List<?> daftar
+                && urutan >= 0 && urutan < daftar.size()) {
+            return daftar.get(urutan);
+        }
+        return null;
     }
 
     private Object nilai() {
