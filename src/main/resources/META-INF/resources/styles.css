@@ -583,3 +583,5 @@ vaadin-button.pilihan-chip.terpilih {
     display: inline-block;
     padding: 0.75rem 0;
 }
+/* Indikator koneksi bawaan Vaadin berada di luar landmark (axe: region) */
+vaadin-connection-indicator { display: none !important; }
