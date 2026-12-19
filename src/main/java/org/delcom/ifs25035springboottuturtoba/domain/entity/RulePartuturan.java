@@ -1,9 +1,6 @@
 package org.delcom.ifs25035springboottuturtoba.domain.entity;
 
-/**
- * Satu aturan penentuan panggilan (master_partuturan.csv). A adalah penutur, B lawan bicara.
- * Prioritas lebih kecil dicoba lebih dulu.
- */
+/** Satu aturan penentuan panggilan. A adalah penutur, B lawan bicara; prioritas kecil dicoba lebih dulu. */
 public record RulePartuturan(
         String idRule,
         int prioritas,

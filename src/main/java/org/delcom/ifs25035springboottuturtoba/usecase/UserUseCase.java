@@ -1,5 +1,6 @@
 package org.delcom.ifs25035springboottuturtoba.usecase;
 
+import java.util.List;
 import org.delcom.ifs25035springboottuturtoba.domain.PasswordHasher;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.User;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.DomainException;
@@ -7,8 +8,7 @@ import org.delcom.ifs25035springboottuturtoba.domain.exception.EntityNotFoundExc
 import org.delcom.ifs25035springboottuturtoba.domain.exception.ValidationException;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IUserRepository;
 
-import java.util.List;
-
+/** Daftar pengguna dan pengubahan profil. */
 public class UserUseCase {
 
     private final IUserRepository users;
@@ -25,23 +25,23 @@ public class UserUseCase {
         return users.findById(id);
     }
 
-    /** newPassword kosong berarti password tidak diubah. */
+    /** Kata sandi baru yang kosong berarti kata sandi tidak diubah. */
     public void updateProfile(int id, String fullName, String newPassword) throws DomainException {
         if (fullName == null || fullName.isBlank()) {
             throw new ValidationException("Nama tidak boleh kosong");
         }
         User user = users.findById(id);
-        String hash = user.getPasswordHash();
+        String hash = user.passwordHash();
         if (newPassword != null && !newPassword.isBlank()) {
-            if (newPassword.length() < 8) {
-                throw new ValidationException("Password minimal 8 karakter");
+            if (newPassword.length() < AuthUseCase.SANDI_MINIMAL) {
+                throw new ValidationException("Password minimal " + AuthUseCase.SANDI_MINIMAL + " karakter");
             }
             hash = PasswordHasher.hash(newPassword);
         }
         users.updateProfile(id, fullName.trim(), hash);
     }
 
-    public void updatePhoto(int id, String photoPath) throws DomainException {
+    public void updatePhoto(int id, String photoPath) throws EntityNotFoundException {
         users.updatePhoto(id, photoPath);
     }
 }

@@ -1,5 +1,11 @@
 package org.delcom.ifs25035springboottuturtoba.usecase;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Pattern;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Marga;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Padan;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Partuturan;
@@ -15,13 +21,6 @@ import org.delcom.ifs25035springboottuturtoba.domain.repository.IRulePartuturanR
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IRumpunRepository;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.ISilsilahRepository;
 import org.delcom.ifs25035springboottuturtoba.domain.service.ILlmClient;
-
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.regex.Pattern;
 
 /**
  * Manungkun AI: menjawab pertanyaan adat Batak Toba. Data (kamus, aturan, rumpun, padan, dan
@@ -109,14 +108,28 @@ public class ManungkunUseCase {
     /** Seluruh data kecil (kamus, aturan, rumpun, padan) ditambah rincian marga yang disebut. */
     String bangunData(String teksPertanyaan) {
         StringBuilder sb = new StringBuilder("DATA\n");
+        tulisKamus(sb);
+        tulisAturan(sb);
+        tulisRumpun(sb);
+        tulisPadan(sb);
 
+        List<Marga> semuaMarga = margaRepo.findAll();
+        sb.append("\nDAFTAR NAMA MARGA YANG ADA DI DATA\n");
+        sb.append(String.join(", ", semuaMarga.stream().map(Marga::nama).toList())).append('\n');
+        tulisMargaDisebut(sb, margaDisebut(semuaMarga, teksPertanyaan));
+        return sb.toString();
+    }
+
+    private void tulisKamus(StringBuilder sb) {
         sb.append("\nKAMUS PARTUTURAN (nama | kategori Dalihan | untuk gender | generasi | penjelasan)\n");
         for (Partuturan p : partuturanRepo.findAll()) {
             sb.append("- ").append(n(p.namaPanggilan())).append(" | ").append(n(p.kategoriDalihan()))
                     .append(" | ").append(n(p.genderTarget())).append(" | ").append(n(p.tingkatGenerasi()))
                     .append(" | ").append(n(p.penjelasan())).append('\n');
         }
+    }
 
+    private void tulisAturan(StringBuilder sb) {
         sb.append("""
 
                 ATURAN PENENTUAN PANGGILAN (A = penutur, B = lawan bicara; L = laki-laki, \
@@ -131,7 +144,9 @@ public class ManungkunUseCase {
                     .append(" | B adalah ").append(n(r.kategoriDalihanB()))
                     .append(" | catatan: ").append(n(r.catatanLogika())).append('\n');
         }
+    }
 
+    private void tulisRumpun(StringBuilder sb) {
         sb.append("\nRUMPUN (nama | golongan | leluhur | jalur | marga induk | keterangan adat)\n");
         for (Rumpun r : rumpunRepo.findAll()) {
             sb.append("- ").append(n(r.nama())).append(" | ").append(n(r.golonganUtama()))
@@ -139,37 +154,34 @@ public class ManungkunUseCase {
                     .append(" | ").append(n(r.margaIndukUtama())).append(" | ").append(n(r.keteranganAdat()))
                     .append('\n');
         }
+    }
 
+    private void tulisPadan(StringBuilder sb) {
         sb.append("\nPADAN (marga A | marga B | cakupan | seluruh keturunan | keterangan)\n");
         for (Padan p : padanRepo.findAll()) {
             sb.append("- ").append(n(p.margaA())).append(" | ").append(n(p.margaB()))
                     .append(" | ").append(n(p.cakupan())).append(" | ").append(n(p.mencakupSeluruh()))
                     .append(" | ").append(n(p.keterangan())).append('\n');
         }
+    }
 
-        List<Marga> semuaMarga = margaRepo.findAll();
-        sb.append("\nDAFTAR NAMA MARGA YANG ADA DI DATA\n");
-        sb.append(String.join(", ", semuaMarga.stream().map(Marga::nama).toList())).append('\n');
-
-        List<Marga> disebut = margaDisebut(semuaMarga, teksPertanyaan);
-        if (!disebut.isEmpty()) {
-            sb.append("\nRINCIAN MARGA YANG DISEBUT\n");
-            for (Marga m : disebut) {
-                sb.append("- ").append(m.nama()).append(" | rumpun: ").append(n(m.rumpunUtama()))
-                        .append(" | marga induk: ").append(n(m.margaInduk()))
-                        .append(" | sub-marga/cabang: ").append(n(m.subMargaCabang()))
-                        .append(" | jalur: ").append(n(m.jalurSilsilah()));
-                silsilahRepo.findUntukMarga(m).ifPresent(s -> sb.append(" | generasi ke-").append(s.generasiKe()));
-                sb.append('\n');
-                for (Padan p : padanRepo.findAll()) {
-                    if (p.menyangkut(m.namaDasar())) {
-                        sb.append("    padan: ").append(m.namaDasar()).append(" dengan ")
-                                .append(p.pihakLain(m.namaDasar())).append('\n');
-                    }
-                }
-            }
+    private void tulisMargaDisebut(StringBuilder sb, List<Marga> disebut) {
+        if (disebut.isEmpty()) {
+            return;
         }
-        return sb.toString();
+        sb.append("\nRINCIAN MARGA YANG DISEBUT\n");
+        List<Padan> semuaPadan = padanRepo.findAll();
+        for (Marga m : disebut) {
+            sb.append("- ").append(m.nama()).append(" | rumpun: ").append(n(m.rumpunUtama()))
+                    .append(" | marga induk: ").append(n(m.margaInduk()))
+                    .append(" | sub-marga/cabang: ").append(n(m.subMargaCabang()))
+                    .append(" | jalur: ").append(n(m.jalurSilsilah()));
+            silsilahRepo.findUntukMarga(m).ifPresent(s -> sb.append(" | generasi ke-").append(s.generasiKe()));
+            sb.append('\n');
+            semuaPadan.stream().filter(p -> p.menyangkut(m.namaDasar()))
+                    .forEach(p -> sb.append("    padan: ").append(m.namaDasar()).append(" dengan ")
+                            .append(p.pihakLain(m.namaDasar())).append('\n'));
+        }
     }
 
     /** Marga yang namanya muncul sebagai kata utuh di teks; maksimal beberapa saja agar ringkas. */

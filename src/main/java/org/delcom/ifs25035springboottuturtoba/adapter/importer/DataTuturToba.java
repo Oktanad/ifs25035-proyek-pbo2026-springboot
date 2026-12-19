@@ -1,14 +1,13 @@
 package org.delcom.ifs25035springboottuturtoba.adapter.importer;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Marga;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Padan;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Partuturan;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.RulePartuturan;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Rumpun;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Silsilah;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /** Hasil pemetaan keenam CSV, ditambah peringatan tentang data yang janggal. */
 public class DataTuturToba {

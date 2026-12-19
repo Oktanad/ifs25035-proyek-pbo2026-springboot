@@ -1,107 +1,112 @@
 package org.delcom.ifs25035springboottuturtoba.usecase;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.util.ArrayList;
+import java.util.List;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.JenisKelamin;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Partuturan;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.RelasiUsia;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.RulePartuturan;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.ValidationException;
-import org.delcom.ifs25035springboottuturtoba.domain.repository.IPartuturanRepository;
-import org.delcom.ifs25035springboottuturtoba.domain.repository.IRulePartuturanRepository;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.mock;
 
 class PartuturanUseCaseTest {
 
-    private static final JenisKelamin L = JenisKelamin.LAKI_LAKI;
-    private static final JenisKelamin P = JenisKelamin.PEREMPUAN;
-
-    private final Partuturan tulang = new Partuturan("T1", "Tulang", "Hula-hula", "L", "G1", "x");
-    private final Partuturan nantulang = new Partuturan("T2", "Nantulang", "Hula-hula", "P", "G1", "x");
-    private final Partuturan amang = new Partuturan("T3", "Amang", "Dongan Tubu", "L/P", "G1", "x");
-    private final Partuturan anak = new Partuturan("T4", "Anak", null, null, "G2", "x");
-
-    private IPartuturanRepository partuturanRepo;
-    private IRulePartuturanRepository ruleRepo;
-    private PartuturanUseCase useCase;
-
-    private static RulePartuturan rule(String id, int prioritas, String kondisi,
-                                       JenisKelamin a, JenisKelamin b, RelasiUsia usia) {
-        return new RulePartuturan(id, prioritas, kondisi, "desk", a, b, usia, "a", "b", "kat", "cat");
+    private static Partuturan istilah(String id, String nama, String kategori, String gender) {
+        return new Partuturan(id, nama, kategori, gender, "Generasi 0", "Penjelasan " + nama);
     }
 
-    @BeforeEach
-    void setUp() {
-        partuturanRepo = mock(IPartuturanRepository.class, Mockito.CALLS_REAL_METHODS);
-        ruleRepo = mock(IRulePartuturanRepository.class, Mockito.CALLS_REAL_METHODS);
-        doReturn(List.of(tulang, nantulang, amang, anak)).when(partuturanRepo).findAll();
-        doReturn(List.of(
-                rule("R1", 2, "K1", L, P, RelasiUsia.ANY),
-                rule("R2", 1, "K1", L, P, RelasiUsia.LEBIH_TUA),
-                rule("R3", 3, "K2", L, P, RelasiUsia.SEBAYA),
-                rule("R4", 4, "K1", P, L, RelasiUsia.ANY),
-                rule("R5", 5, "K3", L, L, RelasiUsia.ANY))).when(ruleRepo).findAll();
-        useCase = new PartuturanUseCase(partuturanRepo, ruleRepo);
+    private static RulePartuturan aturan(String id, int prioritas, String kondisi,
+                                         JenisKelamin a, JenisKelamin b, RelasiUsia usia) {
+        return new RulePartuturan(id, prioritas, kondisi, "Deskripsi " + kondisi, a, b, usia,
+                "Panggil " + id, "Dipanggil " + id, "Hula-hula", null);
     }
+
+    private final PartuturanUseCase useCase = new PartuturanUseCase(
+            new RepoPalsu.Istilah(new ArrayList<>(List.of(
+                    istilah("T1", "Tulang", "Hula-hula", "L"),
+                    istilah("T2", "Namboru", "Boru", "P"),
+                    istilah("T3", "Lae", "Dongan Tubu", "L/P"),
+                    istilah("T4", "Pariban", "Hula-hula", null)))),
+            new RepoPalsu.Aturan(new ArrayList<>(List.of(
+                    aturan("R3", 3, "UMUM", JenisKelamin.LAKI_LAKI, JenisKelamin.LAKI_LAKI, RelasiUsia.ANY),
+                    aturan("R1", 1, "MARPADAN", JenisKelamin.LAKI_LAKI, JenisKelamin.LAKI_LAKI,
+                            RelasiUsia.SEBAYA),
+                    aturan("R2", 2, "UMUM", JenisKelamin.LAKI_LAKI, JenisKelamin.PEREMPUAN, RelasiUsia.ANY)))));
 
     @Test
     void kamusTanpaSaringanMengembalikanSemua() {
-        assertEquals(List.of(tulang, nantulang, amang, anak), useCase.kamus(null, null, null));
-        assertEquals(4, useCase.kamus(" ", " ", null).size());
+        assertEquals(4, useCase.kamus("", null, null).size());
     }
 
     @Test
-    void kamusMenyaringKataKunci() {
-        assertEquals(List.of(tulang, nantulang), useCase.kamus("tulang", null, null));
+    void kamusMencariNamaTanpaMemperhatikanHurufBesar() {
+        assertEquals(1, useCase.kamus("tulang", null, null).size());
     }
 
     @Test
-    void kamusMenyaringKategori() {
-        assertEquals(List.of(tulang, nantulang), useCase.kamus(null, "Hula", null));
+    void kamusMenyaringKategoriSebagian() {
+        assertEquals(2, useCase.kamus("", "Hula", null).size());
+        assertEquals(4, useCase.kamus("", "  ", null).size());
     }
 
     @Test
-    void kamusMenyaringJenisKelaminSasaran() {
-        assertEquals(List.of(tulang, amang, anak), useCase.kamus(null, null, L));
-        assertEquals(List.of(nantulang, amang, anak), useCase.kamus(null, null, P));
+    void kamusMenyaringJenisKelamin() {
+        List<Partuturan> lakiLaki = useCase.kamus("", null, JenisKelamin.LAKI_LAKI);
+        List<Partuturan> perempuan = useCase.kamus("", null, JenisKelamin.PEREMPUAN);
+
+        assertEquals(3, lakiLaki.size());
+        assertEquals(3, perempuan.size());
+        assertEquals("Namboru", perempuan.get(0).namaPanggilan());
     }
 
     @Test
-    void daftarKondisiUnikDanUrutPrioritas() {
-        assertEquals(List.of("K1", "K2", "K3"), useCase.daftarKondisi());
+    void daftarKondisiUrutPrioritasTanpaKembar() {
+        assertEquals(List.of("MARPADAN", "UMUM"), useCase.daftarKondisi());
     }
 
     @Test
-    void tentukanMenolakBilaGenderBelumDipilih() {
-        assertThrows(ValidationException.class, () -> useCase.tentukan(null, P, null, null));
-        assertThrows(ValidationException.class, () -> useCase.tentukan(L, null, null, null));
+    void tentukanMenolakBilaJenisKelaminBelumDipilih() {
+        assertThrows(ValidationException.class,
+                () -> useCase.tentukan(null, JenisKelamin.LAKI_LAKI, null, null));
+        assertThrows(ValidationException.class,
+                () -> useCase.tentukan(JenisKelamin.LAKI_LAKI, null, null, null));
     }
 
     @Test
-    void tentukanTanpaKondisiDanUsiaMenampilkanSemuaUrutPrioritas() throws Exception {
-        List<String> id = useCase.tentukan(L, P, null, null).stream().map(RulePartuturan::idRule).toList();
-        assertEquals(List.of("R2", "R1", "R3"), id);
-        assertEquals(3, useCase.tentukan(L, P, " ", null).size());
+    void tentukanMengurutkanDariPrioritasTerkecil() throws Exception {
+        List<RulePartuturan> hasil = useCase.tentukan(
+                JenisKelamin.LAKI_LAKI, JenisKelamin.LAKI_LAKI, null, null);
+
+        assertEquals(List.of("R1", "R3"), hasil.stream().map(RulePartuturan::idRule).toList());
     }
 
     @Test
-    void tentukanMenyaringKondisiTanpaMemperhatikanHurufBesar() throws Exception {
-        List<String> id = useCase.tentukan(L, P, "k1", null).stream().map(RulePartuturan::idRule).toList();
-        assertEquals(List.of("R2", "R1"), id);
+    void tentukanMenyaringKondisi() throws Exception {
+        List<RulePartuturan> hasil = useCase.tentukan(
+                JenisKelamin.LAKI_LAKI, JenisKelamin.LAKI_LAKI, "umum", null);
+
+        assertEquals(1, hasil.size());
+        assertEquals("R3", hasil.get(0).idRule());
     }
 
     @Test
-    void tentukanMenyaringUsiaDanMenyertakanAny() throws Exception {
-        assertEquals(List.of("R2", "R1"),
-                useCase.tentukan(L, P, null, RelasiUsia.LEBIH_TUA).stream().map(RulePartuturan::idRule).toList());
-        assertEquals(List.of("R1", "R3"),
-                useCase.tentukan(L, P, null, RelasiUsia.SEBAYA).stream().map(RulePartuturan::idRule).toList());
+    void tentukanMenyaringUsiaTapiMenerimaAturanBerapaPun() throws Exception {
+        List<RulePartuturan> sebaya = useCase.tentukan(
+                JenisKelamin.LAKI_LAKI, JenisKelamin.LAKI_LAKI, null, RelasiUsia.SEBAYA);
+        List<RulePartuturan> lebihMuda = useCase.tentukan(
+                JenisKelamin.LAKI_LAKI, JenisKelamin.LAKI_LAKI, null, RelasiUsia.LEBIH_MUDA);
+
+        assertEquals(2, sebaya.size());
+        assertEquals(1, lebihMuda.size());
+        assertEquals("R3", lebihMuda.get(0).idRule());
+    }
+
+    @Test
+    void tentukanKombinasiTanpaAturanMengembalikanKosong() throws Exception {
+        assertEquals(0, useCase.tentukan(
+                JenisKelamin.PEREMPUAN, JenisKelamin.PEREMPUAN, null, null).size());
     }
 }

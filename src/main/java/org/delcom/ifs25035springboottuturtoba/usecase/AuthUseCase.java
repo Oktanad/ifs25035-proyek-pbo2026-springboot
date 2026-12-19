@@ -3,13 +3,13 @@ package org.delcom.ifs25035springboottuturtoba.usecase;
 import org.delcom.ifs25035springboottuturtoba.domain.PasswordHasher;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.User;
-import org.delcom.ifs25035springboottuturtoba.domain.exception.DomainException;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.ValidationException;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IUserRepository;
 
-import java.util.Optional;
-
+/** Pendaftaran dan masuk. Aturan isian dan kata sandi ada di sini, bukan di halaman. */
 public class AuthUseCase {
+
+    static final int SANDI_MINIMAL = 8;
 
     private final IUserRepository users;
 
@@ -17,45 +17,33 @@ public class AuthUseCase {
         this.users = users;
     }
 
-    public User register(String username, String password, String fullName) throws DomainException {
-        if (username == null || username.isBlank()) {
+    public User register(String username, String password, String fullName) throws ValidationException {
+        if (kosong(username)) {
             throw new ValidationException("Username tidak boleh kosong");
         }
-        if (password == null || password.length() < 8) {
-            throw new ValidationException("Password minimal 8 karakter");
+        if (password == null || password.length() < SANDI_MINIMAL) {
+            throw new ValidationException("Password minimal " + SANDI_MINIMAL + " karakter");
         }
-        if (fullName == null || fullName.isBlank()) {
+        if (kosong(fullName)) {
             throw new ValidationException("Nama lengkap tidak boleh kosong");
         }
-        if (users.findByUsername(username.trim()).isPresent()) {
+        String nama = username.trim();
+        if (users.findByUsername(nama).isPresent()) {
             throw new ValidationException("Username sudah dipakai");
         }
-        return users.save(username.trim(), PasswordHasher.hash(password),
-                fullName.trim(), Role.USER);
+        return users.save(nama, PasswordHasher.hash(password), fullName.trim(), Role.USER);
     }
 
-    public User login(String username, String password) throws DomainException {
-        if (username == null || username.isBlank() || password == null || password.isEmpty()) {
+    public User login(String username, String password) throws ValidationException {
+        if (kosong(username) || password == null || password.isEmpty()) {
             throw new ValidationException("Username dan password wajib diisi");
         }
-        Optional<User> found = users.findByUsername(username.trim());
-        if (found.isEmpty() || !PasswordHasher.verify(password, found.get().getPasswordHash())) {
-            throw new ValidationException("Username atau password salah");
-        }
-        return found.get();
+        return users.findByUsername(username.trim())
+                .filter(u -> PasswordHasher.verify(password, u.passwordHash()))
+                .orElseThrow(() -> new ValidationException("Username atau password salah"));
     }
 
-    /**
-     * Membuat admin dari konfigurasi. Bila username sudah ada, password-nya
-     * diselaraskan dengan konfigurasi supaya akun selalu bisa dipakai login.
-     */
-    public void ensureRootAdmin(String username, String password) throws DomainException {
-        Optional<User> existing = users.findByUsername(username);
-        if (existing.isEmpty()) {
-            users.save(username, PasswordHasher.hash(password), "Administrator", Role.ADMIN);
-        } else {
-            User user = existing.get();
-            users.updateProfile(user.getId(), user.getFullName(), PasswordHasher.hash(password));
-        }
+    private static boolean kosong(String teks) {
+        return teks == null || teks.isBlank();
     }
 }

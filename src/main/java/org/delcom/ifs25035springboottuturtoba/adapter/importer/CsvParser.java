@@ -9,127 +9,113 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Pembaca CSV sederhana (RFC 4180): mengenali tanda kutip, koma dan baris baru di dalam
- * kutip, serta BOM di awal file. Baris pertama dipakai sebagai nama kolom.
+ * Pembaca CSV sederhana: tanda kutip ganda, koma di dalam kutip, kutip ganda berulang ("") sebagai
+ * satu tanda kutip, serta akhir baris LF, CRLF, atau CR. Baris kosong dilewati. Baris pertama
+ * dianggap judul kolom; sel yang kurang diisi teks kosong, sel yang berlebih diabaikan.
  */
-final class CsvParser {
+public final class CsvParser {
 
     private CsvParser() {
     }
 
-    static List<Map<String, String>> baca(Reader input) throws IOException {
-        Reader reader = input.markSupported() ? input : new BufferedReader(input);
-        return keDaftarMap(new Pembaca(reader).bacaSemua());
+    public static List<Map<String, String>> baca(Reader sumber) throws IOException {
+        Pemecah pemecah = new Pemecah();
+        try (BufferedReader reader = new BufferedReader(sumber)) {
+            int kode = reader.read();
+            while (kode != -1) {
+                pemecah.terima((char) kode);
+                kode = reader.read();
+            }
+        }
+        List<List<String>> baris = pemecah.selesai();
+        if (baris.isEmpty()) {
+            return List.of();
+        }
+        List<String> judul = baris.get(0).stream().map(String::trim).toList();
+        List<Map<String, String>> hasil = new ArrayList<>();
+        for (List<String> sel : baris.subList(1, baris.size())) {
+            hasil.add(petakan(judul, sel));
+        }
+        return hasil;
     }
 
-    /** Mengubah tabel mentah menjadi daftar map; baris pertama menjadi nama kolom. */
-    private static List<Map<String, String>> keDaftarMap(List<List<String>> table) {
-        List<Map<String, String>> result = new ArrayList<>();
-        if (table.isEmpty()) {
-            return result;
+    private static Map<String, String> petakan(List<String> judul, List<String> sel) {
+        Map<String, String> peta = new LinkedHashMap<>();
+        for (int i = 0; i < judul.size(); i++) {
+            peta.put(judul.get(i), i < sel.size() ? sel.get(i) : "");
         }
-        List<String> header = table.get(0);
-        for (int i = 1; i < table.size(); i++) {
-            result.add(petakan(header, table.get(i)));
-        }
-        return result;
+        return peta;
     }
 
-    private static Map<String, String> petakan(List<String> header, List<String> values) {
-        Map<String, String> map = new LinkedHashMap<>();
-        for (int j = 0; j < header.size(); j++) {
-            map.put(header.get(j).trim(), j < values.size() ? values.get(j) : "");
-        }
-        return map;
-    }
+    /** Mesin keadaan yang memecah teks menjadi baris berisi sel. */
+    private static final class Pemecah {
+        private final List<List<String>> baris = new ArrayList<>();
+        private final StringBuilder isi = new StringBuilder();
+        private List<String> sel = new ArrayList<>();
+        private boolean dalamKutip;
+        private boolean kutipBaruDitutup;
+        private boolean lewatiLf;
 
-    /** Membaca karakter demi karakter sambil mengingat sel, baris, dan status tanda kutip. */
-    private static final class Pembaca {
-        private final Reader reader;
-        private final List<List<String>> table = new ArrayList<>();
-        private final StringBuilder cell = new StringBuilder();
-        private List<String> row = new ArrayList<>();
-        private boolean inQuotes;
-
-        Pembaca(Reader reader) {
-            this.reader = reader;
-        }
-
-        List<List<String>> bacaSemua() throws IOException {
-            int c = reader.read();
-            if (c == '\uFEFF') {
-                c = reader.read();
+        void terima(char c) {
+            if (lewatiLf) {
+                lewatiLf = false;
+                if (c == '\n') {
+                    return;
+                }
             }
-            while (c != -1) {
-                proses((char) c);
-                c = reader.read();
-            }
-            if (!cell.isEmpty() || !row.isEmpty()) {
-                akhiriSel();
-                tambahBaris();
-            }
-            return table;
-        }
-
-        private void proses(char ch) throws IOException {
-            if (inQuotes) {
-                dalamKutip(ch);
-            } else if (ch == '"') {
-                inQuotes = true;
-            } else if (ch == ',') {
-                akhiriSel();
-            } else if (ch == '\n' || ch == '\r') {
-                akhiriBaris(ch);
+            if (dalamKutip) {
+                terimaDalamKutip(c);
+            } else if (kutipBaruDitutup && c == '"') {
+                isi.append('"');
+                dalamKutip = true;
+                kutipBaruDitutup = false;
             } else {
-                cell.append(ch);
+                kutipBaruDitutup = false;
+                terimaBiasa(c);
             }
         }
 
-        private void dalamKutip(char ch) throws IOException {
-            if (ch != '"') {
-                cell.append(ch);
-                return;
-            }
-            reader.mark(1);
-            int next = reader.read();
-            if (next == '"') {
-                cell.append('"');
-                return;
-            }
-            inQuotes = false;
-            if (next != -1) {
-                reader.reset();
+        private void terimaDalamKutip(char c) {
+            if (c == '"') {
+                dalamKutip = false;
+                kutipBaruDitutup = true;
+            } else {
+                isi.append(c);
             }
         }
 
-        private void akhiriBaris(char ch) throws IOException {
-            if (ch == '\r') {
-                lewatiLf();
-            }
-            akhiriSel();
-            tambahBaris();
-        }
-
-        /** Setelah CR, LF yang menyusul dianggap bagian dari pemisah baris yang sama. */
-        private void lewatiLf() throws IOException {
-            reader.mark(1);
-            int next = reader.read();
-            if (next != '\n' && next != -1) {
-                reader.reset();
+        private void terimaBiasa(char c) {
+            switch (c) {
+                case '"' -> dalamKutip = true;
+                case ',' -> akhiriSel();
+                case '\r' -> {
+                    akhiriBaris();
+                    lewatiLf = true;
+                }
+                case '\n' -> akhiriBaris();
+                default -> isi.append(c);
             }
         }
 
         private void akhiriSel() {
-            row.add(cell.toString());
-            cell.setLength(0);
+            sel.add(isi.toString());
+            isi.setLength(0);
         }
 
-        /** Baris yang seluruh selnya kosong dilewati. */
-        private void tambahBaris() {
-            if (!row.stream().allMatch(String::isBlank)) {
-                table.add(row);
+        private void akhiriBaris() {
+            akhiriSel();
+            boolean kosong = sel.size() == 1 && sel.get(0).isBlank();
+            if (!kosong) {
+                baris.add(sel);
             }
-            row = new ArrayList<>();
+            sel = new ArrayList<>();
+        }
+
+        List<List<String>> selesai() {
+            if (isi.length() > 0 || !sel.isEmpty()) {
+                akhiriBaris();
+            }
+            return baris;
         }
     }
 }

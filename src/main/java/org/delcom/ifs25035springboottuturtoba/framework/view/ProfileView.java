@@ -4,8 +4,6 @@ import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.progressbar.ProgressBar;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -14,6 +12,7 @@ import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.streams.UploadHandler;
+import java.io.IOException;
 import org.delcom.ifs25035springboottuturtoba.adapter.storage.FileStorage;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.User;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.DomainException;
@@ -21,8 +20,7 @@ import org.delcom.ifs25035springboottuturtoba.domain.repository.IUserRepository;
 import org.delcom.ifs25035springboottuturtoba.framework.auth.AuthSession;
 import org.delcom.ifs25035springboottuturtoba.usecase.UserUseCase;
 
-import java.io.IOException;
-import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
+/** Ubah nama, kata sandi, dan foto profil milik pengguna yang sedang masuk. */
 @Route(value = "profile", layout = MainLayout.class)
 @PageTitle("TuturToba AI - Profil")
 public class ProfileView extends VerticalLayout {
@@ -34,7 +32,7 @@ public class ProfileView extends VerticalLayout {
         }
 
         TextField fullName = new TextField("Nama Lengkap");
-        fullName.setValue(user.getFullName());
+        fullName.setValue(user.fullName());
         fullName.setWidthFull();
         PasswordField newPassword = new PasswordField("Password Baru (kosongkan jika tidak diubah)");
         newPassword.setWidthFull();
@@ -43,9 +41,9 @@ public class ProfileView extends VerticalLayout {
         progress.setIndeterminate(true);
         progress.setVisible(false);
 
-        Avatar avatar = new Avatar(user.getFullName());
-        if (user.getPhotoPath() != null) {
-            avatar.setImage(user.getPhotoPath());
+        Avatar avatar = new Avatar(user.fullName());
+        if (user.photoPath() != null) {
+            avatar.setImage(user.photoPath());
         }
         avatar.setHeight("96px");
         avatar.setWidth("96px");
@@ -54,11 +52,11 @@ public class ProfileView extends VerticalLayout {
             progress.setVisible(true);
             try {
                 String path = storage.save(metadata.fileName(), data);
-                userUseCase.updatePhoto(user.getId(), path);
+                userUseCase.updatePhoto(user.id(), path);
                 avatar.setImage(path);
-                Notification.show("Foto profil diperbarui. Muat ulang halaman untuk memperbarui sidebar.");
+                Toast.info("Foto profil diperbarui. Muat ulang halaman untuk memperbarui sidebar.");
             } catch (DomainException | IOException ex) {
-                Notification.show(ex.getMessage()).addThemeVariants(NotificationVariant.LUMO_ERROR);
+                Toast.error(ex.getMessage());
             } finally {
                 progress.setVisible(false);
             }
@@ -72,11 +70,11 @@ public class ProfileView extends VerticalLayout {
             progress.setVisible(true);
             save.setEnabled(false);
             try {
-                userUseCase.updateProfile(user.getId(), fullName.getValue(), newPassword.getValue());
-                Notification.show("Profil berhasil disimpan");
+                userUseCase.updateProfile(user.id(), fullName.getValue(), newPassword.getValue());
+                Toast.info("Profil berhasil disimpan");
                 newPassword.clear();
             } catch (DomainException ex) {
-                Notification.show(ex.getMessage()).addThemeVariants(NotificationVariant.LUMO_ERROR);
+                Toast.error(ex.getMessage());
             } finally {
                 progress.setVisible(false);
                 save.setEnabled(true);

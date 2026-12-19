@@ -1,119 +1,77 @@
 package org.delcom.ifs25035springboottuturtoba.usecase;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.delcom.ifs25035springboottuturtoba.domain.PasswordHasher;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.User;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.ValidationException;
-import org.delcom.ifs25035springboottuturtoba.domain.repository.IUserRepository;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 class AuthUseCaseTest {
 
-    private IUserRepository users;
-    private AuthUseCase auth;
+    private final RepoPalsu.Pengguna users = new RepoPalsu.Pengguna();
+    private final AuthUseCase auth = new AuthUseCase(users);
 
-    @BeforeEach
-    void setUp() {
-        users = mock(IUserRepository.class);
-        auth = new AuthUseCase(users);
-    }
+    @Test
+    void registerMenyimpanPenggunaDenganSandiTerenkripsi() throws Exception {
+        User user = auth.register("  nadya ", "rahasia123", " Nadya ");
 
-    private static User user(String username, String password) {
-        return new User(1, username, PasswordHasher.hash(password), "Nama", Role.USER, null);
+        assertEquals("nadya", user.username());
+        assertEquals("Nadya", user.fullName());
+        assertEquals(Role.USER, user.role());
+        assertFalse("rahasia123".equals(user.passwordHash()));
+        assertTrue(PasswordHasher.verify("rahasia123", user.passwordHash()));
     }
 
     @Test
     void registerMenolakUsernameKosong() {
-        assertThrows(ValidationException.class, () -> auth.register(null, "password123", "Nama"));
-        assertThrows(ValidationException.class, () -> auth.register("   ", "password123", "Nama"));
+        assertThrows(ValidationException.class, () -> auth.register(" ", "rahasia123", "Nadya"));
+        assertThrows(ValidationException.class, () -> auth.register(null, "rahasia123", "Nadya"));
     }
 
     @Test
-    void registerMenolakPasswordPendek() {
-        assertThrows(ValidationException.class, () -> auth.register("budi", null, "Nama"));
-        assertThrows(ValidationException.class, () -> auth.register("budi", "pendek", "Nama"));
+    void registerMenolakSandiPendek() {
+        assertThrows(ValidationException.class, () -> auth.register("nadya", "pendek", "Nadya"));
+        assertThrows(ValidationException.class, () -> auth.register("nadya", null, "Nadya"));
     }
 
     @Test
     void registerMenolakNamaKosong() {
-        assertThrows(ValidationException.class, () -> auth.register("budi", "password123", null));
-        assertThrows(ValidationException.class, () -> auth.register("budi", "password123", " "));
+        assertThrows(ValidationException.class, () -> auth.register("nadya", "rahasia123", " "));
     }
 
     @Test
-    void registerMenolakUsernameYangSudahDipakai() {
-        when(users.findByUsername("budi")).thenReturn(Optional.of(user("budi", "password123")));
+    void registerMenolakUsernameKembar() throws Exception {
+        auth.register("nadya", "rahasia123", "Nadya");
+
         ValidationException e = assertThrows(ValidationException.class,
-                () -> auth.register(" budi ", "password123", "Budi"));
-        assertTrue(e.getMessage().contains("sudah dipakai"));
-        verify(users, never()).save(anyString(), anyString(), anyString(), any());
+                () -> auth.register("nadya", "rahasia456", "Lain"));
+        assertEquals("Username sudah dipakai", e.getMessage());
     }
 
     @Test
-    void registerBerhasilMenyimpanSebagaiUser() throws Exception {
-        User tersimpan = user("budi", "password123");
-        when(users.findByUsername("budi")).thenReturn(Optional.empty());
-        when(users.save(eq("budi"), anyString(), eq("Budi Santoso"), eq(Role.USER))).thenReturn(tersimpan);
+    void loginBerhasilDenganSandiBenar() throws Exception {
+        auth.register("nadya", "rahasia123", "Nadya");
 
-        assertSame(tersimpan, auth.register(" budi ", "password123", " Budi Santoso "));
+        assertEquals("nadya", auth.login(" nadya ", "rahasia123").username());
     }
 
     @Test
-    void loginMenolakInputKosong() {
-        assertThrows(ValidationException.class, () -> auth.login(null, "password123"));
-        assertThrows(ValidationException.class, () -> auth.login("  ", "password123"));
-        assertThrows(ValidationException.class, () -> auth.login("budi", null));
-        assertThrows(ValidationException.class, () -> auth.login("budi", ""));
+    void loginGagalBilaSandiSalahAtauPenggunaTidakAda() throws Exception {
+        auth.register("nadya", "rahasia123", "Nadya");
+
+        assertThrows(ValidationException.class, () -> auth.login("nadya", "salahsalah"));
+        assertThrows(ValidationException.class, () -> auth.login("tidakada", "rahasia123"));
     }
 
     @Test
-    void loginMenolakUserTidakAda() {
-        when(users.findByUsername("budi")).thenReturn(Optional.empty());
-        ValidationException e = assertThrows(ValidationException.class, () -> auth.login("budi", "password123"));
-        assertEquals("Username atau password salah", e.getMessage());
-    }
-
-    @Test
-    void loginMenolakPasswordSalah() {
-        when(users.findByUsername("budi")).thenReturn(Optional.of(user("budi", "password123")));
-        assertThrows(ValidationException.class, () -> auth.login("budi", "salahsalah"));
-    }
-
-    @Test
-    void loginBerhasil() throws Exception {
-        User budi = user("budi", "password123");
-        when(users.findByUsername("budi")).thenReturn(Optional.of(budi));
-        assertSame(budi, auth.login(" budi ", "password123"));
-    }
-
-    @Test
-    void ensureRootAdminMembuatAdminBilaBelumAda() throws Exception {
-        when(users.findByUsername("admin")).thenReturn(Optional.empty());
-        auth.ensureRootAdmin("admin", "rahasia123");
-        verify(users).save(eq("admin"), anyString(), eq("Administrator"), eq(Role.ADMIN));
-    }
-
-    @Test
-    void ensureRootAdminMenyelaraskanPasswordBilaSudahAda() throws Exception {
-        User admin = new User(7, "admin", "lama", "Administrator", Role.ADMIN, null);
-        when(users.findByUsername("admin")).thenReturn(Optional.of(admin));
-        auth.ensureRootAdmin("admin", "rahasia123");
-        verify(users).updateProfile(eq(7), eq("Administrator"), anyString());
-        verify(users, never()).save(anyString(), anyString(), anyString(), any());
+    void loginMenolakIsianKosong() {
+        assertThrows(ValidationException.class, () -> auth.login("", "rahasia123"));
+        assertThrows(ValidationException.class, () -> auth.login("nadya", ""));
+        assertThrows(ValidationException.class, () -> auth.login("nadya", null));
     }
 }

@@ -5,8 +5,6 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Main;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.progressbar.ProgressBar;
 import com.vaadin.flow.component.textfield.Autocomplete;
@@ -26,7 +24,7 @@ import org.delcom.ifs25035springboottuturtoba.usecase.AuthUseCase;
 @PageTitle("TuturToba AI - Daftar")
 public class RegisterView extends VerticalLayout implements BeforeEnterObserver {
 
-    private final IUserRepository userRepository;
+    private final transient IUserRepository userRepository;
 
     public RegisterView(AuthUseCase authUseCase, IUserRepository userRepository) {
         this.userRepository = userRepository;
@@ -58,11 +56,10 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
             registerButton.setEnabled(false);
             try {
                 authUseCase.register(username.getValue(), password.getValue(), fullName.getValue());
-                Notification.show("Registrasi berhasil, silakan login");
+                Toast.info("Registrasi berhasil, silakan masuk");
                 UI.getCurrent().navigate(LoginView.class);
             } catch (DomainException ex) {
-                Notification.show(ex.getMessage(), 3000, Notification.Position.TOP_CENTER)
-                        .addThemeVariants(NotificationVariant.LUMO_ERROR);
+                Toast.error(ex.getMessage());
             } finally {
                 progress.setVisible(false);
                 registerButton.setEnabled(true);

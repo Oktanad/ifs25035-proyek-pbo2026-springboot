@@ -9,21 +9,22 @@ import org.delcom.ifs25035springboottuturtoba.domain.entity.User;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.EntityNotFoundException;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IUserRepository;
 
+/** Menyimpan siapa yang sedang masuk, di sesi Vaadin dan sesi HTTP agar tahan refresh halaman. */
 public final class AuthSession {
 
-    private static final String USER_KEY = "peminjaman_user_id";
-    private static final String LOGGED_OUT_KEY = "peminjaman_logged_out";
+    private static final String USER_KEY = "tuturtoba_user_id";
+    private static final String LOGGED_OUT_KEY = "tuturtoba_logged_out";
 
     private AuthSession() {
     }
 
     public static void login(User user) {
         VaadinSession vaadinSession = VaadinSession.getCurrent();
-        vaadinSession.setAttribute(USER_KEY, user.getId());
+        vaadinSession.setAttribute(USER_KEY, user.id());
         vaadinSession.setAttribute(LOGGED_OUT_KEY, Boolean.FALSE);
 
         HttpSession http = httpRequest().getSession();
-        http.setAttribute(USER_KEY, user.getId());
+        http.setAttribute(USER_KEY, user.id());
         http.removeAttribute(LOGGED_OUT_KEY);
     }
 
@@ -37,33 +38,32 @@ public final class AuthSession {
         http.setAttribute(LOGGED_OUT_KEY, Boolean.TRUE);
     }
 
-    /** Memulihkan sesi setelah refresh. Mengembalikan null bila belum login. */
+    /** Memulihkan sesi setelah refresh. Mengembalikan null bila belum masuk. */
     public static User currentUser(IUserRepository repository) {
         VaadinSession vaadinSession = VaadinSession.getCurrent();
-        if (vaadinSession == null) {
+        if (vaadinSession == null || Boolean.TRUE.equals(vaadinSession.getAttribute(LOGGED_OUT_KEY))) {
             return null;
         }
-        if (Boolean.TRUE.equals(vaadinSession.getAttribute(LOGGED_OUT_KEY))) {
-            return null;
-        }
-
         Integer id = (Integer) vaadinSession.getAttribute(USER_KEY);
         if (id == null) {
-            HttpServletRequest request = httpRequest();
-            HttpSession http = request.getSession(false);
-            if (http != null && Boolean.TRUE.equals(http.getAttribute(LOGGED_OUT_KEY))) {
-                return null;
-            }
-            if (http != null) {
-                id = (Integer) http.getAttribute(USER_KEY);
-            }
-            if (id != null) {
-                vaadinSession.setAttribute(USER_KEY, id);
-            }
+            id = pulihkanDariHttp(vaadinSession);
         }
-        if (id == null) {
+        return id == null ? null : cariPengguna(repository, id);
+    }
+
+    private static Integer pulihkanDariHttp(VaadinSession vaadinSession) {
+        HttpSession http = httpRequest().getSession(false);
+        if (http == null || Boolean.TRUE.equals(http.getAttribute(LOGGED_OUT_KEY))) {
             return null;
         }
+        Integer id = (Integer) http.getAttribute(USER_KEY);
+        if (id != null) {
+            vaadinSession.setAttribute(USER_KEY, id);
+        }
+        return id;
+    }
+
+    private static User cariPengguna(IUserRepository repository, int id) {
         try {
             return repository.findById(id);
         } catch (EntityNotFoundException e) {

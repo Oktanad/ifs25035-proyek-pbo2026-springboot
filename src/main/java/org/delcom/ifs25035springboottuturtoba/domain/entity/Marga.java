@@ -1,9 +1,10 @@
 package org.delcom.ifs25035springboottuturtoba.domain.entity;
 
-/**
- * Satu marga beserta sub-marga/cabangnya (Daftar_Marga_Batak_Toba_dan_Sub_Marga.csv).
- * subMargaCabang berisi daftar cabang dipisah koma, atau null bila tidak ada.
- */
+import java.util.Arrays;
+import java.util.List;
+import org.delcom.ifs25035springboottuturtoba.domain.NamaMarga;
+
+/** Satu marga beserta cabangnya. subMargaCabang berisi daftar dipisah koma, atau null. */
 public record Marga(
         String idMarga,
         String nama,
@@ -12,27 +13,25 @@ public record Marga(
         String subMargaCabang,
         String jalurSilsilah) {
 
-    /** Nama tanpa keterangan kurung: "Rambe (Borbor)" menjadi "Rambe". */
     public String namaDasar() {
-        int buka = nama.indexOf('(');
-        return buka > 0 ? nama.substring(0, buka).trim() : nama;
+        return NamaMarga.dasar(nama);
     }
 
-    /** True bila teks sama dengan nama lengkap atau nama dasar marga ini (huruf besar/kecil diabaikan). */
+    /** True bila teks sama dengan nama lengkap atau nama dasar marga ini. */
     public boolean punyaNama(String teks) {
-        if (teks == null || teks.isBlank()) {
+        if (NamaMarga.kosong(teks)) {
             return false;
         }
-        String t = teks.trim();
-        return nama.equalsIgnoreCase(t) || namaDasar().equalsIgnoreCase(t);
+        return NamaMarga.sama(nama, teks) || NamaMarga.sama(namaDasar(), teks);
     }
 
-    /** Daftar cabang sebagai list; kosong bila tidak ada. */
-    public java.util.List<String> daftarCabang() {
+    public List<String> daftarCabang() {
         if (subMargaCabang == null) {
-            return java.util.List.of();
+            return List.of();
         }
-        return java.util.Arrays.stream(subMargaCabang.split(","))
-                .map(String::trim).filter(s -> !s.isEmpty()).toList();
+        return Arrays.stream(subMargaCabang.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
     }
 }

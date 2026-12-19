@@ -10,18 +10,17 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import org.delcom.ifs25035springboottuturtoba.domain.entity.Padan;
-import org.delcom.ifs25035springboottuturtoba.domain.repository.IPadanRepository;
-
 import java.util.List;
 import java.util.Locale;
+import org.delcom.ifs25035springboottuturtoba.domain.entity.Padan;
+import org.delcom.ifs25035springboottuturtoba.domain.repository.IPadanRepository;
 
 /** Daftar ikatan padan antarmarga, bisa dicari lewat nama marga. */
 @Route(value = "padan", layout = MainLayout.class)
 @PageTitle("Padan - TuturToba AI")
 public class PadanView extends VerticalLayout {
 
-    private final IPadanRepository padanRepo;
+    private final transient IPadanRepository padanRepo;
     private final TextField cari = new TextField();
     private final Span jumlah = new Span();
     private final Grid<Padan> grid = new Grid<>();

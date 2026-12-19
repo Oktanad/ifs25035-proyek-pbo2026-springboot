@@ -22,9 +22,10 @@ import org.delcom.ifs25035springboottuturtoba.domain.entity.User;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IUserRepository;
 import org.delcom.ifs25035springboottuturtoba.framework.auth.AuthSession;
 
+/** Kerangka semua halaman: bilah atas, menu samping, dan penjaga agar yang belum masuk dialihkan. */
 public class MainLayout extends AppLayout implements BeforeEnterObserver {
 
-    private final IUserRepository userRepository;
+    private final transient IUserRepository userRepository;
     private boolean built = false;
 
     public MainLayout(IUserRepository userRepository) {
@@ -45,6 +46,11 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
     }
 
     private void build(User user) {
+        addToNavbar(new Header(buatHeader(user)));
+        addToDrawer(buatMenuUtama(), buatMenuPelengkap(), buatMenuAkun(user));
+    }
+
+    private HorizontalLayout buatHeader(User user) {
         DrawerToggle toggle = new DrawerToggle();
         toggle.getElement().setAttribute("aria-label", "Buka menu navigasi");
 
@@ -52,9 +58,18 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         title.getStyle().set("margin", "0");
         title.getStyle().set("font-size", "var(--lumo-font-size-xl)");
 
-        Avatar avatar = new Avatar(user.getFullName());
-        if (user.getPhotoPath() != null) {
-            avatar.setImage(user.getPhotoPath());
+        HorizontalLayout header = new HorizontalLayout(toggle, title, buatMenuPengguna(user));
+        header.setWidthFull();
+        header.setAlignItems(FlexComponent.Alignment.CENTER);
+        header.expand(title);
+        header.setPadding(true);
+        return header;
+    }
+
+    private static MenuBar buatMenuPengguna(User user) {
+        Avatar avatar = new Avatar(user.fullName());
+        if (user.photoPath() != null) {
+            avatar.setImage(user.photoPath());
         }
 
         MenuBar menu = new MenuBar();
@@ -66,32 +81,33 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
             AuthSession.logout();
             UI.getCurrent().navigate(LoginView.class);
         });
+        return menu;
+    }
 
-        HorizontalLayout header = new HorizontalLayout(toggle, title, menu);
-        header.setWidthFull();
-        header.setAlignItems(FlexComponent.Alignment.CENTER);
-        header.expand(title);
-        header.setPadding(true);
-
+    private static SideNav buatMenuUtama() {
         SideNav utama = new SideNav();
         utama.addItem(new SideNavItem(Teks.MENU_BERANDA, "", VaadinIcon.HOME.create()));
         utama.addItem(new SideNavItem(Teks.MENU_PARTUTURAN, "partuturan", VaadinIcon.CHAT.create()));
         utama.addItem(new SideNavItem(Teks.MENU_TANYA_AI, "manungkun", VaadinIcon.LIGHTBULB.create()));
         utama.addItem(new SideNavItem(Teks.MENU_ADAT, "adat", VaadinIcon.BOOK.create()));
+        return utama;
+    }
 
+    private static SideNav buatMenuPelengkap() {
         SideNav pelengkap = new SideNav(Teks.GRUP_PELENGKAP);
         pelengkap.addItem(new SideNavItem(Teks.MENU_TAROMBO, "tarombo", VaadinIcon.CLUSTER.create()));
         pelengkap.addItem(new SideNavItem(Teks.MENU_PADAN, "padan", VaadinIcon.LINK.create()));
         pelengkap.addItem(new SideNavItem(Teks.MENU_MARGA, "marga", VaadinIcon.LIST.create()));
+        return pelengkap;
+    }
 
+    private static SideNav buatMenuAkun(User user) {
         SideNav akun = new SideNav(Teks.GRUP_AKUN);
         akun.addItem(new SideNavItem("Profil", "profile", VaadinIcon.USER.create()));
-        if (user.getRole() == Role.ADMIN) {
+        if (user.role() == Role.ADMIN) {
             akun.addItem(new SideNavItem("Pengguna", "users", VaadinIcon.USERS.create()));
         }
-
-        addToNavbar(new Header(header));
-        addToDrawer(utama, pelengkap, akun);
+        return akun;
     }
 
     @Override

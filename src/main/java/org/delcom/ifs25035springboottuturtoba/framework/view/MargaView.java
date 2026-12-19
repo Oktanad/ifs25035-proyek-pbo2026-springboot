@@ -13,21 +13,20 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Marga;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IMargaRepository;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IPadanRepository;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.ISilsilahRepository;
-
-import java.util.Comparator;
-import java.util.List;
-import java.util.Objects;
 
 /** Daftar seluruh marga, bisa dicari dan disaring menurut rumpun. */
 @Route(value = "marga", layout = MainLayout.class)
 @PageTitle("Marga - TuturToba AI")
 public class MargaView extends VerticalLayout {
 
-    private final IMargaRepository margaRepo;
+    private final transient IMargaRepository margaRepo;
     private final TextField cari = new TextField();
     private final ComboBox<String> rumpun = new ComboBox<>();
     private final Span jumlah = new Span();
@@ -54,6 +53,24 @@ public class MargaView extends VerticalLayout {
         rumpun.setWidth("300px");
         rumpun.addValueChangeListener(e -> muat());
 
+        susunKolom(silsilahRepo, padanRepo);
+
+        Div saring = new Div(cari, rumpun);
+        saring.addClassName("baris-form");
+        jumlah.addClassName("jumlah-data");
+
+        PageCard daftar = new PageCard();
+        daftar.add(Bagian.judul("Daftar marga", "Seluruh marga dan rumpunnya"), saring, jumlah, grid);
+
+        add(Bagian.pengantar(Teks.MENU_MARGA, "Daftar marga",
+                        "Marga adalah identitas keluarga yang diturunkan dari ayah. Cari marga, saring menurut "
+                                + "rumpun, lalu tekan tombol Rincian untuk melihat jalur silsilah, cabang, dan "
+                                + "ikatan padannya."),
+                daftar);
+        muat();
+    }
+
+    private void susunKolom(ISilsilahRepository silsilahRepo, IPadanRepository padanRepo) {
         grid.addColumn(Marga::nama).setHeader("Marga").setSortable(true).setWidth("200px").setFlexGrow(1);
         grid.addColumn(Marga::rumpunUtama).setHeader("Rumpun").setWidth("200px").setFlexGrow(1);
         grid.addColumn(m -> m.margaInduk() == null ? "" : m.margaInduk())
@@ -71,20 +88,6 @@ public class MargaView extends VerticalLayout {
         grid.addThemeVariants(GridVariant.LUMO_WRAP_CELL_CONTENT);
         grid.setAllRowsVisible(true);
         grid.setWidthFull();
-
-        Div saring = new Div(cari, rumpun);
-        saring.addClassName("baris-form");
-        jumlah.addClassName("jumlah-data");
-
-        PageCard daftar = new PageCard();
-        daftar.add(Bagian.judul("Daftar marga", "Seluruh marga dan rumpunnya"), saring, jumlah, grid);
-
-        add(Bagian.pengantar(Teks.MENU_MARGA, "Daftar marga",
-                        "Marga adalah identitas keluarga yang diturunkan dari ayah. Cari marga, saring menurut "
-                                + "rumpun, lalu tekan tombol Rincian untuk melihat jalur silsilah, cabang, dan "
-                                + "ikatan padannya."),
-                daftar);
-        muat();
     }
 
     private void muat() {

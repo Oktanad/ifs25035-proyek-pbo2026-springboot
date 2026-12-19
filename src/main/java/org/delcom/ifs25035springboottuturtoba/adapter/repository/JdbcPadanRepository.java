@@ -1,18 +1,24 @@
 package org.delcom.ifs25035springboottuturtoba.adapter.repository;
 
+import javax.sql.DataSource;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Padan;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.EntityNotFoundException;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IPadanRepository;
-
-import javax.sql.DataSource;
+import org.springframework.jdbc.core.RowMapper;
 
 public class JdbcPadanRepository extends JdbcCrudRepository<Padan> implements IPadanRepository {
 
+    private static final RowMapper<Padan> PEMETA = (rs, n) -> new Padan(
+            rs.getString("id_padan"), rs.getString("marga_a"), rs.getString("marga_b"),
+            rs.getString("cakupan_padan"), rs.getString("mencakup_seluruh_keturunan"),
+            rs.getString("keterangan_adat"));
+
     public JdbcPadanRepository(DataSource dataSource) {
-        super(dataSource, "aturan_padan", "id_padan", "Padan", (rs, n) -> new Padan(
-                rs.getString("id_padan"), rs.getString("marga_a"), rs.getString("marga_b"),
-                rs.getString("cakupan_padan"), rs.getString("mencakup_seluruh_keturunan"),
-                rs.getString("keterangan_adat")));
+        super(dataSource, "Padan",
+                "SELECT * FROM aturan_padan ORDER BY urutan",
+                "SELECT * FROM aturan_padan WHERE id_padan = ?",
+                "DELETE FROM aturan_padan WHERE id_padan = ?",
+                PEMETA);
     }
 
     @Override

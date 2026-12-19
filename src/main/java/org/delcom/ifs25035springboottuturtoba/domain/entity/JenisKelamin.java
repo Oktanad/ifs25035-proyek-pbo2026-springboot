@@ -1,5 +1,7 @@
 package org.delcom.ifs25035springboottuturtoba.domain.entity;
 
+import java.util.Locale;
+
 public enum JenisKelamin {
     LAKI_LAKI("Laki-laki"),
     PEREMPUAN("Perempuan");
@@ -14,17 +16,13 @@ public enum JenisKelamin {
         return label;
     }
 
-    /** "L" menjadi LAKI_LAKI, "P" menjadi PEREMPUAN (huruf besar/kecil tidak berpengaruh). */
+    /** "L" menjadi LAKI_LAKI dan "P" menjadi PEREMPUAN; huruf besar/kecil tidak berpengaruh. */
     public static JenisKelamin dariKode(String kode) {
-        if (kode != null) {
-            String k = kode.trim().toUpperCase();
-            if (k.equals("L")) {
-                return LAKI_LAKI;
-            }
-            if (k.equals("P")) {
-                return PEREMPUAN;
-            }
-        }
-        throw new IllegalArgumentException("Kode jenis kelamin harus L atau P, bukan: " + kode);
+        String k = kode == null ? "" : kode.trim().toUpperCase(Locale.ROOT);
+        return switch (k) {
+            case "L" -> LAKI_LAKI;
+            case "P" -> PEREMPUAN;
+            default -> throw new IllegalArgumentException("Kode jenis kelamin harus L atau P, bukan: " + kode);
+        };
     }
 }

@@ -1,10 +1,9 @@
 package org.delcom.ifs25035springboottuturtoba.domain.repository;
 
+import java.util.Optional;
+import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.User;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.EntityNotFoundException;
-import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
-
-import java.util.Optional;
 
 public interface IUserRepository extends IRepository<User, Integer> {
 

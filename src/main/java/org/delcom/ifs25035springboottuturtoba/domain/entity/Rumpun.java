@@ -1,6 +1,9 @@
 package org.delcom.ifs25035springboottuturtoba.domain.entity;
 
-/** Satu rumpun besar leluhur (Master_Rumpun_Batak_Toba_Lengkap.csv). */
+import java.util.Locale;
+import org.delcom.ifs25035springboottuturtoba.domain.NamaMarga;
+
+/** Satu rumpun besar leluhur. */
 public record Rumpun(
         String idRumpun,
         String nama,
@@ -11,15 +14,14 @@ public record Rumpun(
         String keteranganAdat) {
 
     /**
-     * True bila teks menunjuk rumpun ini. Cocok dengan nama persis atau dengan teks yang
-     * memuat nama itu dalam kurung: "Guru Tatea Bulan (Naimarata)" cocok dengan rumpun "Naimarata".
+     * True bila teks menunjuk rumpun ini: nama persis, atau teks yang berakhir dengan nama itu
+     * dalam kurung ("Guru Tatea Bulan (Naimarata)" cocok dengan rumpun "Naimarata").
      */
     public boolean cocok(String teks) {
-        if (teks == null || teks.isBlank()) {
+        if (NamaMarga.kosong(teks)) {
             return false;
         }
-        String t = teks.trim();
-        return nama.equalsIgnoreCase(t)
-                || t.toLowerCase().endsWith("(" + nama.toLowerCase() + ")");
+        return NamaMarga.sama(nama, teks)
+                || teks.trim().toLowerCase(Locale.ROOT).endsWith("(" + nama.toLowerCase(Locale.ROOT) + ")");
     }
 }

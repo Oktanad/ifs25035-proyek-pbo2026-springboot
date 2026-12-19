@@ -1,13 +1,12 @@
 package org.delcom.ifs25035springboottuturtoba.framework.view;
 
+import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Paragraph;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.progressbar.ProgressBar;
 import com.vaadin.flow.component.textfield.Autocomplete;
@@ -28,7 +27,7 @@ import org.delcom.ifs25035springboottuturtoba.usecase.AuthUseCase;
 @PageTitle("TuturToba AI - Masuk")
 public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
-    private final IUserRepository userRepository;
+    private final transient IUserRepository userRepository;
 
     public LoginView(AuthUseCase authUseCase, IUserRepository userRepository) {
         this.userRepository = userRepository;
@@ -52,7 +51,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         loginButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         loginButton.setWidthFull();
         loginButton.getStyle().set("margin-top", "0.85rem");
-        loginButton.addClickShortcut(com.vaadin.flow.component.Key.ENTER);
+        loginButton.addClickShortcut(Key.ENTER);
         loginButton.addClickListener(e -> {
             progress.setVisible(true);
             loginButton.setEnabled(false);
@@ -61,8 +60,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
                 AuthSession.login(user);
                 UI.getCurrent().navigate("");
             } catch (DomainException ex) {
-                Notification.show(ex.getMessage(), 3000, Notification.Position.TOP_CENTER)
-                        .addThemeVariants(NotificationVariant.LUMO_ERROR);
+                Toast.error(ex.getMessage());
             } finally {
                 progress.setVisible(false);
                 loginButton.setEnabled(true);

@@ -1,5 +1,14 @@
 package org.delcom.ifs25035springboottuturtoba.adapter.importer;
 
+import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import org.delcom.ifs25035springboottuturtoba.domain.NamaMarga;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.JenisKelamin;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Marga;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Padan;
@@ -8,13 +17,6 @@ import org.delcom.ifs25035springboottuturtoba.domain.entity.RelasiUsia;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.RulePartuturan;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Rumpun;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.Silsilah;
-
-import java.util.EnumMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 /**
  * Mengenali jenis tiap CSV dari kolomnya (bukan dari nama file), lalu mengubah baris menjadi entity.
@@ -31,10 +33,14 @@ public final class CsvMapper {
         RULE("id_rule"),
         PADAN("id_padan");
 
-        final String kolomPenanda;
+        private final String penanda;
 
-        Jenis(String kolomPenanda) {
-            this.kolomPenanda = kolomPenanda;
+        Jenis(String penanda) {
+            this.penanda = penanda;
+        }
+
+        String penanda() {
+            return penanda;
         }
     }
 
@@ -55,7 +61,6 @@ public final class CsvMapper {
         return data;
     }
 
-    /** Menentukan jenis tiap file dari kolomnya. Salah satu jenis hilang atau ganda: impor dihentikan. */
     static Map<Jenis, List<Map<String, String>>> kelompokkan(
             Map<String, List<Map<String, String>>> perFile, List<String> peringatan) {
         Map<Jenis, List<Map<String, String>>> hasil = new EnumMap<>(Jenis.class);
@@ -66,146 +71,130 @@ public final class CsvMapper {
             List<Map<String, String>> baris = e.getValue();
             if (baris.isEmpty()) {
                 peringatan.add("File " + nama + " kosong, dilewati");
-                continue;
-            }
-            Set<String> kolom = baris.get(0).keySet();
-            Jenis jenis = null;
-            for (Jenis j : Jenis.values()) {
-                if (kolom.contains(j.kolomPenanda)) {
-                    jenis = j;
-                    break;
+            } else {
+                Set<String> kolom = baris.get(0).keySet();
+                Optional<Jenis> jenis = Arrays.stream(Jenis.values())
+                        .filter(j -> kolom.contains(j.penanda()))
+                        .findFirst();
+                if (jenis.isPresent()) {
+                    simpanJenis(hasil, asal, jenis.get(), nama, baris);
+                } else {
+                    peringatan.add("File " + nama + " tidak dikenali (kolom: " + kolom + "), diabaikan");
                 }
             }
-            if (jenis == null) {
-                peringatan.add("File " + nama + " tidak dikenali (kolom: " + kolom + "), diabaikan");
-                continue;
-            }
-            if (hasil.containsKey(jenis)) {
-                throw new IllegalArgumentException("Dua file sama-sama berisi data " + jenis + ": "
-                        + asal.get(jenis) + " dan " + nama
-                        + ". Hapus salah satunya (periksa juga folder target/classes/data).");
-            }
-            hasil.put(jenis, baris);
-            asal.put(jenis, nama);
         }
-
         for (Jenis j : Jenis.values()) {
             if (!hasil.containsKey(j)) {
                 throw new IllegalArgumentException("Tidak ada file untuk data " + j
-                        + " (harus punya kolom " + j.kolomPenanda + "). File yang dikenali: " + asal);
+                        + " (harus punya kolom " + j.penanda() + "). File yang dikenali: " + asal);
             }
         }
         return hasil;
     }
 
+    private static void simpanJenis(Map<Jenis, List<Map<String, String>>> hasil, Map<Jenis, String> asal,
+                                    Jenis jenis, String nama, List<Map<String, String>> baris) {
+        if (hasil.containsKey(jenis)) {
+            throw new IllegalArgumentException("Dua file sama-sama berisi data " + jenis + ": "
+                    + asal.get(jenis) + " dan " + nama + ". Hapus salah satunya.");
+        }
+        hasil.put(jenis, baris);
+        asal.put(jenis, nama);
+    }
+
     private static void petakanRumpun(List<Map<String, String>> baris, DataTuturToba data) {
-        Set<String> id = new HashSet<>();
+        Set<String> sudah = new HashSet<>();
         for (Map<String, String> b : baris) {
-            String kode = wajib(b, "id_rumpun", "rumpun");
-            if (!id.add(kode)) {
-                throw new IllegalArgumentException("rumpun: id_rumpun ganda: " + kode);
-            }
-            data.rumpun.add(new Rumpun(kode, wajib(b, "nama_rumpun", kode),
-                    kosongJadiNull(b.get("golongan_utama")),
-                    kosongJadiNull(b.get("leluhur_pangkal")),
-                    kosongJadiNull(b.get("jalur_silsilah_rumpun")),
-                    kosongJadiNull(b.get("marga_induk_utama")),
-                    kosongJadiNull(b.get("keterangan_adat"))));
+            Isian i = new Isian(b);
+            String kode = i.wajib("id_rumpun", "rumpun");
+            pastikanUnik(sudah, kode, "rumpun: id_rumpun");
+            data.rumpun.add(new Rumpun(kode, i.wajib("nama_rumpun", kode),
+                    i.opsional("golongan_utama"), i.opsional("leluhur_pangkal"),
+                    i.opsional("jalur_silsilah_rumpun"), i.opsional("marga_induk_utama"),
+                    i.opsional("keterangan_adat")));
         }
     }
 
     private static void petakanMarga(List<Map<String, String>> baris, DataTuturToba data) {
-        Set<String> id = new HashSet<>();
-        Set<String> nama = new HashSet<>();
+        Set<String> sudah = new HashSet<>();
+        Set<String> namaSudah = new HashSet<>();
         for (Map<String, String> b : baris) {
-            String kode = String.format("MRG_%03d", angka(b, "no", "marga"));
-            if (!id.add(kode)) {
-                throw new IllegalArgumentException("marga: nomor ganda: " + b.get("no"));
+            Isian i = new Isian(b);
+            String kode = String.format(Locale.ROOT, "MRG_%03d", i.angka("no", "marga"));
+            pastikanUnik(sudah, kode, "marga: nomor");
+            String nama = i.wajib("nama_marga", kode);
+            if (!namaSudah.add(nama.toLowerCase(Locale.ROOT))) {
+                data.peringatan.add("marga: nama ganda \"" + nama + "\" (" + kode + ")");
             }
-            String namaMarga = wajib(b, "nama_marga", kode);
-            if (!nama.add(namaMarga.toLowerCase())) {
-                data.peringatan.add("marga: nama ganda \"" + namaMarga + "\" (" + kode + ")");
-            }
-            String rumpun = wajib(b, "rumpun_utama", kode);
+            String rumpun = i.wajib("rumpun_utama", kode);
             periksaRumpun(data, rumpun, "marga " + kode);
-            data.marga.add(new Marga(kode, namaMarga, rumpun,
-                    kosongJadiNull(b.get("marga_induk")),
-                    cabangAtauNull(b.get("sub_marga_cabang")),
-                    wajib(b, "jalur_silsilah", kode)));
+            data.marga.add(new Marga(kode, nama, rumpun, i.opsional("marga_induk"),
+                    i.cabang(), i.wajib("jalur_silsilah", kode)));
         }
     }
 
     private static void petakanSilsilah(List<Map<String, String>> baris, DataTuturToba data) {
-        Set<String> id = new HashSet<>();
+        Set<String> sudah = new HashSet<>();
         for (Map<String, String> b : baris) {
-            String kode = String.format("SIL_%03d", angka(b, "no", "silsilah"));
-            if (!id.add(kode)) {
-                throw new IllegalArgumentException("silsilah: nomor ganda: " + b.get("no"));
-            }
-            String rumpun = wajib(b, "rumpun_utama", kode);
+            Isian i = new Isian(b);
+            String kode = String.format(Locale.ROOT, "SIL_%03d", i.angka("no", "silsilah"));
+            pastikanUnik(sudah, kode, "silsilah: nomor");
+            String rumpun = i.wajib("rumpun_utama", kode);
             periksaRumpun(data, rumpun, "silsilah " + kode);
-            data.silsilah.add(new Silsilah(kode, wajib(b, "nama_marga", kode), rumpun,
-                    kosongJadiNull(b.get("marga_induk")),
-                    angka(b, "generasi_ke", kode),
-                    wajib(b, "jalur_silsilah", kode)));
+            data.silsilah.add(new Silsilah(kode, i.wajib("nama_marga", kode), rumpun,
+                    i.opsional("marga_induk"), i.angka("generasi_ke", kode),
+                    i.wajib("jalur_silsilah", kode)));
         }
     }
 
     private static void petakanPartuturan(List<Map<String, String>> baris, DataTuturToba data) {
-        Set<String> id = new HashSet<>();
+        Set<String> sudah = new HashSet<>();
         for (Map<String, String> b : baris) {
-            String kode = wajib(b, "id_tutur", "master_partuturan");
-            if (!id.add(kode)) {
-                throw new IllegalArgumentException("master_partuturan: id_tutur ganda: " + kode);
-            }
-            data.partuturan.add(new Partuturan(kode, wajib(b, "nama_panggilan", kode),
-                    kosongJadiNull(b.get("kategori_dalihan")),
-                    kosongJadiNull(b.get("gender_target")),
-                    kosongJadiNull(b.get("tingkat_generasi")),
-                    kosongJadiNull(b.get("penjelasan_singkat"))));
+            Isian i = new Isian(b);
+            String kode = i.wajib("id_tutur", "master_partuturan");
+            pastikanUnik(sudah, kode, "master_partuturan: id_tutur");
+            data.partuturan.add(new Partuturan(kode, i.wajib("nama_panggilan", kode),
+                    i.opsional("kategori_dalihan"), i.opsional("gender_target"),
+                    i.opsional("tingkat_generasi"), i.opsional("penjelasan_singkat")));
         }
     }
 
     private static void petakanRule(List<Map<String, String>> baris, DataTuturToba data) {
-        Set<String> id = new HashSet<>();
+        Set<String> sudah = new HashSet<>();
         for (Map<String, String> b : baris) {
-            String kode = wajib(b, "id_rule", "rules_partuturan");
-            if (!id.add(kode)) {
-                throw new IllegalArgumentException("rules_partuturan: id_rule ganda: " + kode);
-            }
-            RelasiUsia relasi;
-            try {
-                relasi = RelasiUsia.valueOf(wajib(b, "relasi_usia_b_thd_a", kode));
-            } catch (IllegalArgumentException e) {
-                throw new IllegalArgumentException(kode + ": relasi_usia_b_thd_a tidak dikenal: "
-                        + b.get("relasi_usia_b_thd_a"));
-            }
-            data.rules.add(new RulePartuturan(kode, angka(b, "prioritas", kode),
-                    wajib(b, "kode_kondisi", kode),
-                    kosongJadiNull(b.get("deskripsi_kondisi")),
-                    JenisKelamin.dariKode(nilai(b, "gender_a")),
-                    JenisKelamin.dariKode(nilai(b, "gender_b")),
-                    relasi,
-                    wajib(b, "panggilan_a_ke_b", kode),
-                    wajib(b, "panggilan_b_ke_a", kode),
-                    kosongJadiNull(b.get("kategori_dalihan_b")),
-                    kosongJadiNull(b.get("catatan_logika"))));
+            Isian i = new Isian(b);
+            String kode = i.wajib("id_rule", "rules_partuturan");
+            pastikanUnik(sudah, kode, "rules_partuturan: id_rule");
+            data.rules.add(new RulePartuturan(kode, i.angka("prioritas", kode),
+                    i.wajib("kode_kondisi", kode), i.opsional("deskripsi_kondisi"),
+                    JenisKelamin.dariKode(i.nilai("gender_a")),
+                    JenisKelamin.dariKode(i.nilai("gender_b")),
+                    relasi(i, kode),
+                    i.wajib("panggilan_a_ke_b", kode), i.wajib("panggilan_b_ke_a", kode),
+                    i.opsional("kategori_dalihan_b"), i.opsional("catatan_logika")));
+        }
+    }
+
+    private static RelasiUsia relasi(Isian isian, String kode) {
+        String teks = isian.wajib("relasi_usia_b_thd_a", kode);
+        try {
+            return RelasiUsia.valueOf(teks);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(kode + ": relasi_usia_b_thd_a tidak dikenal: " + teks, e);
         }
     }
 
     private static void petakanPadan(List<Map<String, String>> baris, DataTuturToba data) {
-        Set<String> id = new HashSet<>();
+        Set<String> sudah = new HashSet<>();
         for (Map<String, String> b : baris) {
-            String kode = wajib(b, "id_padan", "aturan_padan");
-            if (!id.add(kode)) {
-                throw new IllegalArgumentException("aturan_padan: id_padan ganda: " + kode);
-            }
-            Padan p = new Padan(kode, wajib(b, "marga_a", kode), wajib(b, "marga_b", kode),
-                    kosongJadiNull(b.get("cakupan_padan")),
-                    kosongJadiNull(b.get("mencakup_seluruh_keturunan")),
-                    kosongJadiNull(b.get("keterangan_sejarah_adat")));
+            Isian i = new Isian(b);
+            String kode = i.wajib("id_padan", "aturan_padan");
+            pastikanUnik(sudah, kode, "aturan_padan: id_padan");
+            Padan p = new Padan(kode, i.wajib("marga_a", kode), i.wajib("marga_b", kode),
+                    i.opsional("cakupan_padan"), i.opsional("mencakup_seluruh_keturunan"),
+                    i.opsional("keterangan_sejarah_adat"));
             data.padan.add(p);
-            for (String teks : new String[]{p.margaA(), p.margaB()}) {
+            for (String teks : List.of(p.margaA(), p.margaB())) {
                 if (!dikenal(data, teks)) {
                     data.peringatan.add("padan " + kode + ": \"" + teks
                             + "\" tidak ditemukan di data marga atau rumpun");
@@ -215,23 +204,22 @@ public final class CsvMapper {
     }
 
     /**
-     * Nama dari padan dianggap dikenal bila: sama dengan nama marga (lengkap atau tanpa kurung),
+     * Nama dari padan dianggap dikenal bila sama dengan nama marga (lengkap atau tanpa kurung),
      * diawali nama marga ("Sitorus Pane" berawal "Sitorus"), atau menyebut rumpun ("Rumpun Parna").
      */
     private static boolean dikenal(DataTuturToba data, String teks) {
-        String dasar = teks.contains("(") ? teks.substring(0, teks.indexOf('(')).trim() : teks.trim();
-        String kecil = dasar.toLowerCase();
-        for (Marga m : data.marga) {
-            if (m.punyaNama(teks) || m.punyaNama(dasar)
-                    || kecil.startsWith(m.namaDasar().toLowerCase() + " ")) {
-                return true;
-            }
+        String dasar = NamaMarga.dasar(teks);
+        String kecil = dasar.toLowerCase(Locale.ROOT);
+        if (data.marga.stream().anyMatch(m -> cocokMarga(m, teks, dasar, kecil))) {
+            return true;
         }
-        if (kecil.startsWith("rumpun ")) {
-            String sisa = kecil.substring(7).trim();
-            return data.rumpun.stream().anyMatch(r -> r.nama().toLowerCase().contains(sisa));
-        }
-        return false;
+        return kecil.startsWith("rumpun ") && data.rumpun.stream()
+                .anyMatch(r -> r.nama().toLowerCase(Locale.ROOT).contains(kecil.substring(7).trim()));
+    }
+
+    private static boolean cocokMarga(Marga m, String teks, String dasar, String kecil) {
+        return m.punyaNama(teks) || m.punyaNama(dasar)
+                || kecil.startsWith(m.namaDasar().toLowerCase(Locale.ROOT) + " ");
     }
 
     private static void periksaRumpun(DataTuturToba data, String teksRumpun, String sumber) {
@@ -240,38 +228,46 @@ public final class CsvMapper {
         }
     }
 
-    private static String cabangAtauNull(String s) {
-        String v = s == null ? "" : s.trim();
-        return v.isEmpty() || v.equals("-") ? null : v;
-    }
-
-    private static String nilai(Map<String, String> baris, String kolom) {
-        String v = baris.get(kolom);
-        return v == null ? "" : v.trim();
-    }
-
-    /** Mengambil nilai wajib. Bila kosong, pesan error menyebut sebab dan isi barisnya. */
-    private static String wajib(Map<String, String> baris, String kolom, String konteks) {
-        String v = nilai(baris, kolom);
-        if (v.isEmpty()) {
-            String sebab = baris.containsKey(kolom)
-                    ? "isinya kosong"
-                    : "kolom tidak ada, kolom yang terbaca: " + baris.keySet();
-            throw new IllegalArgumentException(konteks + ": kolom " + kolom + " kosong (" + sebab
-                    + "). Baris: " + new LinkedHashMap<>(baris));
-        }
-        return v;
-    }
-
-    private static int angka(Map<String, String> baris, String kolom, String konteks) {
-        try {
-            return Integer.parseInt(nilai(baris, kolom));
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(konteks + ": kolom " + kolom + " bukan angka: " + baris.get(kolom));
+    private static void pastikanUnik(Set<String> sudah, String kode, String label) {
+        if (!sudah.add(kode)) {
+            throw new IllegalArgumentException(label + " ganda: " + kode);
         }
     }
 
-    private static String kosongJadiNull(String s) {
-        return s == null || s.isBlank() ? null : s.trim();
+    /** Pembungkus satu baris CSV dengan akses nilai yang aman. */
+    private record Isian(Map<String, String> data) {
+
+        String nilai(String kolom) {
+            String v = data.get(kolom);
+            return v == null ? "" : v.trim();
+        }
+
+        String opsional(String kolom) {
+            String v = nilai(kolom);
+            return v.isEmpty() ? null : v;
+        }
+
+        /** Kolom sub_marga_cabang memakai "-" untuk "tidak ada". */
+        String cabang() {
+            String v = opsional("sub_marga_cabang");
+            return "-".equals(v) ? null : v;
+        }
+
+        String wajib(String kolom, String konteks) {
+            String v = nilai(kolom);
+            if (v.isEmpty()) {
+                throw new IllegalArgumentException(konteks + ": kolom " + kolom + " kosong. Baris: " + data);
+            }
+            return v;
+        }
+
+        int angka(String kolom, String konteks) {
+            try {
+                return Integer.parseInt(nilai(kolom));
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(
+                        konteks + ": kolom " + kolom + " bukan angka: " + data.get(kolom), e);
+            }
+        }
     }
 }

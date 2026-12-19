@@ -1,37 +1,25 @@
 package org.delcom.ifs25035springboottuturtoba.domain.entity;
 
-public class User {
+/** Pengguna aplikasi. Tidak dapat diubah; perubahan membuat salinan baru. */
+public record User(
+        int id,
+        String username,
+        String passwordHash,
+        String fullName,
+        Role role,
+        String photoPath) {
 
-    private int id;
-    private final String username;
-    private String passwordHash;
-    private String fullName;
-    private final Role role;
-    private String photoPath;
-
-    public User(int id, String username, String passwordHash,
-                String fullName, Role role, String photoPath) {
-        this.id = id;
-        this.username = username;
-        this.passwordHash = passwordHash;
-        this.fullName = fullName;
-        this.role = role;
-        this.photoPath = photoPath;
+    public User denganProfil(String namaBaru, String hashBaru) {
+        return new User(id, username, hashBaru, namaBaru, role, photoPath);
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public User denganFoto(String fotoBaru) {
+        return new User(id, username, passwordHash, fullName, role, fotoBaru);
+    }
 
-    public String getUsername() { return username; }
-
-    public String getPasswordHash() { return passwordHash; }
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
-
-    public String getFullName() { return fullName; }
-    public void setFullName(String fullName) { this.fullName = fullName; }
-
-    public Role getRole() { return role; }
-
-    public String getPhotoPath() { return photoPath; }
-    public void setPhotoPath(String photoPath) { this.photoPath = photoPath; }
+    /** Hash kata sandi sengaja tidak ikut dicetak. */
+    @Override
+    public String toString() {
+        return "User[id=" + id + ", username=" + username + ", role=" + role + "]";
+    }
 }

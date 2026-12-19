@@ -1,8 +1,7 @@
 package org.delcom.ifs25035springboottuturtoba.domain.repository;
 
-import org.delcom.ifs25035springboottuturtoba.domain.entity.Rumpun;
-
 import java.util.Optional;
+import org.delcom.ifs25035springboottuturtoba.domain.entity.Rumpun;
 
 public interface IRumpunRepository extends IRepository<Rumpun, String> {
 

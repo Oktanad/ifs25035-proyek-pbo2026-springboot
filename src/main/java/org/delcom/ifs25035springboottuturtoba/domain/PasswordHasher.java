@@ -9,11 +9,11 @@ public final class PasswordHasher {
     private PasswordHasher() {
     }
 
-    public static String hash(String rawPassword) {
-        return ENCODER.encode(rawPassword);
+    public static String hash(String kataSandi) {
+        return ENCODER.encode(kataSandi);
     }
 
-    public static boolean verify(String rawPassword, String hash) {
-        return ENCODER.matches(rawPassword, hash);
+    public static boolean verify(String kataSandi, String hash) {
+        return ENCODER.matches(kataSandi, hash);
     }
 }

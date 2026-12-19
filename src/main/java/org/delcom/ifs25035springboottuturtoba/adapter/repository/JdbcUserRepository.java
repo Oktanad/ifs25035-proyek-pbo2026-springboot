@@ -1,5 +1,10 @@
 package org.delcom.ifs25035springboottuturtoba.adapter.repository;
 
+import java.sql.PreparedStatement;
+import java.util.List;
+import java.util.Optional;
+import javax.sql.DataSource;
+import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
 import org.delcom.ifs25035springboottuturtoba.domain.entity.User;
 import org.delcom.ifs25035springboottuturtoba.domain.exception.EntityNotFoundException;
 import org.delcom.ifs25035springboottuturtoba.domain.repository.IUserRepository;
@@ -7,22 +12,12 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
-import org.delcom.ifs25035springboottuturtoba.domain.entity.Role;
-
-import javax.sql.DataSource;
-import java.sql.PreparedStatement;
-import java.util.List;
-import java.util.Optional;
 
 public class JdbcUserRepository implements IUserRepository {
 
-    private static final RowMapper<User> MAPPER = (rs, n) -> new User(
-            rs.getInt("id"),
-            rs.getString("username"),
-            rs.getString("password_hash"),
-            rs.getString("full_name"),
-            Role.valueOf(rs.getString("role")),
-            rs.getString("photo_path"));
+    private static final RowMapper<User> PEMETA = (rs, n) -> new User(
+            rs.getInt("id"), rs.getString("username"), rs.getString("password_hash"),
+            rs.getString("full_name"), Role.valueOf(rs.getString("role")), rs.getString("photo_path"));
 
     private final JdbcTemplate jdbc;
 
@@ -32,7 +27,7 @@ public class JdbcUserRepository implements IUserRepository {
 
     @Override
     public User save(String username, String passwordHash, String fullName, Role role) {
-        KeyHolder keyHolder = new GeneratedKeyHolder();
+        KeyHolder kunci = new GeneratedKeyHolder();
         jdbc.update(con -> {
             PreparedStatement ps = con.prepareStatement(
                     "INSERT INTO users (username, password_hash, full_name, role) VALUES (?,?,?,?)",
@@ -42,39 +37,35 @@ public class JdbcUserRepository implements IUserRepository {
             ps.setString(3, fullName);
             ps.setString(4, role.name());
             return ps;
-        }, keyHolder);
-        Number kunci = keyHolder.getKey();
-        if (kunci == null) {
+        }, kunci);
+        Number id = kunci.getKey();
+        if (id == null) {
             throw new IllegalStateException("Database tidak mengembalikan ID user yang baru dibuat");
         }
-        int id = kunci.intValue();
-        return new User(id, username, passwordHash, fullName, role, null);
+        return new User(id.intValue(), username, passwordHash, fullName, role, null);
     }
 
     @Override
     public Optional<User> findByUsername(String username) {
-        return jdbc.query("SELECT * FROM users WHERE username = ?", MAPPER, username)
-                .stream().findFirst();
+        return jdbc.query("SELECT * FROM users WHERE username = ?", PEMETA, username).stream().findFirst();
     }
 
     @Override
     public List<User> findAll() {
-        return jdbc.query("SELECT * FROM users ORDER BY id", MAPPER);
+        return jdbc.query("SELECT * FROM users ORDER BY id", PEMETA);
     }
 
     @Override
     public User findById(Integer id) throws EntityNotFoundException {
-        return jdbc.query("SELECT * FROM users WHERE id = ?", MAPPER, id)
-                .stream().findFirst()
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "User dengan ID " + id + " tidak ditemukan"));
+        return jdbc.query("SELECT * FROM users WHERE id = ?", PEMETA, id).stream().findFirst()
+                .orElseThrow(() -> new EntityNotFoundException("User dengan ID " + id + " tidak ditemukan"));
     }
 
     @Override
     public User update(User user) throws EntityNotFoundException {
-        findById(user.getId());
+        findById(user.id());
         jdbc.update("UPDATE users SET full_name = ?, password_hash = ?, photo_path = ? WHERE id = ?",
-                user.getFullName(), user.getPasswordHash(), user.getPhotoPath(), user.getId());
+                user.fullName(), user.passwordHash(), user.photoPath(), user.id());
         return user;
     }
 
@@ -85,8 +76,7 @@ public class JdbcUserRepository implements IUserRepository {
     }
 
     @Override
-    public void updateProfile(int id, String fullName, String passwordHash)
-            throws EntityNotFoundException {
+    public void updateProfile(int id, String fullName, String passwordHash) throws EntityNotFoundException {
         findById(id);
         jdbc.update("UPDATE users SET full_name = ?, password_hash = ? WHERE id = ?",
                 fullName, passwordHash, id);
