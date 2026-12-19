@@ -1,7 +1,6 @@
 package org.delcom.ifs25035springboottuturtoba.framework.view;
 
 import com.vaadin.flow.component.HasElement;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.avatar.Avatar;
@@ -76,10 +75,10 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         menu.getElement().setAttribute("aria-label", "Menu pengguna");
         menu.addThemeVariants(MenuBarVariant.LUMO_TERTIARY_INLINE);
         MenuItem root = menu.addItem(avatar);
-        root.getSubMenu().addItem("Profil", e -> UI.getCurrent().navigate("profile"));
+        root.getSubMenu().addItem("Profil", e -> Navigasi.ke("profile"));
         root.getSubMenu().addItem("Keluar", e -> {
             AuthSession.logout();
-            UI.getCurrent().navigate(LoginView.class);
+            Navigasi.ke(LoginView.class);
         });
         return menu;
     }

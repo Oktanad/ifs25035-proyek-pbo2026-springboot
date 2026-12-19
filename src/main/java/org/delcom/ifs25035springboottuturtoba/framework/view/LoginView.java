@@ -1,7 +1,6 @@
 package org.delcom.ifs25035springboottuturtoba.framework.view;
 
 import com.vaadin.flow.component.Key;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H1;
@@ -58,7 +57,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
             try {
                 User user = authUseCase.login(username.getValue(), password.getValue());
                 AuthSession.login(user);
-                UI.getCurrent().navigate("");
+                Navigasi.ke("");
             } catch (DomainException ex) {
                 Toast.error(ex.getMessage());
             } finally {

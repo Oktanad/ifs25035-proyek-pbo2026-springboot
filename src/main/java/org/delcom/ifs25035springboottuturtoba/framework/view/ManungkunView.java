@@ -128,6 +128,9 @@ public class ManungkunView extends VerticalLayout {
 
         List<PesanChat> salinan = List.copyOf(riwayat);
         UI ui = UI.getCurrent();
+        if (ui == null) {
+            return;
+        }
         CompletableFuture.supplyAsync(() -> jawab(salinan, tanya)).thenAccept(hasil -> {
             try {
                 ui.access(() -> tampilkan(menunggu, tanya, hasil));

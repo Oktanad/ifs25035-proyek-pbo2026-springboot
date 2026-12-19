@@ -1,6 +1,5 @@
 package org.delcom.ifs25035springboottuturtoba.framework.view;
 
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H1;
@@ -57,7 +56,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
             try {
                 authUseCase.register(username.getValue(), password.getValue(), fullName.getValue());
                 Toast.info("Registrasi berhasil, silakan masuk");
-                UI.getCurrent().navigate(LoginView.class);
+                Navigasi.ke(LoginView.class);
             } catch (DomainException ex) {
                 Toast.error(ex.getMessage());
             } finally {

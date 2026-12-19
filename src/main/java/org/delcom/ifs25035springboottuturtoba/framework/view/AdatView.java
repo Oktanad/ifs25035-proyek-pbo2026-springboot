@@ -1,7 +1,6 @@
 package org.delcom.ifs25035springboottuturtoba.framework.view;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
@@ -129,10 +128,10 @@ public class AdatView extends VerticalLayout {
         grid.addClassName("langkah-grid");
 
         Button cek = new Button("Cek panggilan", VaadinIcon.CHAT.create(),
-                e -> UI.getCurrent().navigate("partuturan"));
+                e -> Navigasi.ke("partuturan"));
         cek.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         Button tarombo = new Button("Lihat tarombo", VaadinIcon.ARROW_RIGHT.create(),
-                e -> UI.getCurrent().navigate("tarombo"));
+                e -> Navigasi.ke("tarombo"));
         Div aksi = new Div(cek, tarombo);
         aksi.addClassName("aksi-baris");
 

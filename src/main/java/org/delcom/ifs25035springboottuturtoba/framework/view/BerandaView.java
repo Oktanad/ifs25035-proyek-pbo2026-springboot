@@ -2,7 +2,6 @@ package org.delcom.ifs25035springboottuturtoba.framework.view;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Key;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
@@ -164,8 +163,8 @@ public class BerandaView extends VerticalLayout {
         kartu.addClassName("pilihan-kartu");
         kartu.getElement().setAttribute("role", "link");
         kartu.getElement().setAttribute("tabindex", "0");
-        kartu.addClickListener(e -> UI.getCurrent().navigate(rute));
-        kartu.getElement().addEventListener("keydown", e -> UI.getCurrent().navigate(rute))
+        kartu.addClickListener(e -> Navigasi.ke(rute));
+        kartu.getElement().addEventListener("keydown", e -> Navigasi.ke(rute))
                 .setFilter("event.key === 'Enter'");
         return kartu;
     }
