@@ -17,7 +17,7 @@ public class PilihanTunggal<T> extends Div {
     private final Map<T, Button> tombol = new LinkedHashMap<>();
     private final List<Consumer<T>> pendengar = new ArrayList<>();
     private final boolean bolehKosong;
-    private T nilai;
+    private transient T nilai;
 
     public PilihanTunggal(String label, List<T> daftar, Function<T, String> teks, boolean bolehKosong) {
         this.bolehKosong = bolehKosong;
