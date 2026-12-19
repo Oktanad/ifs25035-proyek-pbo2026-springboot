@@ -50,7 +50,7 @@ public class TaromboView extends VerticalLayout {
     private final TextField cari = new TextField();
     private final ComboBox<String> rumpun = new ComboBox<>();
     private final Span jumlah = new Span();
-    private transient List<Simpul> semua = List.of();
+    private transient List<Simpul> akarPohon = List.of();
 
     public TaromboView(ISilsilahRepository silsilahRepo, IMargaRepository margaRepo, IPadanRepository padanRepo) {
         this.silsilahRepo = silsilahRepo;
@@ -74,9 +74,9 @@ public class TaromboView extends VerticalLayout {
         rumpun.addValueChangeListener(e -> muat());
 
         Button bukaSemua = new Button("Buka semua", VaadinIcon.ANGLE_DOUBLE_DOWN.create(),
-                e -> pohon.expand(semua));
+                e -> pohon.expand(semuaSimpul()));
         Button tutupSemua = new Button("Tutup semua", VaadinIcon.ANGLE_DOUBLE_UP.create(),
-                e -> pohon.collapse(semua));
+                e -> pohon.collapse(semuaSimpul()));
 
         susunKolom(margaRepo, padanRepo);
 
@@ -126,14 +126,28 @@ public class TaromboView extends VerticalLayout {
                 .toList();
 
         List<Simpul> akar = new ArrayList<>();
-        Map<String, Simpul> peta = susunPohon(data, akar);
-        semua = new ArrayList<>(peta.values());
+        susunPohon(data, akar);
+        akarPohon = akar;
         pohon.setItems(akar, s -> s.anak);
-        pohon.expand(kata.isEmpty() ? akar : semua);
+        pohon.expand(kata.isEmpty() ? akar : semuaSimpul());
         jumlah.setText(data.size() + " marga dari " + silsilahRepo.count() + " dalam silsilah");
     }
 
-    private static Map<String, Simpul> susunPohon(List<Silsilah> data, List<Simpul> akar) {
+    /** Semua simpul pohon saat ini, dari akar sampai daun. */
+    private List<Simpul> semuaSimpul() {
+        List<Simpul> hasil = new ArrayList<>();
+        kumpulkan(akarPohon, hasil);
+        return hasil;
+    }
+
+    private static void kumpulkan(List<Simpul> daftar, List<Simpul> hasil) {
+        for (Simpul s : daftar) {
+            hasil.add(s);
+            kumpulkan(s.anak, hasil);
+        }
+    }
+
+    private static void susunPohon(List<Silsilah> data, List<Simpul> akar) {
         Map<String, Simpul> peta = new LinkedHashMap<>();
         for (Silsilah s : data) {
             Simpul terakhir = tempatkan(s.langkahJalur(), peta, akar);
@@ -141,7 +155,6 @@ public class TaromboView extends VerticalLayout {
                 terakhir.silsilah = s;
             }
         }
-        return peta;
     }
 
     /** Menelusuri satu jalur dari leluhur pertama, membuat simpul yang belum ada, lalu mengembalikan simpul akhirnya. */
@@ -150,14 +163,14 @@ public class TaromboView extends VerticalLayout {
         String kunci = "";
         for (int i = 0; i < langkah.size(); i++) {
             kunci = i == 0 ? langkah.get(0) : kunci + "→" + langkah.get(i);
-            Simpul simpul = peta.get(kunci);
-            if (simpul == null) {
-                simpul = new Simpul(langkah.get(i), i + 1);
-                peta.put(kunci, simpul);
-                List<Simpul> tujuan = induk == null ? akar : induk.anak;
-                tujuan.add(simpul);
-            }
-            induk = simpul;
+            List<Simpul> tujuan = induk == null ? akar : induk.anak;
+            String nama = langkah.get(i);
+            int generasi = i + 1;
+            induk = peta.computeIfAbsent(kunci, k -> {
+                Simpul baru = new Simpul(nama, generasi);
+                tujuan.add(baru);
+                return baru;
+            });
         }
         return induk;
     }
