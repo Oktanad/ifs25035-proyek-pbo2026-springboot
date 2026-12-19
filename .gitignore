@@ -35,3 +35,4 @@ build/
 src/main/frontend/generated/
 uploads/
 node_modules/
+.sonar/
