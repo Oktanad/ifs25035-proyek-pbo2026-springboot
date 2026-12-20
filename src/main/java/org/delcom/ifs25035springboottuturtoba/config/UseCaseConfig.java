@@ -11,6 +11,7 @@ import org.delcom.ifs25035springboottuturtoba.domain.repository.IUserRepository;
 import org.delcom.ifs25035springboottuturtoba.domain.service.ILlmClient;
 import org.delcom.ifs25035springboottuturtoba.usecase.AuthUseCase;
 import org.delcom.ifs25035springboottuturtoba.usecase.ManungkunUseCase;
+import org.delcom.ifs25035springboottuturtoba.usecase.PadanUseCase;
 import org.delcom.ifs25035springboottuturtoba.usecase.PartuturanUseCase;
 import org.delcom.ifs25035springboottuturtoba.usecase.UserUseCase;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,6 +35,11 @@ public class UseCaseConfig {
     @Bean
     PartuturanUseCase partuturanUseCase(IPartuturanRepository partuturan, IRulePartuturanRepository rule) {
         return new PartuturanUseCase(partuturan, rule);
+    }
+
+    @Bean
+    PadanUseCase padanUseCase(IPadanRepository padan, ILlmClient llm) {
+        return new PadanUseCase(padan, llm);
     }
 
     /** Klien AI. Alamat, kunci, dan model dibaca dari .env (OPENAI_ENDPOINT, OPENAI_KEY, OPENAI_MODEL). */

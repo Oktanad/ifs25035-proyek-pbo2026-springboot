@@ -8,6 +8,7 @@ import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.progressbar.ProgressBar;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
@@ -120,6 +121,10 @@ public class ManungkunView extends VerticalLayout {
         barisContoh.setVisible(false);
         percakapan.add(gelembung(tanya, true));
         Div menunggu = gelembung("Sedang berpikir...", false);
+        ProgressBar bar = new ProgressBar();
+        bar.setIndeterminate(true);
+        bar.setWidth("220px");
+        menunggu.add(bar);
         menunggu.getStyle().set("opacity", "0.6");
         percakapan.add(menunggu);
         isian.clear();

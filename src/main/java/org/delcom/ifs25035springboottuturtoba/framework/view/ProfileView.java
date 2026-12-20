@@ -3,7 +3,11 @@ package org.delcom.ifs25035springboottuturtoba.framework.view;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.Image;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.progressbar.ProgressBar;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -47,6 +51,10 @@ public class ProfileView extends VerticalLayout {
         }
         avatar.setHeight("96px");
         avatar.setWidth("96px");
+        avatar.getStyle().set("cursor", "zoom-in");
+        avatar.getElement().setAttribute("title", "Klik untuk memperbesar foto");
+        String[] fotoSaatIni = {user.photoPath()};
+        avatar.getElement().addEventListener("click", e -> bukaZoom(fotoSaatIni[0]));
 
         Upload upload = new Upload(UploadHandler.inMemory((metadata, data) -> {
             progress.setVisible(true);
@@ -54,6 +62,7 @@ public class ProfileView extends VerticalLayout {
                 String path = storage.save(metadata.fileName(), data);
                 userUseCase.updatePhoto(user.id(), path);
                 avatar.setImage(path);
+                fotoSaatIni[0] = path;
                 Toast.info("Foto profil diperbarui. Muat ulang halaman untuk memperbarui sidebar.");
             } catch (DomainException | IOException ex) {
                 Toast.error(ex.getMessage());
@@ -85,5 +94,36 @@ public class ProfileView extends VerticalLayout {
         card.setMaxWidth("520px");
         card.add(new H2("Profil Saya"), avatar, upload, fullName, newPassword, progress, save);
         add(card);
+    }
+
+    /** Dialog zoom: foto bisa diperbesar dan diperkecil dengan dua tombol. */
+    private static void bukaZoom(String path) {
+        if (path == null || path.isBlank()) {
+            Toast.error("Belum ada foto. Unggah foto dulu.");
+            return;
+        }
+        int[] persen = {100};
+        Image gambar = new Image(path, "Foto profil");
+        gambar.setWidth("320px");
+        Div wadah = new Div(gambar);
+        wadah.getStyle().set("overflow", "auto").set("max-height", "60vh").set("max-width", "80vw");
+
+        Button perbesar = new Button("Perbesar (+)");
+        Button perkecil = new Button("Perkecil (-)");
+        perbesar.addClickListener(e -> {
+            persen[0] = Math.min(persen[0] + 20, 200);
+            gambar.setWidth((320 * persen[0] / 100) + "px");
+        });
+        perkecil.addClickListener(e -> {
+            persen[0] = Math.max(persen[0] - 20, 60);
+            gambar.setWidth((320 * persen[0] / 100) + "px");
+        });
+
+        Dialog dialog = new Dialog();
+        dialog.setHeaderTitle("Foto Profil");
+        dialog.add(wadah);
+        Button tutup = new Button("Tutup", e -> dialog.close());
+        dialog.getFooter().add(new HorizontalLayout(perkecil, perbesar), tutup);
+        dialog.open();
     }
 }
